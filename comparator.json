@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular",
+    "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions",
+    "Arxiv190100911CascadeCodDeepen.integral_data_layers",
+    "Arxiv190100911CascadeCodDeepen.rational_data_layers",
+    "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable",
+    "Arxiv190100911CascadeCodDeepen.conditions_of_achievable",
+    "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

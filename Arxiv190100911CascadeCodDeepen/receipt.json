@@ -1,0 +1,1720 @@
+{
+  "status": "PASS",
+  "verify_file": "Arxiv190100911CascadeCodDeepen/Verify.lean",
+  "declarations_verified": 91,
+  "axioms_stdout_sha256": "cb02347d18443cd04b581dac0bc32a0dfc50a35d3577af60edd2bb799e9fc927",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 73,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv190100911CascadeCodDeepen.Achievable",
+      "snippet": "(N : ℝ) * (F - ε) ≤ C.fileSize ∧ (∀ i, (C.len i : ℝ) ≤ N * (α i + ε)) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 88,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv190100911CascadeCodDeepen.Conditions",
+      "snippet": "F = (∑ i, a i) - R ∧ TrafficBound L B a R",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 59,
+      "kind": "junk_value_api",
+      "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+      "api": "Real.logb",
+      "snippet": "Real.logb q (Nat.card C.File)",
+      "details": [
+        "Real.logb",
+        "Nat.card"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 65,
+      "kind": "division_operator",
+      "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+      "snippet": "(∑ i ∈ T, ∑ j ∈ T, if i = j then (0 : ℝ) else (C.msgLen i j : ℝ)) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 81,
+      "kind": "division_operator",
+      "declaration": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "snippet": "(r : ℝ) * (∑ i ∈ T, a i) - (r : ℝ) * (r + 1) / 2 * R ≤ B T",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 81,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "snippet": "(r : ℝ) * (∑ i ∈ T, a i) - (r : ℝ) * (r + 1) / 2 * R ≤ B T",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 225,
+      "kind": "division_operator",
+      "declaration": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+      "snippet": "C.traffic T = ∑ k, ((S k ∩ T).card : ℝ) * (((S k ∩ T).card : ℝ) - 1) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 222,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+      "snippet": "C.fileSize = ∑ k, (((S k).card : ℝ) - 1) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 7,
+    "exact_lean_claims": 7,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 7,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode": "Nat → Nat → Type 1",
+      "Arxiv190100911CascadeCodDeepen.Det": "{Ω : Type} → {α : Type u_1} → {β : Type u_2} → (Ω → α) → (Ω → β) → Prop",
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         And           (Iff (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular             (∀ (q : Nat),               instLENat.le 2 q →                 ∀ (α : Fin n → Real) (B : Finset (Fin n) → Real) (F : Real),                   (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                     (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                       Real.instLE.le 0 F →                         Iff (Arxiv190100911CascadeCodDeepen.Achievable q L α B F)                           (Arxiv190100911CascadeCodDeepen.Conditions L α B F)))           (And             ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →               ∀ (q : Nat),                 instLENat.le 2 q →                   And                     (∀ (a : Fin n → Nat) (R F : Nat) (B : Finset (Fin n) → Real),                       (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                         (∀ (i : Fin n), instLENat.le (a i) R) →                           Eq (instHAdd.hAdd F R) (Finset.univ.sum fun i => a i) →                             Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun i => (a i).cast) R.cast →                               Exists fun S =>                                 Exists fun C =>                                   And (Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S)                                     (And (Eq C.fileSize F.cast)                                       (And (∀ (i : Fin n), Eq (C.len i) (a i))                                         (∀ (T : Finset (Fin n)),                                           SetLike.instMembership.mem L T → Real.instLE.le (C.traffic T) (B T)))))                     (∀ (α : Fin n → Rat) (B : Finset (Fin n) → Rat) (F : Rat),                       (∀ (i : Fin n), Rat.instLE.le 0 (α i)) →                         (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T)) →                           Rat.instLE.le 0 F →                             Arxiv190100911CascadeCodDeepen.Conditions L (fun i => (α i).cast) (fun T => (B T).cast)                                 F.cast →                               Exists fun N =>                                 Exists fun m =>                                   Exists fun S =>                                     Exists fun C =>                                       And (instLTNat.lt 0 N)                                         (And (Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S)                                           (And (Eq C.fileSize (instHMul.hMul N.cast F.cast))                                             (And                                               (∀ (i : Fin n),                                                 Real.instLE.le (C.len i).cast (instHMul.hMul N.cast (α i).cast))                                               (∀ (T : Finset (Fin n)),                                                 SetLike.instMembership.mem L T →                                                   Real.instLE.le (C.traffic T) (instHMul.hMul N.cast (B T).cast)))))))             (Not (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →               Exists fun α =>                 Exists fun B =>                   Exists fun F =>                     And (∀ (i : Fin n), Rat.instLE.le 0 (α i))                       (And (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T))                         (And (Rat.instLT.lt 0 F)                           (And                             (Arxiv190100911CascadeCodDeepen.Conditions L (fun i => (α i).cast) (fun T => (B T).cast)                               F.cast)                             (∀ (q : Nat),                               instLENat.le 2 q →                                 Not                                   (Arxiv190100911CascadeCodDeepen.Achievable q L (fun i => (α i).cast)                                     (fun T => (B T).cast) F.cast)))))))",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         Iff (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular           (∀ (q : Nat),             instLENat.le 2 q →               ∀ (α : Fin n → Real) (B : Finset (Fin n) → Real) (F : Real),                 (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                   (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                     Real.instLE.le 0 F →                       Iff (Arxiv190100911CascadeCodDeepen.Achievable q L α B F)                         (Arxiv190100911CascadeCodDeepen.Conditions L α B F))",
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →           ∀ (q : Nat),             instLENat.le 2 q →               ∀ (a : Fin n → Nat) (R F : Nat) (B : Finset (Fin n) → Real),                 (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                   (∀ (i : Fin n), instLENat.le (a i) R) →                     Eq (instHAdd.hAdd F R) (Finset.univ.sum fun i => a i) →                       Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun i => (a i).cast) R.cast →                         Exists fun S =>                           Exists fun C =>                             And (Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S)                               (And (Eq C.fileSize F.cast)                                 (And (∀ (i : Fin n), Eq (C.len i) (a i))                                   (∀ (T : Finset (Fin n)),                                     SetLike.instMembership.mem L T → Real.instLE.le (C.traffic T) (B T))))",
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →           ∀ (q : Nat),             instLENat.le 2 q →               ∀ (α : Fin n → Rat) (B : Finset (Fin n) → Rat) (F : Rat),                 (∀ (i : Fin n), Rat.instLE.le 0 (α i)) →                   (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T)) →                     Rat.instLE.le 0 F →                       Arxiv190100911CascadeCodDeepen.Conditions L (fun i => (α i).cast) (fun T => (B T).cast) F.cast →                         Exists fun N =>                           Exists fun m =>                             Exists fun S =>                               Exists fun C =>                                 And (instLTNat.lt 0 N)                                   (And (Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S)                                     (And (Eq C.fileSize (instHMul.hMul N.cast F.cast))                                       (And                                         (∀ (i : Fin n), Real.instLE.le (C.len i).cast (instHMul.hMul N.cast (α i).cast))                                         (∀ (T : Finset (Fin n)),                                           SetLike.instMembership.mem L T →                                             Real.instLE.le (C.traffic T) (instHMul.hMul N.cast (B T).cast)))))",
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         Not (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →           Exists fun α =>             Exists fun B =>               Exists fun F =>                 And (∀ (i : Fin n), Rat.instLE.le 0 (α i))                   (And (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T))                     (And (Rat.instLT.lt 0 F)                       (And                         (Arxiv190100911CascadeCodDeepen.Conditions L (fun i => (α i).cast) (fun T => (B T).cast) F.cast)                         (∀ (q : Nat),                           instLENat.le 2 q →                             Not                               (Arxiv190100911CascadeCodDeepen.Achievable q L (fun i => (α i).cast) (fun T => (B T).cast)                                 F.cast)))))",
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         ∀ (q : Nat),           instLENat.le 2 q →             ∀ (α : Fin n → Real) (B : Finset (Fin n) → Real) (F : Real),               (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                 (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                   Real.instLE.le 0 F →                     Arxiv190100911CascadeCodDeepen.Achievable q L α B F →                       Arxiv190100911CascadeCodDeepen.Conditions L α B F",
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": "∀ (n q m : Nat),   instLENat.le 2 q →     ∀ (S : Fin m → Finset (Fin n)),       (∀ (k : Fin m), (S k).Nonempty) →         And (Exists fun C => Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S)           (∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q),             Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S →               And (Eq C.fileSize (Finset.univ.sum fun k => instHSub.hSub (S k).card.cast 1))                 (And                   (∀ (i : Fin n),                     Eq (C.len i) (Finset.filter (fun k => SetLike.instMembership.mem (S k) i) Finset.univ).card)                   (∀ (T : Finset (Fin n)),                     Eq (C.traffic T)                       (Finset.univ.sum fun k =>                         instHDiv.hDiv                           (instHMul.hMul (Finset.instInter.inter (S k) T).card.cast                             (instHSub.hSub (Finset.instInter.inter (S k) T).card.cast 1))                           2))))",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize": "{n q : Nat} → Arxiv190100911CascadeCodDeepen.ExactRepairCode n q → Real",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic": "{n q : Nat} → Arxiv190100911CascadeCodDeepen.ExactRepairCode n q → Finset (Fin n) → Real",
+      "Arxiv190100911CascadeCodDeepen.Achievable": "{n : Nat} → Nat → Finset (Finset (Fin n)) → (Fin n → Real) → (Finset (Fin n) → Real) → Real → Prop",
+      "Arxiv190100911CascadeCodDeepen.TrafficBound": "{n : Nat} → Finset (Finset (Fin n)) → (Finset (Fin n) → Real) → (Fin n → Real) → Real → Prop",
+      "Arxiv190100911CascadeCodDeepen.Conditions": "{n : Nat} → Finset (Finset (Fin n)) → (Fin n → Real) → (Finset (Fin n) → Real) → Real → Prop",
+      "Arxiv190100911CascadeCodDeepen.incidence": "{n : Nat} → (L : Finset (Finset (Fin n))) → Matrix (Subtype fun T => SetLike.instMembership.mem L T) (Fin n) Int",
+      "Arxiv190100911CascadeCodDeepen.LayerFile": "{n : Nat} → Nat → Finset (Fin n) → Fin n → Type",
+      "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition": "{n q m : Nat} → Arxiv190100911CascadeCodDeepen.ExactRepairCode n q → (Fin m → Finset (Fin n)) → Prop",
+      "Arxiv190100911CascadeCodDeepen.cls": "{Ω : Type} → [Fintype Ω] → {α : Type u_1} → (Ω → Real) → (Ω → α) → Ω → Real",
+      "Arxiv190100911CascadeCodDeepen.ent": "{Ω : Type} → [Fintype Ω] → {α : Type u_1} → (Ω → Real) → (Ω → α) → Real",
+      "Arxiv190100911CascadeCodDeepen.condEnt": "{Ω : Type} → [Fintype Ω] → {α : Type u_1} → {ζ : Type u_4} → (Ω → Real) → (Ω → α) → (Ω → ζ) → Real",
+      "Arxiv190100911CascadeCodDeepen.IsPush": "{Ω Ω' : Type} → [Fintype Ω'] → (Ω' → Real) → (Ω' → Ω) → (Ω → Real) → Prop",
+      "Arxiv190100911CascadeCodDeepen.ite_iff": "∀ {P Q : Prop} (d : Decidable P) (d' : Decidable Q), Iff P Q → ∀ (a b : Real), Eq (ite P a b) (ite Q a b)",
+      "Arxiv190100911CascadeCodDeepen.cls_eq_sum": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real} (X : Ω → α) (ω : Ω)   [inst_1 : (ω' : Ω) → Decidable (Eq (X ω') (X ω))],   Eq (Arxiv190100911CascadeCodDeepen.cls p X ω) (Finset.univ.sum fun ω' => ite (Eq (X ω') (X ω)) (p ω') 0)",
+      "Arxiv190100911CascadeCodDeepen.cls_congr": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real} {X : Ω → α} {Y : Ω → β},   (∀ (ω ω' : Ω), Iff (Eq (X ω) (X ω')) (Eq (Y ω) (Y ω'))) →     ∀ (ω : Ω), Eq (Arxiv190100911CascadeCodDeepen.cls p X ω) (Arxiv190100911CascadeCodDeepen.cls p Y ω)",
+      "Arxiv190100911CascadeCodDeepen.cls_eq_of_eq": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real} {X : Ω → α} {ω ω' : Ω},   Eq (X ω) (X ω') → Eq (Arxiv190100911CascadeCodDeepen.cls p X ω) (Arxiv190100911CascadeCodDeepen.cls p X ω')",
+      "Arxiv190100911CascadeCodDeepen.ent_congr": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real} {X : Ω → α} {Y : Ω → β},   (∀ (ω ω' : Ω), Iff (Eq (X ω) (X ω')) (Eq (Y ω) (Y ω'))) →     Eq (Arxiv190100911CascadeCodDeepen.ent p X) (Arxiv190100911CascadeCodDeepen.ent p Y)",
+      "Arxiv190100911CascadeCodDeepen.condEnt_congr": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {γ : Type u_3} {ζ : Type u_4} {p : Ω → Real} {X : Ω → α}   {Y : Ω → β} {Z : Ω → ζ} {Z' : Ω → γ},   (∀ (ω ω' : Ω), Iff (Eq (Z ω) (Z ω')) (Eq (Z' ω) (Z' ω'))) →     (∀ (ω ω' : Ω), Eq (Z ω) (Z ω') → Iff (Eq (X ω) (X ω')) (Eq (Y ω) (Y ω'))) →       Eq (Arxiv190100911CascadeCodDeepen.condEnt p X Z) (Arxiv190100911CascadeCodDeepen.condEnt p Y Z')",
+      "Arxiv190100911CascadeCodDeepen.cls_pos": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (ω : Ω), Real.instLT.lt 0 (Arxiv190100911CascadeCodDeepen.cls p X ω)",
+      "Arxiv190100911CascadeCodDeepen.cls_le": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ {X : Ω → α} {Y : Ω → β},       Arxiv190100911CascadeCodDeepen.Det X Y →         ∀ (ω : Ω), Real.instLE.le (Arxiv190100911CascadeCodDeepen.cls p X ω) (Arxiv190100911CascadeCodDeepen.cls p Y ω)",
+      "Arxiv190100911CascadeCodDeepen.ent_mono": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ {X : Ω → α} {Y : Ω → β},       Arxiv190100911CascadeCodDeepen.Det X Y →         Real.instLE.le (Arxiv190100911CascadeCodDeepen.ent p Y) (Arxiv190100911CascadeCodDeepen.ent p X)",
+      "Arxiv190100911CascadeCodDeepen.condEnt_nonneg": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (Z : Ω → ζ), Real.instLE.le 0 (Arxiv190100911CascadeCodDeepen.condEnt p X Z)",
+      "Arxiv190100911CascadeCodDeepen.sum_class_le_one": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real} (V : Ω → α) (c : α)   [inst_1 : (ω : Ω) → Decidable (Eq (V ω) c)],   Real.instLE.le     (Finset.univ.sum fun ω => ite (Eq (V ω) c) (instHDiv.hDiv (p ω) (Arxiv190100911CascadeCodDeepen.cls p V ω)) 0) 1",
+      "Arxiv190100911CascadeCodDeepen.sum_product_classes": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (Y : Ω → β) (Z : Ω → ζ),       Real.instLE.le         (Finset.univ.sum fun ω =>           instHMul.hMul (p ω)             (instHDiv.hDiv               (instHMul.hMul (Arxiv190100911CascadeCodDeepen.cls p (fun ω => { fst := X ω, snd := Z ω }) ω)                 (Arxiv190100911CascadeCodDeepen.cls p (fun ω => { fst := Y ω, snd := Z ω }) ω))               (instHMul.hMul                 (Arxiv190100911CascadeCodDeepen.cls p (fun ω => { fst := X ω, snd := { fst := Y ω, snd := Z ω } }) ω)                 (Arxiv190100911CascadeCodDeepen.cls p Z ω))))         (Finset.univ.sum fun ω => p ω)",
+      "Arxiv190100911CascadeCodDeepen.ent_submodular": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (Y : Ω → β) (Z : Ω → ζ),       Real.instLE.le         (instHAdd.hAdd (Arxiv190100911CascadeCodDeepen.ent p fun ω => { fst := X ω, snd := { fst := Y ω, snd := Z ω } })           (Arxiv190100911CascadeCodDeepen.ent p Z))         (instHAdd.hAdd (Arxiv190100911CascadeCodDeepen.ent p fun ω => { fst := X ω, snd := Z ω })           (Arxiv190100911CascadeCodDeepen.ent p fun ω => { fst := Y ω, snd := Z ω }))",
+      "Arxiv190100911CascadeCodDeepen.condEnt_anti": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) {Q : Ω → β} {Z : Ω → ζ},       Arxiv190100911CascadeCodDeepen.Det Q Z →         Real.instLE.le (Arxiv190100911CascadeCodDeepen.condEnt p X Q) (Arxiv190100911CascadeCodDeepen.condEnt p X Z)",
+      "Arxiv190100911CascadeCodDeepen.ent_const": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   Eq (Finset.univ.sum fun ω => p ω) 1 → ∀ (c : α), Eq (Arxiv190100911CascadeCodDeepen.ent p fun x => c) 0",
+      "Arxiv190100911CascadeCodDeepen.condEnt_le_ent": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 →       ∀ (X : Ω → α) (Z : Ω → ζ),         Real.instLE.le (Arxiv190100911CascadeCodDeepen.condEnt p X Z) (Arxiv190100911CascadeCodDeepen.ent p X)",
+      "Arxiv190100911CascadeCodDeepen.ent_nonneg": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 → ∀ (X : Ω → α), Real.instLE.le 0 (Arxiv190100911CascadeCodDeepen.ent p X)",
+      "Arxiv190100911CascadeCodDeepen.ent_le_log_card": "∀ {Ω : Type} [inst : Fintype Ω] {β : Type u_2} {p : Ω → Real} [inst_1 : Fintype β] [Nonempty β],   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 →       ∀ (X : Ω → β), Real.instLE.le (Arxiv190100911CascadeCodDeepen.ent p X) (Real.log (Fintype.card β).cast)",
+      "Arxiv190100911CascadeCodDeepen.IsPush.sum_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   Arxiv190100911CascadeCodDeepen.IsPush p' π p →     ∀ (f : Ω → Real),       Eq (Finset.univ.sum fun ω' => instHMul.hMul (p' ω') (f (π ω')))         (Finset.univ.sum fun ω => instHMul.hMul (p ω) (f ω))",
+      "Arxiv190100911CascadeCodDeepen.IsPush.sum_ite": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   Arxiv190100911CascadeCodDeepen.IsPush p' π p →     ∀ (P : Ω → Prop),       Eq (Finset.univ.sum fun ω' => ite (P (π ω')) (p' ω') 0) (Finset.univ.sum fun ω => ite (P ω) (p ω) 0)",
+      "Arxiv190100911CascadeCodDeepen.isPush_id": "∀ {Ω : Type} [inst : Fintype Ω] {p : Ω → Real}, Arxiv190100911CascadeCodDeepen.IsPush p id p",
+      "Arxiv190100911CascadeCodDeepen.IsPush.comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω'] {p : Ω → Real} {p' : Ω' → Real} {Ω'' : Type} [inst_1 : Fintype Ω'']   {p'' : Ω'' → Real} {τ : Ω'' → Ω'} {π : Ω' → Ω},   Arxiv190100911CascadeCodDeepen.IsPush p' π p →     Arxiv190100911CascadeCodDeepen.IsPush p'' τ p' → Arxiv190100911CascadeCodDeepen.IsPush p'' (fun ω => π (τ ω)) p",
+      "Arxiv190100911CascadeCodDeepen.IsPush.cls_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {α : Type u_1} {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   Arxiv190100911CascadeCodDeepen.IsPush p' π p →     ∀ (X : Ω → α) (ω' : Ω'),       Eq (Arxiv190100911CascadeCodDeepen.cls p' (fun ω' => X (π ω')) ω') (Arxiv190100911CascadeCodDeepen.cls p X (π ω'))",
+      "Arxiv190100911CascadeCodDeepen.IsPush.ent_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {α : Type u_1} {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   Arxiv190100911CascadeCodDeepen.IsPush p' π p →     ∀ (X : Ω → α),       Eq (Arxiv190100911CascadeCodDeepen.ent p' fun ω' => X (π ω')) (Arxiv190100911CascadeCodDeepen.ent p X)",
+      "Arxiv190100911CascadeCodDeepen.IsPush.condEnt_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {α : Type u_1} {ζ : Type u_4} {p : Ω → Real} {p' : Ω' → Real}   {π : Ω' → Ω},   Arxiv190100911CascadeCodDeepen.IsPush p' π p →     ∀ (X : Ω → α) (Z : Ω → ζ),       Eq (Arxiv190100911CascadeCodDeepen.condEnt p' (fun ω' => X (π ω')) fun ω' => Z (π ω'))         (Arxiv190100911CascadeCodDeepen.condEnt p X Z)",
+      "Arxiv190100911CascadeCodDeepen.sum_pairs": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} (X : Ω → α) (f : Ω → Ω → Real),   Eq (Finset.univ.sum fun w => f w.val.fst w.val.snd)     (Finset.univ.sum fun a => Finset.univ.sum fun b => ite (Eq (X a) (X b)) (f a b) 0)",
+      "Arxiv190100911CascadeCodDeepen.exists_copy": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α),       Exists fun Ω' =>         Exists fun x =>           Exists fun p' =>             Exists fun π₁ =>               Exists fun π₂ =>                 And (∀ (ω : Ω'), Real.instLT.lt 0 (p' ω))                   (And (Arxiv190100911CascadeCodDeepen.IsPush p' π₁ p)                     (And (Arxiv190100911CascadeCodDeepen.IsPush p' π₂ p)                       (And (∀ (ω : Ω'), Eq (X (π₁ ω)) (X (π₂ ω)))                         (∀ {β γ : Type} (T : Ω → β) (U : Ω → γ),                           Arxiv190100911CascadeCodDeepen.Det T X →                             Eq (Arxiv190100911CascadeCodDeepen.ent p' fun ω => { fst := T (π₁ ω), snd := U (π₂ ω) })                               (instHSub.hSub                                 (instHAdd.hAdd (Arxiv190100911CascadeCodDeepen.ent p T)                                   (Arxiv190100911CascadeCodDeepen.ent p fun ω => { fst := U ω, snd := X ω }))                                 (Arxiv190100911CascadeCodDeepen.ent p X))))))",
+      "Arxiv190100911CascadeCodDeepen.res": "{ι Ω : Type} →   {A : ι → Type} →     ((i : ι) → Ω → A i) → (s : Finset ι) → Ω → (k : Subtype fun k => SetLike.instMembership.mem s k) → A k.val",
+      "Arxiv190100911CascadeCodDeepen.res_eq_iff": "∀ {ι Ω : Type} {A : ι → Type} {W : (i : ι) → Ω → A i} {s : Finset ι} {ω ω' : Ω},   Iff (Eq (Arxiv190100911CascadeCodDeepen.res W s ω) (Arxiv190100911CascadeCodDeepen.res W s ω'))     (∀ (k : ι), SetLike.instMembership.mem s k → Eq (W k ω) (W k ω'))",
+      "Arxiv190100911CascadeCodDeepen.exists_extension": "∀ {ι Ω ζ 𝒲 : Type} [DecidableEq ι] [inst : Fintype Ω] {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ {A D : ι → Type} (X : (i : ι) → Ω → A i) (U : (i : ι) → Ω → D i) (Z : Ω → ζ) (V : Ω → 𝒲),       (∀ (i : ι), Arxiv190100911CascadeCodDeepen.Det V (X i)) →         ∀ (s : Finset ι),           Exists fun Ω' =>             Exists fun x =>               Exists fun p' =>                 Exists fun π =>                   Exists fun ζ' =>                     Exists fun Z' =>                       And (∀ (ω : Ω'), Real.instLT.lt 0 (p' ω))                         (And (Arxiv190100911CascadeCodDeepen.IsPush p' π p)                           (And (Arxiv190100911CascadeCodDeepen.Det Z' fun ω => Z (π ω))                             (And                               (∀ (i : ι),                                 SetLike.instMembership.mem s i →                                   ∀ (γ : Type) (g : Ω → γ),                                     Arxiv190100911CascadeCodDeepen.Det (X i) g →                                       Real.instLE.le (Arxiv190100911CascadeCodDeepen.condEnt p' (fun ω => g (π ω)) Z')                                         (Arxiv190100911CascadeCodDeepen.condEnt p g fun ω =>                                           { fst := U i ω, snd := Z ω }))                               (Real.instLE.le                                 (instHSub.hSub (Arxiv190100911CascadeCodDeepen.condEnt p V Z)                                   (s.sum fun i =>                                     instHSub.hSub (Arxiv190100911CascadeCodDeepen.condEnt p (U i) Z)                                       (Arxiv190100911CascadeCodDeepen.condEnt p (U i) fun ω =>                                         { fst := X i ω, snd := Z ω })))                                 (Arxiv190100911CascadeCodDeepen.condEnt p' (fun ω => V (π ω)) Z')))))",
+      "Arxiv190100911CascadeCodDeepen.sum_telescope": "∀ {ι : Type} [inst : LinearOrder ι] (G : Finset ι → Real) (s : Finset ι),   Eq (instHSub.hSub (G s) (G Finset.instEmptyCollection.emptyCollection))     (s.sum fun j =>       instHSub.hSub (G (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.le j x) s))         (G (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt j x) s)))",
+      "Arxiv190100911CascadeCodDeepen.condEnt_chain": "∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {A : ι → Type} {Ω ζ : Type} [inst_2 : Fintype Ω] (p : Ω → Real)   (W : (i : ι) → Ω → A i) (Z : Ω → ζ),   Eq (Arxiv190100911CascadeCodDeepen.condEnt p (fun ω i => W i ω) Z)     (Finset.univ.sum fun j =>       Arxiv190100911CascadeCodDeepen.condEnt p (W j) fun ω =>         {           fst :=             Arxiv190100911CascadeCodDeepen.res W               (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt j x) Finset.univ) ω,           snd := Z ω })",
+      "Arxiv190100911CascadeCodDeepen.condEnt_le_messages": "∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {A : ι → Type} {M : ι → ι → Type} {Ω ζ : Type}   [inst_2 : Fintype Ω] {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (W : (i : ι) → Ω → A i) (S : (i j : ι) → Ω → M i j) (Z : Ω → ζ),       (∀ (i j : ι), Arxiv190100911CascadeCodDeepen.Det (W i) (S i j)) →         ∀ (j : ι),           (∀ (ω ω' : Ω), Eq (Z ω) (Z ω') → (∀ (i : ι), Ne i j → Eq (S i j ω) (S i j ω')) → Eq (W j ω) (W j ω')) →             Real.instLE.le               (Arxiv190100911CascadeCodDeepen.condEnt p (W j) fun ω =>                 {                   fst :=                     Arxiv190100911CascadeCodDeepen.res W                       (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt j x) Finset.univ) ω,                   snd := Z ω })               ((Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x j) Finset.univ).sum                 fun i =>                 instHSub.hSub (Arxiv190100911CascadeCodDeepen.condEnt p (S i j) Z)                   (Arxiv190100911CascadeCodDeepen.condEnt p (S i j) fun ω =>                     {                       fst :=                         Arxiv190100911CascadeCodDeepen.res W                           (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt i x) Finset.univ)                           ω,                       snd := Z ω }))",
+      "Arxiv190100911CascadeCodDeepen.ordered_repair": "∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {A : ι → Type} {M : ι → ι → Type} (r : Nat) {Ω ζ : Type}   [inst_2 : Fintype Ω] {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (W : (i : ι) → Ω → A i) (S : (i j : ι) → Ω → M i j) (Z : Ω → ζ),       (∀ (i j : ι), Arxiv190100911CascadeCodDeepen.Det (W i) (S i j)) →         (∀ (j : ι) (ω ω' : Ω), Eq (Z ω) (Z ω') → (∀ (i : ι), Ne i j → Eq (S i j ω) (S i j ω')) → Eq (W j ω) (W j ω')) →           Real.instLE.le             (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)               (Arxiv190100911CascadeCodDeepen.condEnt p (fun ω i => W i ω) Z))             (instHAdd.hAdd               (Finset.univ.sum fun j =>                 (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x j) Finset.univ).sum                   fun i => Arxiv190100911CascadeCodDeepen.condEnt p (S i j) Z)               (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHSub.hSub r.cast 1)) 2)                 (Finset.univ.sum fun i => Arxiv190100911CascadeCodDeepen.condEnt p (W i) Z)))",
+      "Arxiv190100911CascadeCodDeepen.ent_res_le_sum": "∀ {Ω : Type} [inst : Fintype Ω] {p : Ω → Real} {ι : Type} [DecidableEq ι] {A : ι → Type},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 →       ∀ (W : (i : ι) → Ω → A i) (s : Finset ι),         Real.instLE.le (Arxiv190100911CascadeCodDeepen.ent p (Arxiv190100911CascadeCodDeepen.res W s))           (s.sum fun i => Arxiv190100911CascadeCodDeepen.ent p (W i))",
+      "Arxiv190100911CascadeCodDeepen.ent_uniform": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} [Nonempty Ω] {X : Ω → α},   Function.Injective X →     Eq (Arxiv190100911CascadeCodDeepen.ent (fun x => Real.instInv.inv (Fintype.card Ω).cast) X)       (Real.log (Fintype.card Ω).cast)",
+      "Arxiv190100911CascadeCodDeepen.ordered_repair_code": "∀ {n q : Nat} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) [inst : Fintype C.File] {p : C.File → Real},   instLTNat.lt 0 n →     (∀ (f : C.File), Real.instLT.lt 0 (p f)) →       Eq (Finset.univ.sum fun f => p f) 1 →         ∀ (T : Finset (Fin n)) (r : Nat) {ι : Type} [inst_1 : LinearOrder ι] [inst_2 : Fintype ι]           (e : Equiv ι (Subtype fun i => SetLike.instMembership.mem T i)),           Real.instLE.le             (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)               (instHSub.hSub (Arxiv190100911CascadeCodDeepen.ent p fun f => f)                 ((Finset.booleanAlgebra.compl T).sum fun i => Arxiv190100911CascadeCodDeepen.ent p (C.W i))))             (instHAdd.hAdd               (Finset.univ.sum fun j =>                 Finset.univ.sum fun i =>                   ite (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt i j)                     (Arxiv190100911CascadeCodDeepen.ent p fun f =>                       C.S (EquivLike.toFunLike.coe e i).val (EquivLike.toFunLike.coe e j).val                         (C.W (EquivLike.toFunLike.coe e i).val f))                     0)               (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHSub.hSub r.cast 1)) 2)                 (T.sum fun i => Arxiv190100911CascadeCodDeepen.ent p (C.W i))))",
+      "Arxiv190100911CascadeCodDeepen.subset_repair_code": "∀ {n q : Nat} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) [inst : Fintype C.File] {p : C.File → Real},   instLTNat.lt 0 n →     (∀ (f : C.File), Real.instLT.lt 0 (p f)) →       Eq (Finset.univ.sum fun f => p f) 1 →         ∀ (T : Finset (Fin n)) (r : Nat),           Real.instLE.le             (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)               (instHSub.hSub (Arxiv190100911CascadeCodDeepen.ent p fun f => f)                 ((Finset.booleanAlgebra.compl T).sum fun i => Arxiv190100911CascadeCodDeepen.ent p (C.W i))))             (instHAdd.hAdd               (instHDiv.hDiv                 (T.sum fun i =>                   T.sum fun j => ite (Eq i j) 0 (Arxiv190100911CascadeCodDeepen.ent p fun f => C.S i j (C.W i f)))                 2)               (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHSub.hSub r.cast 1)) 2)                 (T.sum fun i => Arxiv190100911CascadeCodDeepen.ent p (C.W i))))",
+      "Arxiv190100911CascadeCodDeepen.code_bounds": "∀ {n q : Nat},   instLENat.le 2 n →     instLENat.le 2 q →       ∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q),         Exists fun h =>           Exists fun m =>             And (∀ (i : Fin n), And (Real.instLE.le 0 (h i)) (Real.instLE.le (h i) (C.len i).cast))               (And (∀ (i j : Fin n), And (Real.instLE.le 0 (m i j)) (Real.instLE.le (m i j) (C.msgLen i j).cast))                 (And (∀ (i : Fin n), Real.instLE.le (h i) (instHSub.hSub (Finset.univ.sum fun j => h j) C.fileSize))                   (∀ (T : Finset (Fin n)) (r : Nat),                     Real.instLE.le                       (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => h i))                         (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                           (instHSub.hSub (Finset.univ.sum fun i => h i) C.fileSize)))                       (instHDiv.hDiv (T.sum fun i => T.sum fun j => ite (Eq i j) 0 (m i j)) 2))))",
+      "Arxiv190100911CascadeCodDeepen.limit_of_achievable": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {L : Finset (Finset (Fin n))},       SetLike.instMembership.mem L Finset.univ →         ∀ {q : Nat},           instLENat.le 2 q →             ∀ {α : Fin n → Real} {B : Finset (Fin n) → Real} {F : Real},               Arxiv190100911CascadeCodDeepen.Achievable q L α B F →                 Exists fun a =>                   Exists fun b =>                     And                       (∀ (i : Fin n),                         And (Real.instLE.le 0 (a i))                           (And (Real.instLE.le (a i) (α i))                             (Real.instLE.le (a i) (instHSub.hSub (Finset.univ.sum fun j => a j) F))))                       (And (∀ (i j : Fin n), Real.instLE.le 0 (b i j))                         (And (∀ (i j : Fin n), Eq (b i j) (b j i))                           (And (∀ (i : Fin n), Eq (b i i) 0)                             (And                               (∀ (T : Finset (Fin n)),                                 SetLike.instMembership.mem L T →                                   Real.instLE.le (instHDiv.hDiv (T.sum fun i => T.sum fun j => b i j) 2) (B T))                               (∀ (T : Finset (Fin n)) (r : Nat),                                 Real.instLE.le                                   (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => a i))                                     (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                                       (instHSub.hSub (Finset.univ.sum fun i => a i) F)))                                   (instHDiv.hDiv (T.sum fun i => T.sum fun j => b i j) 2))))))",
+      "Arxiv190100911CascadeCodDeepen.layer_repair": "∀ {n q : Nat} {S : Finset (Fin n)} {p : Fin n},   SetLike.instMembership.mem S p →     ∀ (v w : Arxiv190100911CascadeCodDeepen.LayerFile q S p) {i : Fin n},       SetLike.instMembership.mem S i →         (∀ (j : Fin n), SetLike.instMembership.mem S j → Ne j i → Eq (v.val j) (w.val j)) → Eq (v.val i) (w.val i)",
+      "Arxiv190100911CascadeCodDeepen.layer_card": "∀ {n q : Nat} [NeZero q] {S : Finset (Fin n)} {p : Fin n},   SetLike.instMembership.mem S p →     And (Finite (Arxiv190100911CascadeCodDeepen.LayerFile q S p))       (Eq (Nat.card (Arxiv190100911CascadeCodDeepen.LayerFile q S p)) (instHPow.hPow q (instHSub.hSub S.card 1)))",
+      "Arxiv190100911CascadeCodDeepen.exists_layerSuperposition": "∀ {n q : Nat} [NeZero q] {m : Nat} (S : Fin m → Finset (Fin n)) (p : Fin m → Fin n),   (∀ (k : Fin m), SetLike.instMembership.mem (S k) (p k)) →     Exists fun C => Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S",
+      "Arxiv190100911CascadeCodDeepen.sum_pairs_layer": "∀ {n : Nat} (S T : Finset (Fin n)),   Eq     (T.sum fun i =>       T.sum fun j => ite (Eq i j) 0 (ite (And (SetLike.instMembership.mem S i) (SetLike.instMembership.mem S j)) 1 0))     (instHMul.hMul (Finset.instInter.inter S T).card.cast (instHSub.hSub (Finset.instInter.inter S T).card.cast 1))",
+      "Arxiv190100911CascadeCodDeepen.exists_det_ne_zero": "∀ {m : Type} {n : Nat} (A : Matrix m (Fin n) Real),   (∀ (v : Fin n → Real), (∀ (k : m), Eq (Finset.univ.sum fun j => instHMul.hMul (A k j) (v j)) 0) → Eq v 0) →     Exists fun f => And (Function.Injective f) (Ne (A.submatrix f id).det 0)",
+      "Arxiv190100911CascadeCodDeepen.exists_integral_rounding": "∀ {m : Type} [Fintype m] {n : Nat} (A : Matrix m (Fin n) Int),   A.IsTotallyUnimodular →     (∀ (i : Fin n), Exists fun k => ∀ (j : Fin n), Eq (A k j) (ite (Eq j i) 1 0)) →       ∀ (x : Fin n → Real),         Exists fun z =>           ∀ (k : m),             And               (Int.instLEInt.le (Int.floor (Finset.univ.sum fun j => instHMul.hMul (A k j).cast (x j)))                 (Finset.univ.sum fun j => instHMul.hMul (A k j) (z j)))               (Int.instLEInt.le (Finset.univ.sum fun j => instHMul.hMul (A k j) (z j))                 (Int.ceil (Finset.univ.sum fun j => instHMul.hMul (A k j).cast (x j))))",
+      "Arxiv190100911CascadeCodDeepen.exists_rounding": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →     ∀ (x : Fin n → Real),       Exists fun z =>         And (∀ (i : Fin n), And (Int.instLEInt.le (Int.floor (x i)) (z i)) (Int.instLEInt.le (z i) (Int.ceil (x i))))           (∀ (T : Finset (Fin n)),             SetLike.instMembership.mem L T →               And (Int.instLEInt.le (Int.floor (T.sum fun i => x i)) (T.sum fun i => z i))                 (Int.instLEInt.le (T.sum fun i => z i) (Int.ceil (T.sum fun i => x i))))",
+      "Arxiv190100911CascadeCodDeepen.rounding_bounds": "∀ {A z : Int} {d : Nat},   instLTNat.lt 0 d →     Int.instLEInt.le (Int.floor (instHDiv.hDiv A.cast d.cast)) z →       Int.instLEInt.le z (Int.ceil (instHDiv.hDiv A.cast d.cast)) →         ∀ (c : Int),           And (Int.instLEInt.le (instHMul.hMul d.cast c) A → Int.instLEInt.le c z)             (Int.instLEInt.le A (instHMul.hMul d.cast c) → Int.instLEInt.le z c)",
+      "Arxiv190100911CascadeCodDeepen.exists_balanced_sets": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →     ∀ (l : Finset (Fin n) → Int) (ρ : Nat) (a : Fin n → Int),       (∀ (i : Fin n), And (Int.instLEInt.le 0 (a i)) (Int.instLEInt.le (a i) ρ.cast)) →         (∀ (T : Finset (Fin n)),             SetLike.instMembership.mem L T →               And (Int.instLEInt.le (instHMul.hMul ρ.cast (l T)) (T.sum fun i => a i))                 (Int.instLEInt.le (T.sum fun i => a i) (instHMul.hMul ρ.cast (instHAdd.hAdd (l T) 1)))) →           Exists fun S =>             And (∀ (i : Fin n), Eq (a i) (Finset.univ.sum fun k => ite (SetLike.instMembership.mem (S k) i) 1 0))               (∀ (k : Fin ρ) (T : Finset (Fin n)),                 SetLike.instMembership.mem L T →                   And (Int.instLEInt.le (l T) (Finset.instInter.inter (S k) T).card.cast)                     (Int.instLEInt.le (Finset.instInter.inter (S k) T).card.cast (instHAdd.hAdd (l T) 1)))",
+      "Arxiv190100911CascadeCodDeepen.div_bounds": "∀ (A : Int) (R : Nat),   (Eq R 0 → Eq A 0) →     And (Int.instLEInt.le (instHMul.hMul R.cast (instHDiv.hDiv A R.cast)) A)       (Int.instLEInt.le A (instHMul.hMul R.cast (instHAdd.hAdd (instHDiv.hDiv A R.cast) 1)))",
+      "Arxiv190100911CascadeCodDeepen.sum_card_inter": "∀ {n m : Nat} (S : Fin m → Finset (Fin n)) (a : Fin n → Int),   (∀ (i : Fin n), Eq (a i) (Finset.univ.sum fun k => ite (SetLike.instMembership.mem (S k) i) 1 0)) →     ∀ (T : Finset (Fin n)),       Eq (Finset.univ.sum fun k => (Finset.instInter.inter (S k) T).card.cast) (T.sum fun i => a i)",
+      "Arxiv190100911CascadeCodDeepen.exists_common_den": "∀ (s : Finset Rat),   Exists fun D =>     And (instLTNat.lt 0 D)       (∀ (x : Rat), SetLike.instMembership.mem s x → Exists fun z => Eq (instHMul.hMul D.cast x) z.cast)",
+      "Arxiv190100911CascadeCodDeepen.exists_mult_near_int": "∀ {n : Nat} (x : Fin n → Real) {δ : Real},   Real.instLT.lt 0 δ →     Exists fun k =>       And (instLTNat.lt 0 k)         (Exists fun z => ∀ (i : Fin n), Real.instLT.lt (abs (instHSub.hSub (instHMul.hMul k.cast (x i)) (z i).cast)) δ)",
+      "Arxiv190100911CascadeCodDeepen.exists_triangle": "∀ (r : Nat), Exists fun c => Eq (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2) c.cast",
+      "Arxiv190100911CascadeCodDeepen.exists_integral_data": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   instLTNat.lt 0 n →     ∀ (α : Fin n → Rat) (B : Finset (Fin n) → Rat) (F : Rat),       Rat.instLE.le 0 F →         Arxiv190100911CascadeCodDeepen.Conditions L (fun i => (α i).cast) (fun T => (B T).cast) F.cast →           Exists fun N =>             Exists fun a =>               Exists fun R =>                 Exists fun F' =>                   And (instLTNat.lt 0 N)                     (And (∀ (i : Fin n), Real.instLE.le (a i).cast (instHMul.hMul N.cast (α i).cast))                       (And (Eq F'.cast (instHMul.hMul N.cast F.cast))                         (And (∀ (i : Fin n), instLENat.le (a i) R)                           (And (Eq (instHAdd.hAdd F' R) (Finset.univ.sum fun i => a i))                             (Arxiv190100911CascadeCodDeepen.TrafficBound L (fun T => instHMul.hMul N.cast (B T).cast)                               (fun i => (a i).cast) R.cast)))))",
+      "Arxiv190100911CascadeCodDeepen.achievable_of_conditions": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   instLENat.le 2 n →     SetLike.instMembership.mem L Finset.univ →       (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →         ∀ {q : Nat},           instLENat.le 2 q →             ∀ {α : Fin n → Real} {B : Finset (Fin n) → Real} {F : Real},               (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                 (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                   Arxiv190100911CascadeCodDeepen.Conditions L α B F →                     Arxiv190100911CascadeCodDeepen.Achievable q L α B F",
+      "Arxiv190100911CascadeCodDeepen.sum_eq_submatrix": "∀ {n : Nat} {L : Finset (Finset (Fin n))} {K : Type u_1} [inst : Ring K] {k : Nat}   (f : Fin k → Subtype fun T => SetLike.instMembership.mem L T) (g : Fin k → Fin n),   Function.Injective g →     ∀ (w : Fin n → K),       (∀ (i : Fin n), Not (Set.instMembership.mem (Set.range g) i) → Eq (w i) 0) →         ∀ (l : Fin k),           Eq ((f l).val.sum fun i => w i)             (Finset.univ.sum fun j =>               instHMul.hMul ((Arxiv190100911CascadeCodDeepen.incidence L).submatrix f g l j).cast (w (g j)))",
+      "Arxiv190100911CascadeCodDeepen.exists_fractional_point": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   Not (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular →     Exists fun x =>       Exists fun k =>         Exists fun t =>           And (∀ (l : Fin k), SetLike.instMembership.mem L (t l))             (And (∀ (i : Fin n), And (Rat.instLE.le 0 (x i)) (Rat.instLT.lt (x i) 1))               (And (Ne x 0)                 (And (∀ (l : Fin k), Exists fun m => Eq ((t l).sum fun i => x i) m.cast)                   (∀ (v : Fin n → Real),                     (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) →                       (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0))))",
+      "Arxiv190100911CascadeCodDeepen.one_lt_sum": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), And (Real.instLE.le 0 (x i)) (Real.instLT.lt (x i) 1)) →     Ne x 0 →       ∀ {k : Nat} (t : Fin k → Finset (Fin n)) (m : Fin k → Nat),         (∀ (l : Fin k), Eq ((t l).sum fun i => x i) (m l).cast) →           (∀ (v : Fin n → Real),               (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) → (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0) →             Real.instLT.lt 1 (Finset.univ.sum fun i => x i)",
+      "Arxiv190100911CascadeCodDeepen.pairSum": "{n : Nat} → (Fin n → Fin n → Real) → Finset (Fin n) → Real",
+      "Arxiv190100911CascadeCodDeepen.pairSum_insert": "∀ {n : Nat} {b : Fin n → Fin n → Real},   (∀ (i j : Fin n), Eq (b i j) (b j i)) →     (∀ (i : Fin n), Eq (b i i) 0) →       ∀ {T : Finset (Fin n)} {i : Fin n},         Not (SetLike.instMembership.mem T i) →           Eq (Arxiv190100911CascadeCodDeepen.pairSum b (Finset.instInsert.insert i T))             (instHAdd.hAdd (Arxiv190100911CascadeCodDeepen.pairSum b T) (instHMul.hMul 2 (T.sum fun j => b i j)))",
+      "Arxiv190100911CascadeCodDeepen.pairSum_erase": "∀ {n : Nat} {b : Fin n → Fin n → Real},   (∀ (i j : Fin n), Eq (b i j) (b j i)) →     (∀ (i : Fin n), Eq (b i i) 0) →       ∀ {T : Finset (Fin n)} {i : Fin n},         SetLike.instMembership.mem T i →           Eq (Arxiv190100911CascadeCodDeepen.pairSum b T)             (instHAdd.hAdd (Arxiv190100911CascadeCodDeepen.pairSum b (T.erase i))               (instHMul.hMul 2 (T.sum fun j => b i j)))",
+      "Arxiv190100911CascadeCodDeepen.pairSum_univ": "∀ {n : Nat} {b : Fin n → Fin n → Real},   (∀ (i j : Fin n), Eq (b i j) (b j i)) →     ∀ (T : Finset (Fin n)),       Eq (Arxiv190100911CascadeCodDeepen.pairSum b Finset.univ)         (instHAdd.hAdd           (instHAdd.hAdd (Arxiv190100911CascadeCodDeepen.pairSum b T)             (Arxiv190100911CascadeCodDeepen.pairSum b (Finset.booleanAlgebra.compl T)))           (instHMul.hMul 2 ((Finset.booleanAlgebra.compl T).sum fun i => T.sum fun j => b i j)))",
+      "Arxiv190100911CascadeCodDeepen.forced_storage": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), Real.instLE.le 0 (x i)) →     ∀ {s : Real},       Eq (Finset.univ.sum fun i => x i) s →         Real.instLT.lt 1 s →           ∀ {k : Nat} (t : Fin k → Finset (Fin n)) (m : Fin k → Nat),             (∀ (l : Fin k), Eq ((t l).sum fun i => x i) (m l).cast) →               (∀ (v : Fin n → Real),                   (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) → (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0) →                 ∀ {f : Nat},                   Real.instLT.lt s (instHAdd.hAdd f.cast 1) →                     ∀ {a : Fin n → Real} {b : Fin n → Fin n → Real},                       (∀ (i : Fin n), And (Real.instLE.le 0 (a i)) (Real.instLE.le (a i) (x i))) →                         (∀ (l : Fin k),                             Real.instLE.le (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b (t l)) 2)                               (instHDiv.hDiv (instHMul.hMul (m l).cast (instHSub.hSub (m l).cast 1)) 2)) →                           Real.instLE.le (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b Finset.univ) 2)                               (instHSub.hSub (instHMul.hMul f.cast s)                                 (instHDiv.hDiv (instHMul.hMul f.cast (instHAdd.hAdd f.cast 1)) 2)) →                             (∀ (T : Finset (Fin n)) (r : Nat),                                 Real.instLE.le                                   (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => a i))                                     (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                                       (instHSub.hSub (Finset.univ.sum fun i => a i) (instHSub.hSub s 1))))                                   (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b T) 2)) →                               Eq a x",
+      "Arxiv190100911CascadeCodDeepen.forced_rows": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), Real.instLE.le 0 (x i)) →     ∀ {s : Real},       Eq (Finset.univ.sum fun i => x i) s →         ∀ {f : Nat},           Real.instLT.lt s (instHAdd.hAdd f.cast 1) →             ∀ {b : Fin n → Fin n → Real},               (∀ (i j : Fin n), Real.instLE.le 0 (b i j)) →                 (∀ (i j : Fin n), Eq (b i j) (b j i)) →                   (∀ (i : Fin n), Eq (b i i) 0) →                     Real.instLE.le (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b Finset.univ) 2)                         (instHSub.hSub (instHMul.hMul f.cast s)                           (instHDiv.hDiv (instHMul.hMul f.cast (instHAdd.hAdd f.cast 1)) 2)) →                       (∀ (T : Finset (Fin n)) (r : Nat),                           Real.instLE.le                             (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => x i))                               (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2))                             (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b T) 2)) →                         ∀ {T : Finset (Fin n)} {m : Nat},                           Eq (T.sum fun i => x i) m.cast →                             Real.instLE.le (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b T) 2)                                 (instHDiv.hDiv (instHMul.hMul m.cast (instHSub.hSub m.cast 1)) 2) →                               ∀ (i : Fin n),                                 Eq (T.sum fun j => b i j)                                   (instHSub.hSub (instHMul.hMul m.cast (x i))                                     (ite (SetLike.instMembership.mem T i) (x i) 0))",
+      "Arxiv190100911CascadeCodDeepen.obstruction": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), And (Real.instLE.le 0 (x i)) (Real.instLT.lt (x i) 1)) →     Ne x 0 →       ∀ {s : Real},         Eq (Finset.univ.sum fun i => x i) s →           ∀ {k : Nat} (t : Fin k → Finset (Fin n)) (m : Fin k → Nat),             (∀ (l : Fin k), Eq ((t l).sum fun i => x i) (m l).cast) →               (∀ (v : Fin n → Real),                   (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) → (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0) →                 ∀ {f : Nat},                   Real.instLT.lt s (instHAdd.hAdd f.cast 1) →                     ∀ {a : Fin n → Real} {b : Fin n → Fin n → Real},                       (∀ (i : Fin n), And (Real.instLE.le 0 (a i)) (Real.instLE.le (a i) (x i))) →                         (∀ (i j : Fin n), Real.instLE.le 0 (b i j)) →                           (∀ (i j : Fin n), Eq (b i j) (b j i)) →                             (∀ (i : Fin n), Eq (b i i) 0) →                               (∀ (l : Fin k),                                   Real.instLE.le (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b (t l)) 2)                                     (instHDiv.hDiv (instHMul.hMul (m l).cast (instHSub.hSub (m l).cast 1)) 2)) →                                 Real.instLE.le (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b Finset.univ) 2)                                     (instHSub.hSub (instHMul.hMul f.cast s)                                       (instHDiv.hDiv (instHMul.hMul f.cast (instHAdd.hAdd f.cast 1)) 2)) →                                   (∀ (T : Finset (Fin n)) (r : Nat),                                       Real.instLE.le                                         (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => a i))                                           (instHMul.hMul                                             (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                                             (instHSub.hSub (Finset.univ.sum fun i => a i) (instHSub.hSub s 1))))                                         (instHDiv.hDiv (Arxiv190100911CascadeCodDeepen.pairSum b T) 2)) →                                     False",
+      "Arxiv190100911CascadeCodDeepen.phi": "Rat → Rat",
+      "Arxiv190100911CascadeCodDeepen.le_phi": "∀ (y : Rat) (r : Int),   Rat.instLE.le     (instHSub.hSub (instHMul.hMul r.cast y) (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2))     (Arxiv190100911CascadeCodDeepen.phi y)",
+      "Arxiv190100911CascadeCodDeepen.phi_nonneg": "∀ (y : Rat), Rat.instLE.le 0 (Arxiv190100911CascadeCodDeepen.phi y)",
+      "Arxiv190100911CascadeCodDeepen.phi_natCast": "∀ (m : Nat),   Eq (Arxiv190100911CascadeCodDeepen.phi m.cast) (instHDiv.hDiv (instHMul.hMul m.cast (instHSub.hSub m.cast 1)) 2)"
+    },
+    "verify_axiom_queries_count": 91,
+    "trusted_definition_surface": [
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.File (Arxiv190100911CascadeCodDeepen.Defs)",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.S (Arxiv190100911CascadeCodDeepen.Defs)",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.W (Arxiv190100911CascadeCodDeepen.Defs)",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.len (Arxiv190100911CascadeCodDeepen.Defs)",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.msgLen (Arxiv190100911CascadeCodDeepen.Defs)"
+    ],
+    "custom_definition_count": 5,
+    "spec_comparator_checked": 23,
+    "spec_comparator_theorems_checked": 7,
+    "spec_comparator_definitions_checked": 16,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular ↔ ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → (Arxiv190100911CascadeCodDeepen.Achievable q L α B F ↔ Arxiv190100911CascadeCodDeepen.Conditions L α B F)) ∧ ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → (∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R → ∃ (S : Fin R → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑F ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T) ∧ ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), 0 < N ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑N * ↑F ∧ (∀ (i : Fin n), ↑(C.len i) ≤ ↑N * ↑(α i)) ∧ ∀ T ∈ L, C.traffic T ≤ ↑N * ↑(B T)) ∧ (¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F ∧ ∀ (q : ℕ), 2 ≤ q → ¬Arxiv190100911CascadeCodDeepen.Achievable q L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F)",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular ↔ ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → (Arxiv190100911CascadeCodDeepen.Achievable q L α B F ↔ Arxiv190100911CascadeCodDeepen.Conditions L α B F))",
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R → ∃ (S : Fin R → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑F ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T",
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), 0 < N ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑N * ↑F ∧ (∀ (i : Fin n), ↑(C.len i) ≤ ↑N * ↑(α i)) ∧ ∀ T ∈ L, C.traffic T ≤ ↑N * ↑(B T)",
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F ∧ ∀ (q : ℕ), 2 ≤ q → ¬Arxiv190100911CascadeCodDeepen.Achievable q L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F",
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Achievable q L α B F → Arxiv190100911CascadeCodDeepen.Conditions L α B F",
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": "∀ (n q m : ℕ), 2 ≤ q → ∀ (S : Fin m → Finset (Fin n)), (∀ (k : Fin m), (S k).Nonempty) → (∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S) ∧ ∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S → C.fileSize = ∑ k : Fin m, (↑(S k).card - 1) ∧ (∀ (i : Fin n), C.len i = {k : Fin m | i ∈ S k}.card) ∧ ∀ (T : Finset (Fin n)), C.traffic T = ∑ k : Fin m, ↑(S k ∩ T).card * (↑(S k ∩ T).card - 1) / 2"
+    },
+    "statement_sha256": {
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": "b17fe7da9441cf5c27fa3626931de4b065c1f947b8cebf556ff49c120db7115e",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": "eb2da195a409e4702c7d5daed1cdeb2519b56f8688e99310f4373ca2175f3907",
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": "775a7f811ce208398b36a3b614d49048be49c3650f771d6edd78476fa289b0a0",
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": "418f7d7fefd6af916d17286a42330c9bdf817e27affe1a2ce5cd3879b0723a4f",
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": "10d22a1cb95ec97a0c3981c7f3f17e449377fd9f7899a9b596fea8a1fbdb080f",
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": "ec45154fa4faea441d9147723bd48040a83b6b2a8587bfb43f470f7f735a10e5",
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": "462dcffacfb2e98727a743dc7e3bebde32d0cfc33790a709434a6b23c591b89d"
+    },
+    "binders": {
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": 4,
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": 4,
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": 15,
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": 14,
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": 5,
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": 13,
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": 6
+    },
+    "witness_coverage": {
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": "required",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": "required",
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": "required",
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": "required",
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": "required",
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": "required",
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": "required"
+    },
+    "nonvacuity": {
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True",
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (a : Fin n → ℕ) (R : ℕ) (F : ℕ) (B : Finset (Fin n) → ℝ) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : ∀ (i : Fin n), a i ≤ R) (_ : F + R = ∑ i : Fin n, a i) (_ : Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R), True",
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F), True",
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : ¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular), True",
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : Arxiv190100911CascadeCodDeepen.Achievable q L α B F), True",
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": "∃ (n : ℕ) (q : ℕ) (m : ℕ) (_ : 2 ≤ q) (S : Fin m → Finset (Fin n)) (_ : ∀ (k : Fin m), (S k).Nonempty), True"
+    },
+    "witnesses": {
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": [
+        "Arxiv190100911CascadeCodDeepen.witness_conditions_of_achievable"
+      ],
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": [
+        "Arxiv190100911CascadeCodDeepen.witness_exists_rational_not_achievable"
+      ],
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": [
+        "Arxiv190100911CascadeCodDeepen.witness_group_budget_iff_totallyUnimodular",
+        "Arxiv190100911CascadeCodDeepen.witness_totallyUnimodular_iff_achievable_iff_conditions"
+      ],
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": [
+        "Arxiv190100911CascadeCodDeepen.witness_integral_data_layers"
+      ],
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": [
+        "Arxiv190100911CascadeCodDeepen.witness_layerSuperposition_exists_and_measures"
+      ],
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": [
+        "Arxiv190100911CascadeCodDeepen.witness_rational_data_layers"
+      ],
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": [
+        "Arxiv190100911CascadeCodDeepen.witness_group_budget_iff_totallyUnimodular",
+        "Arxiv190100911CascadeCodDeepen.witness_totallyUnimodular_iff_achievable_iff_conditions"
+      ]
+    },
+    "surface": [
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.mk",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+      "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition",
+      "Arxiv190100911CascadeCodDeepen.LayerFile",
+      "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "Arxiv190100911CascadeCodDeepen.Conditions",
+      "Arxiv190100911CascadeCodDeepen.Achievable",
+      "Arxiv190100911CascadeCodDeepen.incidence"
+    ],
+    "domain_model_surface": [
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+      "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+      "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition",
+      "Arxiv190100911CascadeCodDeepen.LayerFile",
+      "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "Arxiv190100911CascadeCodDeepen.Conditions",
+      "Arxiv190100911CascadeCodDeepen.Achievable",
+      "Arxiv190100911CascadeCodDeepen.incidence"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+        "details": [
+          "Nat.card",
+          "Real.logb"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.msgLen"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_exactRepairCode_without_messages",
+        "statement": "¬∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), 0 < C.fileSize ∧ ∀ (i j : Fin 2), C.msgLen i j = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.Achievable"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_achievable_without_traffic",
+        "statement": "¬Arxiv190100911CascadeCodDeepen.Achievable 2 {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 0) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.incidence"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_totallyUnimodular_triangle",
+        "statement": "¬(Arxiv190100911CascadeCodDeepen.incidence {{0, 1}, {1, 2}, {0, 2}, Finset.univ}).IsTotallyUnimodular"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.File",
+          "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.isLayerSuperposition_mirror",
+        "statement": "∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), Nat.card C.File = 2 ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C fun (x : Fin 1) => Finset.univ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+          "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_isLayerSuperposition_singleton",
+        "statement": "¬∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), 0 < C.fileSize ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C fun (x : Fin 1) => {0}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.Achievable"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.achievable_mirror",
+        "statement": "Arxiv190100911CascadeCodDeepen.Achievable 2 {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.TrafficBound"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_trafficBound_zero",
+        "statement": "¬Arxiv190100911CascadeCodDeepen.TrafficBound {Finset.univ} (fun (x : Finset (Fin 2)) => 0) (fun (x : Fin 2) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.File",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.len",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.msgLen"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.exactRepairCode_mirror",
+        "statement": "∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), Nat.card C.File = 2 ∧ (∀ (i : Fin 2), C.len i = 1) ∧ ∀ (i j : Fin 2), C.msgLen i j = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.incidence"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.witness_exists_rational_not_achievable",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : ¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.incidence"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.incidence_of_mem",
+        "statement": "Arxiv190100911CascadeCodDeepen.incidence {{0}} ⟨{0}, ⋯⟩ 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.traffic_of_card_le_one",
+        "statement": "∀ {n q : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) (T : Finset (Fin n)), T.card ≤ 1 → C.traffic T = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.traffic_of_equal_messages",
+        "statement": "∀ {n q : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) (T : Finset (Fin n)) (β : ℕ), (∀ i ∈ T, ∀ j ∈ T, i ≠ j → C.msgLen i j = β) → C.traffic T = ↑β * (↑T.card * (↑T.card - 1) / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.traffic_ne_two",
+        "statement": "∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), (∀ (i j : Fin 2), C.msgLen i j = 1) → C.traffic Finset.univ ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.Conditions"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_conditions_without_traffic",
+        "statement": "¬Arxiv190100911CascadeCodDeepen.Conditions {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 0) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv190100911CascadeCodDeepen.witness_layerSuperposition_exists_and_measures",
+        "statement": "∃ (n : ℕ) (q : ℕ) (m : ℕ) (_ : 2 ≤ q) (S : Fin m → Finset (Fin n)) (_ : ∀ (k : Fin m), (S k).Nonempty), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.incidence",
+          "Arxiv190100911CascadeCodDeepen.Conditions"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.witness_rational_data_layers",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.LayerFile"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_layerFile_parity",
+        "statement": "¬∃ (v : Arxiv190100911CascadeCodDeepen.LayerFile 2 Finset.univ 0), ↑v 0 ≠ ↑v 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.File",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.fileSize_eq_one",
+        "statement": "∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), Nat.card C.File = 2 ∧ C.fileSize = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.msgLen",
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.traffic_mirror",
+        "statement": "∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), (∀ (i j : Fin 2), C.msgLen i j = 1) ∧ C.traffic Finset.univ = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_isLayerSuperposition_empty",
+        "statement": "∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), ¬Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C fun (x : Fin 1) => ∅"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.incidence",
+          "Arxiv190100911CascadeCodDeepen.TrafficBound"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.witness_integral_data_layers",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (a : Fin n → ℕ) (R : ℕ) (F : ℕ) (B : Finset (Fin n) → ℝ) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : ∀ (i : Fin n), a i ≤ R) (_ : F + R = ∑ i : Fin n, a i) (_ : Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.incidence"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.incidence_of_notMem",
+        "statement": "Arxiv190100911CascadeCodDeepen.incidence {{0}} ⟨{0}, ⋯⟩ 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.Conditions"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.conditions_triangle",
+        "statement": "Arxiv190100911CascadeCodDeepen.Conditions {{0, 1}, {1, 2}, {0, 2}, Finset.univ} (fun (x : Fin 3) => 1 / 2) (fun (T : Finset (Fin 3)) => if T = Finset.univ then 1 / 2 else 0) (1 / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.Achievable"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.witness_conditions_of_achievable",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : Arxiv190100911CascadeCodDeepen.Achievable q L α B F), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.TrafficBound"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.trafficBound_one",
+        "statement": "Arxiv190100911CascadeCodDeepen.TrafficBound {Finset.univ} (fun (x : Finset (Fin 2)) => 1) (fun (x : Fin 2) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv190100911CascadeCodDeepen.witness_group_budget_iff_totallyUnimodular",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.fileSize_ne_two",
+        "statement": "∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode 2 2), Nat.card C.File = 2 → C.fileSize ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.Conditions"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.conditions_mirror",
+        "statement": "Arxiv190100911CascadeCodDeepen.Conditions {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv190100911CascadeCodDeepen.witness_totallyUnimodular_iff_achievable_iff_conditions",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.LayerFile"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.not_layerFile_outside",
+        "statement": "¬∃ (v : Arxiv190100911CascadeCodDeepen.LayerFile 2 {0, 1} 0), ↑v 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.incidence"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.totallyUnimodular_univ",
+        "statement": "∀ (n : ℕ), (Arxiv190100911CascadeCodDeepen.incidence {Finset.univ}).IsTotallyUnimodular"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv190100911CascadeCodDeepen.LayerFile"
+        ],
+        "name": "Arxiv190100911CascadeCodDeepen.layerFile_card",
+        "statement": "Nat.card (Arxiv190100911CascadeCodDeepen.LayerFile 2 Finset.univ 0) = 2"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "Arxiv190100911CascadeCodDeepen.achievable_mirror",
+        "Arxiv190100911CascadeCodDeepen.conditions_mirror",
+        "Arxiv190100911CascadeCodDeepen.conditions_triangle",
+        "Arxiv190100911CascadeCodDeepen.exactRepairCode_mirror",
+        "Arxiv190100911CascadeCodDeepen.fileSize_eq_one",
+        "Arxiv190100911CascadeCodDeepen.incidence_of_mem",
+        "Arxiv190100911CascadeCodDeepen.isLayerSuperposition_mirror",
+        "Arxiv190100911CascadeCodDeepen.layerFile_card",
+        "Arxiv190100911CascadeCodDeepen.totallyUnimodular_univ",
+        "Arxiv190100911CascadeCodDeepen.trafficBound_one",
+        "Arxiv190100911CascadeCodDeepen.traffic_mirror",
+        "Arxiv190100911CascadeCodDeepen.traffic_of_card_le_one",
+        "Arxiv190100911CascadeCodDeepen.traffic_of_equal_messages"
+      ],
+      "negative": [
+        "Arxiv190100911CascadeCodDeepen.fileSize_ne_two",
+        "Arxiv190100911CascadeCodDeepen.incidence_of_notMem",
+        "Arxiv190100911CascadeCodDeepen.not_achievable_without_traffic",
+        "Arxiv190100911CascadeCodDeepen.not_conditions_without_traffic",
+        "Arxiv190100911CascadeCodDeepen.not_exactRepairCode_without_messages",
+        "Arxiv190100911CascadeCodDeepen.not_isLayerSuperposition_empty",
+        "Arxiv190100911CascadeCodDeepen.not_isLayerSuperposition_singleton",
+        "Arxiv190100911CascadeCodDeepen.not_layerFile_outside",
+        "Arxiv190100911CascadeCodDeepen.not_layerFile_parity",
+        "Arxiv190100911CascadeCodDeepen.not_totallyUnimodular_triangle",
+        "Arxiv190100911CascadeCodDeepen.not_trafficBound_zero",
+        "Arxiv190100911CascadeCodDeepen.traffic_ne_two"
+      ]
+    }
+  },
+  "target": "Arxiv190100911CascadeCodDeepen",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "Arxiv190100911CascadeCodDeepen/Sanity.lean",
+  "source_files": 12,
+  "sources_sha256": "e404be69b9945705e2e33acc852c50f718e345ec9a6998b12ac2d63bf5af3b42",
+  "per_file_sha256": {
+    "Arxiv190100911CascadeCodDeepen.lean": "bf134fa36d8f0ac9040d77628795f2dcd8cfb0950141f5a692c4e6324cfdc386",
+    "Arxiv190100911CascadeCodDeepen/Defs.lean": "83213a59342a8b0cef1ae967b22d60dc3839102454093da83e53a7b1e0172f31",
+    "Arxiv190100911CascadeCodDeepen/Entropy.lean": "948dd5e38e18b22206caccece28e3dc022a3ca0eb75c98a932762310fee47e5a",
+    "Arxiv190100911CascadeCodDeepen/Layers.lean": "b098eb661a162ac3a13be41d8cb6dfc96316ba2ed80c46af713809cb179a15fe",
+    "Arxiv190100911CascadeCodDeepen/Main.lean": "67648608c97d8b49f45d28ed3a4e8484e3d4cb0f22364d2feda9376313e12b1f",
+    "Arxiv190100911CascadeCodDeepen/Necessity.lean": "d90882f880eee21f608e84d554982f4fddfff0e565f1aa566fb882cea2de98f4",
+    "Arxiv190100911CascadeCodDeepen/Obstruction.lean": "5f01a6dcaad95371cdb2534de3d79bc9cad90705121d812b3a98956ccf611cf3",
+    "Arxiv190100911CascadeCodDeepen/OrderedRepair.lean": "91f3c2af376aea2f86d97c10e64b854bdb0ea7a37340d0a480e0628abebed2bd",
+    "Arxiv190100911CascadeCodDeepen/Rounding.lean": "a3db44d8233e638fa64662bbe015120fbd2016f12b16546405138f324e922efb",
+    "Arxiv190100911CascadeCodDeepen/Sanity.lean": "007e1d035d5bc39d483fceab6a407812c00060f6bd34ad717e634535e0aaae49",
+    "Arxiv190100911CascadeCodDeepen/Sufficiency.lean": "bd1c9a92624910bcb011b8bf4e405b4e40a21c49224e5ac8df37295cdcd13cfb",
+    "Arxiv190100911CascadeCodDeepen/Verify.lean": "2ede7535d57fab634b33c15440f63a5d878743c2bf9333d8370b18dedb72ac85"
+  },
+  "inputs_sha256": {
+    "Arxiv190100911CascadeCodDeepen/Verify.lean": "2ede7535d57fab634b33c15440f63a5d878743c2bf9333d8370b18dedb72ac85",
+    "Arxiv190100911CascadeCodDeepen.lean": "bf134fa36d8f0ac9040d77628795f2dcd8cfb0950141f5a692c4e6324cfdc386",
+    "Arxiv190100911CascadeCodDeepen/Defs.lean": "83213a59342a8b0cef1ae967b22d60dc3839102454093da83e53a7b1e0172f31",
+    "Arxiv190100911CascadeCodDeepen/Entropy.lean": "948dd5e38e18b22206caccece28e3dc022a3ca0eb75c98a932762310fee47e5a",
+    "Arxiv190100911CascadeCodDeepen/Layers.lean": "b098eb661a162ac3a13be41d8cb6dfc96316ba2ed80c46af713809cb179a15fe",
+    "Arxiv190100911CascadeCodDeepen/Main.lean": "67648608c97d8b49f45d28ed3a4e8484e3d4cb0f22364d2feda9376313e12b1f",
+    "Arxiv190100911CascadeCodDeepen/Necessity.lean": "d90882f880eee21f608e84d554982f4fddfff0e565f1aa566fb882cea2de98f4",
+    "Arxiv190100911CascadeCodDeepen/Obstruction.lean": "5f01a6dcaad95371cdb2534de3d79bc9cad90705121d812b3a98956ccf611cf3",
+    "Arxiv190100911CascadeCodDeepen/OrderedRepair.lean": "91f3c2af376aea2f86d97c10e64b854bdb0ea7a37340d0a480e0628abebed2bd",
+    "Arxiv190100911CascadeCodDeepen/Rounding.lean": "a3db44d8233e638fa64662bbe015120fbd2016f12b16546405138f324e922efb",
+    "Arxiv190100911CascadeCodDeepen/Sufficiency.lean": "bd1c9a92624910bcb011b8bf4e405b4e40a21c49224e5ac8df37295cdcd13cfb",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "41810b29af1bd089fc21fa3aece28d0d3b325c26bd7b6954932826849b978cd7"
+  },
+  "per_file_code_signatures": {
+    "Arxiv190100911CascadeCodDeepen.lean": {
+      "code_sha256": "3f2efb8c1513146ef525b00efec4de75507548dcfa10cbf75e8deee76d60f52e",
+      "code_lines": 10,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Defs.lean": {
+      "code_sha256": "2fcce36ff36095438d937e8373a44b6e9e2321e437eb6022a1381192ef151fc2",
+      "code_lines": 47,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Entropy.lean": {
+      "code_sha256": "6968bc9108394deabb3acbc42d389aee877753481b53e0d3fcfe235ba0f81e21",
+      "code_lines": 415,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Layers.lean": {
+      "code_sha256": "dbe33671ff8a546cb40bfa6398bb48e0095e0cc86f4cbfbaa5eef303d361244c",
+      "code_lines": 182,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Main.lean": {
+      "code_sha256": "6ff5f7aa1ac6e1eabe7490485be8e9c497aad47c2e4403ea55b349a1f4eb0672",
+      "code_lines": 48,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Necessity.lean": {
+      "code_sha256": "7a2de2118367aa5e57c078687324f7bba7a3d0b451397f91838b00ebe4369c6d",
+      "code_lines": 357,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Obstruction.lean": {
+      "code_sha256": "1aece4804578a3e4b3c356b0329db196323f2fc9a49cbf8362ed6312a762a094",
+      "code_lines": 449,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/OrderedRepair.lean": {
+      "code_sha256": "0bd7c3ec05ea1d24cfa8df445aef1fff68e1b4b7abea8bfb1eaf870ad5dff970",
+      "code_lines": 253,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Rounding.lean": {
+      "code_sha256": "4a6af6227ca1983fe526d1609df9791eab5e2814aad9d1449777b949db13d8cf",
+      "code_lines": 262,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Sanity.lean": {
+      "code_sha256": "1c10a21523768684ed6462bd7aff81a5b12d583edc8ce6f182d31640b9648949",
+      "code_lines": 328,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "mod_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "mod_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Sufficiency.lean": {
+      "code_sha256": "8e48619ab5e46c586990f76c70a6948f3ba524e852bae15b581113e85247de80",
+      "code_lines": 358,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Arxiv190100911CascadeCodDeepen/Verify.lean": {
+      "code_sha256": "3916520fbb31e4815ece7c10adf6868dccb3f47672a5c3a0f2731f09cda15e0f",
+      "code_lines": 93,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          67,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "41810b29af1bd089fc21fa3aece28d0d3b325c26bd7b6954932826849b978cd7",
+    "lakefile.toml": "a59a5f6fde48ae1730e3ac2498ef53acc00e398790a28c857e8cf304e9a47a9e"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "Arxiv190100911CascadeCodDeepen.not_exactRepairCode_without_messages",
+      "Arxiv190100911CascadeCodDeepen.not_achievable_without_traffic",
+      "Arxiv190100911CascadeCodDeepen.not_totallyUnimodular_triangle",
+      "Arxiv190100911CascadeCodDeepen.isLayerSuperposition_mirror",
+      "Arxiv190100911CascadeCodDeepen.not_isLayerSuperposition_singleton",
+      "Arxiv190100911CascadeCodDeepen.achievable_mirror",
+      "Arxiv190100911CascadeCodDeepen.not_trafficBound_zero",
+      "Arxiv190100911CascadeCodDeepen.exactRepairCode_mirror",
+      "Arxiv190100911CascadeCodDeepen.witness_exists_rational_not_achievable",
+      "Arxiv190100911CascadeCodDeepen.incidence_of_mem",
+      "Arxiv190100911CascadeCodDeepen.traffic_of_card_le_one",
+      "Arxiv190100911CascadeCodDeepen.traffic_of_equal_messages",
+      "Arxiv190100911CascadeCodDeepen.traffic_ne_two",
+      "Arxiv190100911CascadeCodDeepen.not_conditions_without_traffic",
+      "Arxiv190100911CascadeCodDeepen.witness_layerSuperposition_exists_and_measures",
+      "Arxiv190100911CascadeCodDeepen.witness_rational_data_layers",
+      "Arxiv190100911CascadeCodDeepen.not_layerFile_parity",
+      "Arxiv190100911CascadeCodDeepen.fileSize_eq_one",
+      "Arxiv190100911CascadeCodDeepen.traffic_mirror",
+      "Arxiv190100911CascadeCodDeepen.not_isLayerSuperposition_empty",
+      "Arxiv190100911CascadeCodDeepen.witness_integral_data_layers",
+      "Arxiv190100911CascadeCodDeepen.incidence_of_notMem",
+      "Arxiv190100911CascadeCodDeepen.conditions_triangle",
+      "Arxiv190100911CascadeCodDeepen.witness_conditions_of_achievable",
+      "Arxiv190100911CascadeCodDeepen.trafficBound_one",
+      "Arxiv190100911CascadeCodDeepen.witness_group_budget_iff_totallyUnimodular",
+      "Arxiv190100911CascadeCodDeepen.fileSize_ne_two",
+      "Arxiv190100911CascadeCodDeepen.conditions_mirror",
+      "Arxiv190100911CascadeCodDeepen.witness_totallyUnimodular_iff_achievable_iff_conditions",
+      "Arxiv190100911CascadeCodDeepen.not_layerFile_outside",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_univ",
+      "Arxiv190100911CascadeCodDeepen.layerFile_card"
+    ],
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 13,
+    "negative_tests": 12,
+    "errors": []
+  }
+}

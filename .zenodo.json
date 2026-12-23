@@ -1,0 +1,124 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff",
+  "description": "Lean 4 formalization of a criterion for exact-repair storage codes with storage budgets for the nodes and traffic budgets for groups of nodes. Explicit linear inequalities describe the achievable budgets exactly when the incidence matrix of the groups is totally unimodular. Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "regenerating codes",
+    "total unimodularity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "arXiv:2611.40189",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1901.00911",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1408.0377",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1312.0914",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1305.2440",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1503.00011",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:2610.28199",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1501.03983",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1406.4852",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1312.6079",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:2611.17765",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1211.0415",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1710.02821",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1802.04031",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-642-95322-4_2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1137/s089548010343569x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1515/9781400881987-014",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:2612.31956",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-540-68279-0_3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

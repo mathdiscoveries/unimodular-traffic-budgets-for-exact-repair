@@ -1,0 +1,251 @@
+{
+  "schema_version": 2,
+  "target": "Arxiv190100911CascadeCodDeepen",
+  "discipline": "info-coding",
+  "sources_sha256": "e404be69b9945705e2e33acc852c50f718e345ec9a6998b12ac2d63bf5af3b42",
+  "scope": {
+    "axiom_reports": 91,
+    "specification_definitions": 16,
+    "compared_theorems": 7,
+    "supporting": 75,
+    "note": "Verify.lean contains 91 standalone axiom queries for 7 compared theorems, 9 model declarations and 75 supporting declarations. The comparator separately counts 16 specification definitions and 7 theorems. Sanity tests, generated projections and helpers without individual queries are outside the standalone query count."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "Let n≥2 be an integer, let V={1,…,n}, and let ℒ be any family of subsets of V with V∈ℒ. The following are equivalent.\n\nThe conclusion is the conjunction of (i) ⇔ (ii), part (a) for integral and for rational data, and part (b),\nquoted in C2 to C5. The only hypotheses are `n ≥ 2` and `V ∈ ℒ`.",
+      "lean_theorem": "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular",
+      "lean_statement_sha256": "b17fe7da9441cf5c27fa3626931de4b065c1f947b8cebf556ff49c120db7115e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv190100911CascadeCodDeepen.witness_group_budget_iff_totallyUnimodular",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The outer hypotheses are n ≥ 2 and V ∈ L. The conjunction contains the full equivalence, both constructions under TU and the exclusion under failure of TU."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "(i) The incidence matrix of ℒ is totally unimodular.\n> (ii) For every integer q≥2 and all real numbers α_i≥0 (i∈V), B_T≥0 (T∈ℒ) and F≥0, the triple ((α_i),(B_T),F) is q-achievable if and only if there are real numbers a_i (i∈V) and R such that 0≤a_i≤α_i and a_i≤R for every i∈V, F=∑_{i∈V}a_i−R, and B_T≥r∑_{i∈T}a_i−r(r+1)R/2 for every T∈ℒ and every integer r with 1≤r≤|T|.",
+      "lean_theorem": "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions",
+      "lean_statement_sha256": "eb2da195a409e4702c7d5daed1cdeb2519b56f8688e99310f4373ca2175f3907",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv190100911CascadeCodDeepen.witness_totallyUnimodular_iff_achievable_iff_conditions",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "TU is equivalent to the universal biconditional over q ≥ 2 and nonnegative real data. Only groups in L constrain B. All integer tests from 1 through the group size are present."
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "Suppose (i) holds, and let q≥2. If a_i, R and F are integers satisfying the conditions in (ii), then a superposition of R independent single-parity layers over the alphabet of size q is an exact-repair code with block length 1, file size exactly F, storage length exactly a_i at each node i, and internal traffic at most B_T in every T∈ℒ.",
+      "lean_theorem": "Arxiv190100911CascadeCodDeepen.integral_data_layers",
+      "lean_statement_sha256": "775a7f811ce208398b36a3b614d49048be49c3650f771d6edd78476fa289b0a0",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv190100911CascadeCodDeepen.witness_integral_data_layers",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The integral variables are nonnegative since F and each a are nonnegative and R bounds each a on a nonempty node set. F + R = ∑ a avoids truncation. Unscaled equality of storage to a implies the original storage cap. Fin R indexes exactly R layers."
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "If the α_i, B_T and F are rational and the conditions in (ii) can be satisfied, then for some positive integer N a superposition of independent single-parity layers is a code with file size NF, storage length at most Nα_i at each node i, and internal traffic at most N·B_T in every T∈ℒ.",
+      "lean_theorem": "Arxiv190100911CascadeCodDeepen.rational_data_layers",
+      "lean_statement_sha256": "418f7d7fefd6af916d17286a42330c9bdf817e27affe1a2ce5cd3879b0723a4f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv190100911CascadeCodDeepen.witness_rational_data_layers",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part (a) retains TU and q ≥ 2. Rational inputs need only real feasibility. A single positive integer scales exact file size and both upper bounds without slack."
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "Suppose (i) fails. Then there are rational α_i≥0, rational B_T≥0 and a rational F>0 for which the conditions in (ii) can be satisfied, but ((α_i),(B_T),F) is not q-achievable for any q≥2. This exclusion covers arbitrary nonlinear codes and limits of such codes.",
+      "lean_theorem": "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable",
+      "lean_statement_sha256": "10d22a1cb95ec97a0c3981c7f3f17e449377fd9f7899a9b596fea8a1fbdb080f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv190100911CascadeCodDeepen.witness_exists_rational_not_achievable",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "One rational triple with F > 0 precedes the quantifier over all q ≥ 2. Negating Achievable excludes limits of arbitrary deterministic codes, including nonlinear ones."
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "This is the \"only if\" half of (ii). It holds for every ℒ containing V and every q.\n\nTotal unimodularity is not assumed.",
+      "lean_theorem": "Arxiv190100911CascadeCodDeepen.conditions_of_achievable",
+      "lean_statement_sha256": "ec45154fa4faea441d9147723bd48040a83b6b2a8587bfb43f470f7f735a10e5",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv190100911CascadeCodDeepen.witness_conditions_of_achievable",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For every admissible alphabet and family containing V, achievability implies Conditions. The proof projects the symmetric load bounds of limit_of_achievable without assuming TU."
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "The layer has file size |S|−1, uses one symbol of storage at each node of S, and has internal traffic |S∩T|(|S∩T|−1)/2 in every T⊆V.\n\n> File sizes, storage lengths and traffic then add.\n\nFor `q ≥ 2` and every list of nonempty sets, a superposition of the layers exists as an exact-repair code, and\nevery superposition has the stated file size, storage lengths and traffic. One layer is the case `m = 1`.",
+      "lean_theorem": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+      "lean_statement_sha256": "462dcffacfb2e98727a743dc7e3bebde32d0cfc33790a709434a6b23c591b89d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv190100911CascadeCodDeepen.witness_layerSuperposition_exists_and_measures",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Existence and the three universal measure formulas apply to all indexed lists of nonempty sets, including repeats and the empty list. One index gives the individual layer formulas."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Definitions, Internal traffic.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The off-diagonal ordered sum counts each repair once and is halved in real arithmetic. No symmetry of message lengths is assumed."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Definitions, Storage model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Finite nonempty files, arbitrary deterministic maps and equality on fibers encode reconstruction and exact repair from all other nodes. Zero lengths, asymmetric messages and composite alphabets are allowed."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Definitions, Storage model, file size.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The base-q logarithm of file cardinality counts symbols even for file counts that are not powers of q."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Definitions, Single-parity layers, independent superposition. See also Tian et al., Layered Exact-Repair Regenerating Codes via Embedded Error Correction and Block Designs (2015), single-parity component codes.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A bijection onto the full product enforces independent choices. Fixed coordinate bijections encode concatenation up to order for storage and each distinct sender and receiver."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.LayerFile",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Definitions, Single-parity layers, file symbols. See also Tian et al., Layered Exact-Repair Regenerating Codes via Embedded Error Correction and Block Designs (2015), single-parity component codes.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The parity coordinate belongs to the layer in every superposition. All other in-layer symbols are free modulo q. Padding outside the layer costs no storage."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Theorem (ii), internal traffic inequalities.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integer index runs from 1 through the group cardinality inclusive. An empty group imposes no positive-index inequality."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.Conditions",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Theorem (ii), feasibility conditions.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One real vector and one real R satisfy both upper bounds, nonnegativity of storage, the exact file identity and all group inequalities."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.Achievable",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Definitions, Budgets and achievability.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each positive real tolerance permits its own common positive block length and code. File slack is downward and both resource slacks are upward."
+    },
+    {
+      "decl": "Arxiv190100911CascadeCodDeepen.incidence",
+      "discipline": "info-coding",
+      "canonical_reference": "Group repair-traffic budgets and total unimodularity, Definitions, Incidence matrix.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An integer indicator for every group and node supplies the matrix for the standard determinant test of total unimodularity."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.Achievable",
+      "kind": "nat_truncating_sub",
+      "justification": "Both F and ε are real. F − ε can be negative and is multiplied by the real cast of N."
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.Conditions",
+      "kind": "nat_truncating_sub",
+      "justification": "The finite sum of a and the variable R are real. Their difference uses real subtraction."
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+      "kind": "junk_value_api",
+      "justification": "The File fields require finiteness and nonemptiness, so Nat.card is positive. Every compared use has q ≥ 2. Real.logb therefore has a positive argument and base strictly above one."
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+      "kind": "division_operator",
+      "justification": "Both directions contribute real lengths and the diagonal contributes zero. Division by the nonzero real 2 preserves half units."
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "kind": "division_operator",
+      "justification": "The coefficient r(r+1)/2 is computed over the reals with nonzero denominator 2 and multiplied by R."
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "kind": "nat_truncating_sub",
+      "justification": "Casting r into the real storage sum and triangular term makes the subtraction real even when the lower bound is negative."
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+      "kind": "division_operator",
+      "justification": "The product of real intersection cardinality and its real predecessor is divided by the nonzero real 2. Empty intersections contribute zero."
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+      "kind": "nat_truncating_sub",
+      "justification": "Both cardinality formulas cast to real before subtracting one. Each layer has a member and an empty intersection yields 0 times −1."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

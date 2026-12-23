@@ -1,0 +1,21 @@
+name = "Arxiv190100911CascadeCodDeepen"
+version = "0.1.0"
+defaultTargets = ["Arxiv190100911CascadeCodDeepen", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Arxiv190100911CascadeCodDeepen"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,284 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff"
+  description: "A distributed storage system with n nodes must rebuild any one failed node exactly from the other n − 1, and any n − 1 nodes must determine the file. Each node has a storage budget, and each group in a chosen family of node groups has a budget for the repair traffic inside it. The family contains the group of all nodes. Lean proves that a list of explicit linear inequalities describes the achievable budgets, for every alphabet and all real budgets, exactly when the incidence matrix of the family is totally unimodular. In that case superpositions of single-parity layers realize integral data exactly. Otherwise some rational budgets satisfy the inequalities but no code attains them, even in the limit. Lean proves 7 of 7 compared statements with no outside result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
+  authors:
+    - "Tyler B. Hughes"
+  license: Apache-2.0
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+classification:
+  arxiv:
+    - cs.IT
+    - math.IT
+    - math.CO
+  msc2020:
+    - "94A15"
+    - "94B60"
+    - "68P30"
+    - "90C10"
+sources:
+  - title: "Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
+    relationship: other
+    author_endorsement: participated
+    note: "The statement and written proof that this package formalizes, in sources/target.md and sources/proof.md."
+  - title: "Exact Storage–Repair-Bandwidth Tradeoff for (n,k,d=k) Exact-Repair Regenerating Codes"
+    authors:
+      - "Chao Tian"
+    id: "https://arxiv.org/abs/2611.40189"
+    type: paper
+    location: "Section 4 and Theorem 1"
+    relationship: other
+    author_endorsement: "n/a"
+    note: "Source of the ordered repair inequality and of its proof by conditional copies (Section 4), proved in OrderedRepair.lean. Its Theorem 1 gives the exact tradeoff for equal parameters."
+  - title: "Cascade Codes for Distributed Storage Systems"
+    authors:
+      - "Mehran Elyasi"
+      - "Soheil Mohajer"
+    id: "https://arxiv.org/abs/1901.00911"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Achievable operating points with equal parameters. There are no group budgets."
+  - title: "Layered Exact-Repair Regenerating Codes via Embedded Error Correction and Block Designs"
+    authors:
+      - "Chao Tian"
+      - "Birenjith Sasidharan"
+      - "Vaneet Aggarwal"
+      - "Vinay A. Vaishampayan"
+      - "P. Vijay Kumar"
+    id: "https://arxiv.org/abs/1408.0377"
+    type: paper
+    location: "Canonical codes, encoding step 2"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "The single-parity layer and the superposition of layers are known from this work."
+  - title: "Characterizing the Rate Region of the (4,3,3) Exact-Repair Regenerating Codes"
+    authors:
+      - "Chao Tian"
+    id: "https://arxiv.org/abs/1312.0914"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "The case of four nodes with equal parameters."
+  - title: "Rate Region of the (4,3,3) Exact-Repair Regenerating Codes"
+    authors:
+      - "Chao Tian"
+    id: "https://arxiv.org/abs/1305.2440"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "The same case of four nodes with equal parameters."
+  - title: "A Note on the Rate Region of Exact-Repair Regenerating Codes"
+    authors:
+      - "Chao Tian"
+    id: "https://arxiv.org/abs/1503.00011"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "The case of five nodes with equal parameters."
+  - title: "Exact Storage-Repair-Bandwidth Tradeoffs for (6,5,5) and (7,6,6) Exact-Repair Regenerating Codes"
+    authors:
+      - "Chao Tian"
+    id: "https://arxiv.org/abs/2610.28199"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "The cases of six and seven nodes with equal parameters."
+  - title: "The Storage-Repair-Bandwidth Trade-off of Exact Repair Linear Regenerating Codes for the Case d = k = n-1"
+    authors:
+      - "N. Prakash"
+      - "M. Nikhil Krishnan"
+    id: "https://arxiv.org/abs/1501.03983"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Bounds for linear codes with equal parameters."
+  - title: "Outer bounds for exact repair codes"
+    authors:
+      - "Iwan M. Duursma"
+    id: "https://arxiv.org/abs/1406.4852"
+    type: paper
+    location: "Theorem 3.2"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Bounds on the file size for equal parameters."
+  - title: "An Improved Outer Bound on the Storage-Repair-Bandwidth Tradeoff of Exact-Repair Regenerating Codes"
+    authors:
+      - "Birenjith Sasidharan"
+      - "Kaushik Senthoor"
+      - "P. Vijay Kumar"
+    id: "https://arxiv.org/abs/1312.6079"
+    type: paper
+    location: "Corollary 4.2"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "A bound that separates exact from functional repair for equal parameters."
+  - title: "Toward the Minimal Set of Information Inequalities in Regenerating Codes: An Algebraic Approach"
+    authors:
+      - "Rui-Juan Jing"
+      - "Laigang Guo"
+      - "Yan-Feng Xie"
+      - "Chun-Ming Yuan"
+    id: "https://arxiv.org/abs/2611.17765"
+    type: paper
+    location: "Theorem III.3"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Irredundant Shannon inequalities under the same repair dependencies."
+  - title: "Capacity and Security of Heterogeneous Distributed Storage Systems"
+    authors:
+      - "Toni Ernvall"
+      - "Salim El Rouayheb"
+      - "Camilla Hollanti"
+      - "H. Vincent Poor"
+    id: "https://arxiv.org/abs/1211.0415"
+    type: paper
+    location: "Theorem 1 and Section II"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Functional repair with unequal nodes, bounded by averages."
+  - title: "Capacity of Clustered Distributed Storage"
+    authors:
+      - "Jy-yong Sohn"
+      - "Beongjun Choi"
+      - "Sung Whan Yoon"
+      - "Jaekyun Moon"
+    id: "https://arxiv.org/abs/1710.02821"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Storage in clusters with two helper rates."
+  - title: "Rack-Aware Regenerating Codes for Data Centers"
+    authors:
+      - "Hanxu Hou"
+      - "Patrick P. C. Lee"
+      - "Kenneth W. Shum"
+      - "Yuchong Hu"
+    id: "https://arxiv.org/abs/1802.04031"
+    type: paper
+    location: "Theorem 2"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Traffic between racks under functional repair."
+  - title: "Integer Rounding and Polyhedral Decomposition for Totally Unimodular Systems"
+    authors:
+      - "S. Baum"
+      - "L. E. Trotter"
+    id: "https://doi.org/10.1007/978-3-642-95322-4_2"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Integral decomposition for totally unimodular systems. Only the abstract was read. Rounding.lean proves the decomposition used here directly."
+  - title: "Integer Decomposition for Polyhedra Defined by Nearly Totally Unimodular Matrices"
+    authors:
+      - "Dion Gijswijt"
+    id: "https://doi.org/10.1137/s089548010343569x"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Integral decomposition for a larger class of matrices."
+  - title: "Integral Boundary Points of Convex Polyhedra"
+    authors:
+      - "A. J. Hoffman"
+      - "J. B. Kruskal"
+    id: "https://doi.org/10.1515/9781400881987-014"
+    type: paper
+    location: "Integrality of vertices, as cited in sources/proof.md"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Source of the integrality principle for totally unimodular matrices. Not read. Rounding.lean proves the form used here directly."
+  - title: "Information-Theoretic Optimality of Cascade Codes for k = 4"
+    authors: ["Soheil Mohajer"]
+    id: "https://arxiv.org/abs/2612.31956"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "The common-cap region with four-node reconstruction."
+  - title: "Integral Boundary Points of Convex Polyhedra"
+    authors: ["A. J. Hoffman", "J. B. Kruskal"]
+    id: "https://doi.org/10.1007/978-3-540-68279-0_3"
+    type: paper
+    location: "Reprint summary"
+    relationship: background
+    author_endorsement: "n/a"
+    note: "Integrality for totally unimodular systems. The paper gives a direct argument."
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: v4.35.0
+  target: Arxiv190100911CascadeCodDeepen
+  challenge_file: Challenge.lean
+  solution_file: Solution.lean
+  comparator_config: comparator.json
+  verify_file: "Arxiv190100911CascadeCodDeepen/Verify.lean"
+  sanity_file: "Arxiv190100911CascadeCodDeepen/Sanity.lean"
+verification:
+  status: verified
+  compared_theorems: 7
+  exact_claims: 7
+  total_claims: 7
+  sorry_count: 0
+  native_decide_count: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+related_formalizations: []
+status:
+  scope: "7 of 7 compared statements are proved, with no outside result as a hypothesis. Challenge.lean holds the 7 statements with intentional sorry placeholders."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "AI systems wrote the statements and proofs. Lean checks the proofs and reports the axioms of the compared statements."
+      prompting_notes: "The written proof in sources/proof.md was the starting point. sources/lean-proof.md lists where the Lean proofs take another route."
+  spend_usd: "not tracked"
+  notes: "Model identities are omitted in anonymized review copies. The human author built and operated the automated workflow and oversees release decisions. AI systems handled the mathematical discovery, the proofs and the Lean 4 formalization. The Lean 4 kernel checked the library, and Verify.lean reported the axioms. Challenge.lean contains specification placeholders for the Palomar Comparator."
+fidelity:
+  divergences: "The compared statements follow sources/target.md. The nodes are 0 to n − 1 and the alphabet is the integers modulo q. In part (a) the integral data are natural numbers, which the conditions and F ≥ 0 force. Some proofs take another route than the written proof, as sources/lean-proof.md explains."
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+alignment:
+  namespace: Arxiv190100911CascadeCodDeepen
+  theorems:
+    - name: group_budget_iff_totallyUnimodular
+      informal: "For n ≥ 2 and a family L of node sets that contains the full node set, the incidence matrix of L is totally unimodular if and only if the linear conditions describe the achievable budgets for every alphabet size and all real budgets. The statement also contains the constructions for integral and rational data and the rational budgets that fail when the matrix is not totally unimodular."
+    - name: totallyUnimodular_iff_achievable_iff_conditions
+      informal: "The equivalence alone: total unimodularity holds if and only if, for every q ≥ 2 and all nonnegative real budgets, achievability is the same as the linear conditions."
+    - name: integral_data_layers
+      informal: "If the matrix is totally unimodular, integers a_i, R and F that satisfy the conditions are realized at block length 1 by a superposition of R single-parity layers, with file size F, storage a_i at node i and traffic at most B_T in each group T."
+    - name: rational_data_layers
+      informal: "If the matrix is totally unimodular and rational budgets satisfy the conditions, then for some N > 0 a superposition of single-parity layers has file size NF, storage at most Nα_i and traffic at most N·B_T."
+    - name: exists_rational_not_achievable
+      informal: "If the matrix is not totally unimodular, some rational budgets with F > 0 satisfy the conditions but are not achievable for any q ≥ 2. Nonlinear codes and limits of codes are included."
+    - name: conditions_of_achievable
+      informal: "For every family that contains the full node set, achievable budgets satisfy the linear conditions. Total unimodularity is not assumed."
+    - name: layerSuperposition_exists_and_measures
+      informal: "A superposition of single-parity layers on any list of nonempty sets exists as an exact-repair code, and its file size, storage and traffic are the sums over the layers."

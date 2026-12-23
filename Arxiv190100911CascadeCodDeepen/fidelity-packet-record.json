@@ -1,0 +1,70 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "8f18465b18459c8b1950203c5165fcbca699b9da045a1a27bf2deb0d742452e3",
+    "lake-manifest.json": "41810b29af1bd089fc21fa3aece28d0d3b325c26bd7b6954932826849b978cd7",
+    "lakefile.toml": "a59a5f6fde48ae1730e3ac2498ef53acc00e398790a28c857e8cf304e9a47a9e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "3466359ce81e37a6bb10655ede649927cbe0ebd72327a7674097228309513091",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+        "details": [
+          "Nat.card",
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : Arxiv190100911CascadeCodDeepen.Achievable q L α B F), True",
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : ¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular), True",
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True",
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (a : Fin n → ℕ) (R : ℕ) (F : ℕ) (B : Finset (Fin n) → ℝ) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : ∀ (i : Fin n), a i ≤ R) (_ : F + R = ∑ i : Fin n, a i) (_ : Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R), True",
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": "∃ (n : ℕ) (q : ℕ) (m : ℕ) (_ : 2 ≤ q) (S : Fin m → Finset (Fin n)) (_ : ∀ (k : Fin m), (S k).Nonempty), True",
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F), True",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "Arxiv190100911CascadeCodDeepen.conditions_of_achievable": "ec45154fa4faea441d9147723bd48040a83b6b2a8587bfb43f470f7f735a10e5",
+      "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable": "10d22a1cb95ec97a0c3981c7f3f17e449377fd9f7899a9b596fea8a1fbdb080f",
+      "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular": "b17fe7da9441cf5c27fa3626931de4b065c1f947b8cebf556ff49c120db7115e",
+      "Arxiv190100911CascadeCodDeepen.integral_data_layers": "775a7f811ce208398b36a3b614d49048be49c3650f771d6edd78476fa289b0a0",
+      "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures": "462dcffacfb2e98727a743dc7e3bebde32d0cfc33790a709434a6b23c591b89d",
+      "Arxiv190100911CascadeCodDeepen.rational_data_layers": "418f7d7fefd6af916d17286a42330c9bdf817e27affe1a2ce5cd3879b0723a4f",
+      "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions": "eb2da195a409e4702c7d5daed1cdeb2519b56f8688e99310f4373ca2175f3907"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "Arxiv190100911CascadeCodDeepen"
+}

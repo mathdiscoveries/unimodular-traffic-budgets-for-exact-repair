@@ -1,0 +1,289 @@
+{
+  "definitions": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.Achievable",
+      "type": "{n : ℕ} → ℕ → Finset (Finset (Fin n)) → (Fin n → ℝ) → (Finset (Fin n) → ℝ) → ℝ → Prop",
+      "value": "fun {n : ℕ} (q : ℕ) (L : Finset (Finset (Fin n))) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (N : ℕ),\n        0 < N ∧\n          ∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q),\n            ↑N * (F - ε) ≤ C.fileSize ∧\n              (∀ (i : Fin n), ↑(C.len i) ≤ ↑N * (α i + ε)) ∧ ∀ T ∈ L, C.traffic T ≤ ↑N * (B T + ε)",
+      "value_typed": "fun {n : ℕ} (q : ℕ) (L : Finset (Finset (Fin n))) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (N : ℕ),\n        0 < N ∧\n          ∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q),\n            (↑N : ℝ) * (F - ε) ≤ C.fileSize ∧\n              (∀ (i : Fin n), (↑(C.len i) : ℝ) ≤ (↑N : ℝ) * (α i + ε)) ∧ ∀ T ∈ L, C.traffic T ≤ (↑N : ℝ) * (B T + ε)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.Conditions",
+      "type": "{n : ℕ} → Finset (Finset (Fin n)) → (Fin n → ℝ) → (Finset (Fin n) → ℝ) → ℝ → Prop",
+      "value": "fun {n : ℕ} (L : Finset (Finset (Fin n))) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) =>\n  ∃ (a : Fin n → ℝ) (R : ℝ),\n    (∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ α i ∧ a i ≤ R) ∧\n      F = ∑ i : Fin n, a i - R ∧ Arxiv190100911CascadeCodDeepen.TrafficBound L B a R"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "File",
+              "type": "Type"
+            },
+            {
+              "binder": "explicit",
+              "name": "finite",
+              "type": "Finite File"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonempty",
+              "type": "Nonempty File"
+            },
+            {
+              "binder": "explicit",
+              "name": "len",
+              "type": "Fin n → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "msgLen",
+              "type": "Fin n → Fin n → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "W",
+              "type": "(i : Fin n) → File → Fin (len i) → ZMod q"
+            },
+            {
+              "binder": "explicit",
+              "name": "S",
+              "type": "(i j : Fin n) → (Fin (len i) → ZMod q) → Fin (msgLen i j) → ZMod q"
+            },
+            {
+              "binder": "explicit",
+              "name": "reconstruct",
+              "type": "∀ (i : Fin n) (f g : File), (∀ (j : Fin n), j ≠ i → W j f = W j g) → f = g"
+            },
+            {
+              "binder": "explicit",
+              "name": "repair",
+              "type": "∀ (j : Fin n) (f g : File), (∀ (i : Fin n), i ≠ j → S i j (W i f) = S i j (W i g)) → W j f = W j g"
+            }
+          ],
+          "name": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.mk",
+          "type": "{n q : ℕ} →\n  (File : Type) →\n    Finite File →\n      Nonempty File →\n        (len : Fin n → ℕ) →\n          (msgLen : Fin n → Fin n → ℕ) →\n            (W : (i : Fin n) → File → Fin (len i) → ZMod q) →\n              (S : (i j : Fin n) → (Fin (len i) → ZMod q) → Fin (msgLen i j) → ZMod q) →\n                (∀ (i : Fin n) (f g : File), (∀ (j : Fin n), j ≠ i → W j f = W j g) → f = g) →\n                  (∀ (j : Fin n) (f g : File), (∀ (i : Fin n), i ≠ j → S i j (W i f) = S i j (W i g)) → W j f = W j g) →\n                    Arxiv190100911CascadeCodDeepen.ExactRepairCode n q"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "File",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.File",
+          "type": "Type"
+        },
+        {
+          "binder": "explicit",
+          "name": "finite",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.finite",
+          "type": "Finite File"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonempty",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.nonempty",
+          "type": "Nonempty File"
+        },
+        {
+          "binder": "explicit",
+          "name": "len",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.len",
+          "type": "Fin n → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "msgLen",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.msgLen",
+          "type": "Fin n → Fin n → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "W",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.W",
+          "type": "(i : Fin n) → File → Fin (len i) → ZMod q"
+        },
+        {
+          "binder": "explicit",
+          "name": "S",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.S",
+          "type": "(i j : Fin n) → (Fin (len i) → ZMod q) → Fin (msgLen i j) → ZMod q"
+        },
+        {
+          "binder": "explicit",
+          "name": "reconstruct",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.reconstruct",
+          "type": "∀ (i : Fin n) (f g : File), (∀ (j : Fin n), j ≠ i → W j f = W j g) → f = g"
+        },
+        {
+          "binder": "explicit",
+          "name": "repair",
+          "projection": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.repair",
+          "type": "∀ (j : Fin n) (f g : File), (∀ (i : Fin n), i ≠ j → S i j (W i f) = S i j (W i g)) → W j f = W j g"
+        }
+      ],
+      "kind": "structure",
+      "name": "Arxiv190100911CascadeCodDeepen.ExactRepairCode",
+      "type": "ℕ → ℕ → Type 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+      "type": "{n q : ℕ} → Arxiv190100911CascadeCodDeepen.ExactRepairCode n q → ℝ",
+      "value": "fun {n q : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) => Real.logb ↑q ↑(Nat.card C.File)",
+      "value_typed": "fun {n q : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) => Real.logb (↑q : ℝ) (↑(Nat.card C.File) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic.eq_1",
+          "statement": "∀ {n q : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) (T : Finset (Fin n)), C.traffic T = (∑ i ∈ T, ∑ j ∈ T, if i = j then 0 else (↑(C.msgLen i j) : ℝ)) / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+      "type": "{n q : ℕ} → Arxiv190100911CascadeCodDeepen.ExactRepairCode n q → Finset (Fin n) → ℝ",
+      "value": "fun {n q : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) (T : Finset (Fin n)) =>\n  (∑ i ∈ T, ∑ j ∈ T, if i = j then 0 else ↑(C.msgLen i j)) / 2",
+      "value_typed": "fun {n q : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) (T : Finset (Fin n)) =>\n  (∑ i ∈ T, ∑ j ∈ T, if i = j then 0 else (↑(C.msgLen i j) : ℝ)) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.IsLayerSuperposition",
+      "type": "{n q m : ℕ} → Arxiv190100911CascadeCodDeepen.ExactRepairCode n q → (Fin m → Finset (Fin n)) → Prop",
+      "value": "fun {n q m : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) (S : Fin m → Finset (Fin n)) =>\n  ∃ (p : Fin m → Fin n),\n    (∀ (k : Fin m), p k ∈ S k) ∧\n      ∃ (e : C.File ≃ ((k : Fin m) → Arxiv190100911CascadeCodDeepen.LayerFile q (S k) (p k))),\n        (∀ (i : Fin n),\n            ∃ (σ : Fin (C.len i) ≃ { k : Fin m // i ∈ S k }),\n              ∀ (f : C.File) (t : Fin (C.len i)), C.W i f t = ↑(e f ↑(σ t)) i) ∧\n          ∀ (i j : Fin n),\n            i ≠ j →\n              ∃ (τ : Fin (C.msgLen i j) ≃ { k : Fin m // i ∈ S k ∧ j ∈ S k }),\n                ∀ (f : C.File) (t : Fin (C.msgLen i j)), C.S i j (C.W i f) t = ↑(e f ↑(τ t)) i",
+      "value_typed": "fun {n q m : ℕ} (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q) (S : Fin m → Finset (Fin n)) =>\n  ∃ (p : Fin m → Fin n),\n    (∀ (k : Fin m), p k ∈ S k) ∧\n      ∃ (e : C.File ≃ ((k : Fin m) → Arxiv190100911CascadeCodDeepen.LayerFile q (S k) (p k))),\n        (∀ (i : Fin n),\n            ∃ (σ : Fin (C.len i) ≃ { k : Fin m // i ∈ S k }),\n              ∀ (f : C.File) (t : Fin (C.len i)),\n                C.W i f t =\n                  (↑((e : C.File → (k : Fin m) → Arxiv190100911CascadeCodDeepen.LayerFile q (S k) (p k)) f\n                          (↑((σ : Fin (C.len i) → { k : Fin m // i ∈ S k }) t) : Fin m)) :\n                      Fin n → ZMod q)\n                    i) ∧\n          ∀ (i j : Fin n),\n            i ≠ j →\n              ∃ (τ : Fin (C.msgLen i j) ≃ { k : Fin m // i ∈ S k ∧ j ∈ S k }),\n                ∀ (f : C.File) (t : Fin (C.msgLen i j)),\n                  C.S i j (C.W i f) t =\n                    (↑((e : C.File → (k : Fin m) → Arxiv190100911CascadeCodDeepen.LayerFile q (S k) (p k)) f\n                            (↑((τ : Fin (C.msgLen i j) → { k : Fin m // i ∈ S k ∧ j ∈ S k }) t) : Fin m)) :\n                        Fin n → ZMod q)\n                      i"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.LayerFile",
+      "type": "{n : ℕ} → ℕ → Finset (Fin n) → Fin n → Type",
+      "value": "fun {n : ℕ} (q : ℕ) (S : Finset (Fin n)) (p : Fin n) =>\n  { v : Fin n → ZMod q // (∀ i ∉ S, v i = 0) ∧ v p = ∑ i ∈ S.erase p, v i }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "type": "{n : ℕ} → Finset (Finset (Fin n)) → (Finset (Fin n) → ℝ) → (Fin n → ℝ) → ℝ → Prop",
+      "value": "fun {n : ℕ} (L : Finset (Finset (Fin n))) (B : Finset (Fin n) → ℝ) (a : Fin n → ℝ) (R : ℝ) =>\n  ∀ T ∈ L, ∀ (r : ℕ), 1 ≤ r → r ≤ T.card → ↑r * ∑ i ∈ T, a i - ↑r * (↑r + 1) / 2 * R ≤ B T",
+      "value_typed": "fun {n : ℕ} (L : Finset (Finset (Fin n))) (B : Finset (Fin n) → ℝ) (a : Fin n → ℝ) (R : ℝ) =>\n  ∀ T ∈ L, ∀ (r : ℕ), 1 ≤ r → r ≤ T.card → (↑r : ℝ) * ∑ i ∈ T, a i - (↑r : ℝ) * ((↑r : ℝ) + 1) / 2 * R ≤ B T"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv190100911CascadeCodDeepen.incidence",
+      "type": "{n : ℕ} → (L : Finset (Finset (Fin n))) → Matrix (↥L) (Fin n) ℤ",
+      "value": "fun {n : ℕ} (L : Finset (Finset (Fin n))) => Matrix.of fun (T : ↥L) (i : Fin n) => if i ∈ ↑T then 1 else 0",
+      "value_typed": "fun {n : ℕ} (L : Finset (Finset (Fin n))) =>\n  (Matrix.of : (↥L → Fin n → ℤ) → Matrix (↥L) (Fin n) ℤ) fun (T : ↥L) (i : Fin n) =>\n    if i ∈ (↑T : Finset (Fin n)) then 1 else 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.fileSize",
+      "details": [
+        "Nat.card",
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.ExactRepairCode.traffic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.TrafficBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "Arxiv190100911CascadeCodDeepen.conditions_of_achievable",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Achievable q L α B F → Arxiv190100911CascadeCodDeepen.Conditions L α B F",
+      "statement_sha256": "ec45154fa4faea441d9147723bd48040a83b6b2a8587bfb43f470f7f735a10e5"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "Arxiv190100911CascadeCodDeepen.exists_rational_not_achievable",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F ∧ ∀ (q : ℕ), 2 ≤ q → ¬Arxiv190100911CascadeCodDeepen.Achievable q L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F",
+      "statement_sha256": "10d22a1cb95ec97a0c3981c7f3f17e449377fd9f7899a9b596fea8a1fbdb080f",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => (↑(α i) : ℝ)) (fun (T : Finset (Fin n)) => (↑(B T) : ℝ)) (↑F : ℝ) ∧ ∀ (q : ℕ), 2 ≤ q → ¬Arxiv190100911CascadeCodDeepen.Achievable q L (fun (i : Fin n) => (↑(α i) : ℝ)) (fun (T : Finset (Fin n)) => (↑(B T) : ℝ)) (↑F : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "Arxiv190100911CascadeCodDeepen.group_budget_iff_totallyUnimodular",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular ↔ ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → (Arxiv190100911CascadeCodDeepen.Achievable q L α B F ↔ Arxiv190100911CascadeCodDeepen.Conditions L α B F)) ∧ ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → (∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R → ∃ (S : Fin R → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑F ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T) ∧ ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), 0 < N ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑N * ↑F ∧ (∀ (i : Fin n), ↑(C.len i) ≤ ↑N * ↑(α i)) ∧ ∀ T ∈ L, C.traffic T ≤ ↑N * ↑(B T)) ∧ (¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F ∧ ∀ (q : ℕ), 2 ≤ q → ¬Arxiv190100911CascadeCodDeepen.Achievable q L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F)",
+      "statement_sha256": "b17fe7da9441cf5c27fa3626931de4b065c1f947b8cebf556ff49c120db7115e",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular ↔ ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → (Arxiv190100911CascadeCodDeepen.Achievable q L α B F ↔ Arxiv190100911CascadeCodDeepen.Conditions L α B F)) ∧ ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → (∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => (↑(a i) : ℝ)) (↑R : ℝ) → ∃ (S : Fin R → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = (↑F : ℝ) ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T) ∧ ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => (↑(α i) : ℝ)) (fun (T : Finset (Fin n)) => (↑(B T) : ℝ)) (↑F : ℝ) → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), 0 < N ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = (↑N : ℝ) * (↑F : ℝ) ∧ (∀ (i : Fin n), (↑(C.len i) : ℝ) ≤ (↑N : ℝ) * (↑(α i) : ℝ)) ∧ ∀ T ∈ L, C.traffic T ≤ (↑N : ℝ) * (↑(B T) : ℝ)) ∧ (¬(Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => (↑(α i) : ℝ)) (fun (T : Finset (Fin n)) => (↑(B T) : ℝ)) (↑F : ℝ) ∧ ∀ (q : ℕ), 2 ≤ q → ¬Arxiv190100911CascadeCodDeepen.Achievable q L (fun (i : Fin n) => (↑(α i) : ℝ)) (fun (T : Finset (Fin n)) => (↑(B T) : ℝ)) (↑F : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv190100911CascadeCodDeepen.integral_data_layers",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R → ∃ (S : Fin R → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑F ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T",
+      "statement_sha256": "775a7f811ce208398b36a3b614d49048be49c3650f771d6edd78476fa289b0a0",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → Arxiv190100911CascadeCodDeepen.TrafficBound L B (fun (i : Fin n) => (↑(a i) : ℝ)) (↑R : ℝ) → ∃ (S : Fin R → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = (↑F : ℝ) ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv190100911CascadeCodDeepen.layerSuperposition_exists_and_measures",
+      "statement": "∀ (n q m : ℕ), 2 ≤ q → ∀ (S : Fin m → Finset (Fin n)), (∀ (k : Fin m), (S k).Nonempty) → (∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S) ∧ ∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S → C.fileSize = ∑ k : Fin m, (↑(S k).card - 1) ∧ (∀ (i : Fin n), C.len i = {k : Fin m | i ∈ S k}.card) ∧ ∀ (T : Finset (Fin n)), C.traffic T = ∑ k : Fin m, ↑(S k ∩ T).card * (↑(S k ∩ T).card - 1) / 2",
+      "statement_sha256": "462dcffacfb2e98727a743dc7e3bebde32d0cfc33790a709434a6b23c591b89d",
+      "statement_typed": "∀ (n q m : ℕ), 2 ≤ q → ∀ (S : Fin m → Finset (Fin n)), (∀ (k : Fin m), (S k).Nonempty) → (∃ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S) ∧ ∀ (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S → C.fileSize = ∑ k : Fin m, ((↑(S k).card : ℝ) - 1) ∧ (∀ (i : Fin n), C.len i = {k : Fin m | i ∈ S k}.card) ∧ ∀ (T : Finset (Fin n)), C.traffic T = ∑ k : Fin m, (↑(S k ∩ T).card : ℝ) * ((↑(S k ∩ T).card : ℝ) - 1) / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "Arxiv190100911CascadeCodDeepen.rational_data_layers",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), 0 < N ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = ↑N * ↑F ∧ (∀ (i : Fin n), ↑(C.len i) ≤ ↑N * ↑(α i)) ∧ ∀ T ∈ L, C.traffic T ≤ ↑N * ↑(B T)",
+      "statement_sha256": "418f7d7fefd6af916d17286a42330c9bdf817e27affe1a2ce5cd3879b0723a4f",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → Arxiv190100911CascadeCodDeepen.Conditions L (fun (i : Fin n) => (↑(α i) : ℝ)) (fun (T : Finset (Fin n)) => (↑(B T) : ℝ)) (↑F : ℝ) → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : Arxiv190100911CascadeCodDeepen.ExactRepairCode n q), 0 < N ∧ Arxiv190100911CascadeCodDeepen.IsLayerSuperposition C S ∧ C.fileSize = (↑N : ℝ) * (↑F : ℝ) ∧ (∀ (i : Fin n), (↑(C.len i) : ℝ) ≤ (↑N : ℝ) * (↑(α i) : ℝ)) ∧ ∀ T ∈ L, C.traffic T ≤ (↑N : ℝ) * (↑(B T) : ℝ)"
+    },
+    {
+      "name": "Arxiv190100911CascadeCodDeepen.totallyUnimodular_iff_achievable_iff_conditions",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ((Arxiv190100911CascadeCodDeepen.incidence L).IsTotallyUnimodular ↔ ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → (Arxiv190100911CascadeCodDeepen.Achievable q L α B F ↔ Arxiv190100911CascadeCodDeepen.Conditions L α B F))",
+      "statement_sha256": "eb2da195a409e4702c7d5daed1cdeb2519b56f8688e99310f4373ca2175f3907"
+    }
+  ]
+}
