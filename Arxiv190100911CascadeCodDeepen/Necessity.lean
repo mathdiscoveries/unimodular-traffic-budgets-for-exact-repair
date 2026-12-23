@@ -113,7 +113,8 @@ theorem ordered_repair_code (hn : 0 < n) (hp : ∀ f, 0 < p f) (hs : ∑ f, p f 
   · rw [← Finset.sum_coe_sort T fun i => ent p (C.W i), ← Equiv.sum_comp e]
     exact Finset.sum_le_sum fun i _ => condEnt_le_ent hp hs _ _
 
-/-- The same inequality with the traffic averaged over the two directions. -/
+/-- The ordered repair inequality averaged over an order of `T` and its reverse, with half the sum of
+the message entropies over the ordered pairs of distinct nodes of `T`. -/
 theorem subset_repair_code (hn : 0 < n) (hp : ∀ f, 0 < p f) (hs : ∑ f, p f = 1)
     (T : Finset (Fin n)) (r : ℕ) :
     (r : ℝ) * (r + 1) / 2 * (ent p (fun f => f) - ∑ i ∈ Tᶜ, ent p (C.W i)) ≤

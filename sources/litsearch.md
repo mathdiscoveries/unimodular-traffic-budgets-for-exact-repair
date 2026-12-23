@@ -1,8 +1,10 @@
 # Search log
 
+> This package omits the external script described here.
+
 Claim: Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff
 Pod: arxiv-1901-00911-cascade-cod-deepen-6a9e18cebad2; role: novelty.
-Written with reported external computations (not included in this standalone package) (the literature-search skill).
+Written with the external script (the literature-search skill).
 
 ## Budget
 

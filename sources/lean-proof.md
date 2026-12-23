@@ -14,8 +14,9 @@ logarithm, and the bounds are divided by `log q` when they are applied to a code
 The induction on `r` is stated with a conditioning variable `Z` from the start. `proof.md` applies the
 inequality to each conditional law and averages. The Lean proof does not use conditional laws. It
 enlarges the finite set and the variable `Z`. One node at a time, `exists_copy` adds a copy that is
-conditionally independent given the word of the node and `Z`, and `exists_extension` collects the three
-bounds of Lemma 3. The next step of the induction uses the enlarged `Z`.
+conditionally independent given the word of the node and `Z`. The induction in `ordered_repair` derives
+the three bounds of Lemma 3 from `exists_extension`, `condEnt_chain` and `condEnt_le_messages`. The next
+step of the induction uses the enlarged `Z`.
 
 ## Subset inequality (Section 1.2, `Necessity.lean`)
 

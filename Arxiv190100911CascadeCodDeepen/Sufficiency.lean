@@ -161,7 +161,7 @@ theorem exists_mult_near_int (x : Fin n → ℝ) {δ : ℝ} (hδ : 0 < δ) :
   rw [h4]
   exact h3
 
-/-- Twice the triangular number. -/
+/-- The triangular number `r (r + 1) / 2` is a natural number. -/
 theorem exists_triangle (r : ℕ) : ∃ c : ℕ, (r : ℝ) * (r + 1) / 2 = c := by
   refine ⟨r * (r + 1) / 2, ?_⟩
   rw [Nat.cast_div (Nat.even_mul_succ_self r).two_dvd (by norm_num)]

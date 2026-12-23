@@ -176,7 +176,8 @@ theorem one_lt_sum {x : Fin n → ℝ} (hx : ∀ i, 0 ≤ x i ∧ x i < 1) (hx0 
     have h2 := congrFun h1 i₀
     simp [hne.symm] at h2
 
-/-- Twice the total load of the pairs inside `T`. -/
+/-- The sum of `b i j` over `T × T`. For symmetric `b` with zero diagonal this is twice the sum over
+unordered pairs of distinct nodes in `T`. -/
 def pairSum (b : Fin n → Fin n → ℝ) (T : Finset (Fin n)) : ℝ := ∑ i ∈ T, ∑ j ∈ T, b i j
 
 theorem pairSum_insert {b : Fin n → Fin n → ℝ} (hsymm : ∀ i j, b i j = b j i)

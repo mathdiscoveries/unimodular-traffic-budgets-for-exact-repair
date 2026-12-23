@@ -1,5 +1,7 @@
 # Proof
 
+> This package omits the external script described here.
+
 Notation, the storage model, budgets, layers and φ are as in `target.md`. All entropies are in base q. For a vector v and T⊆V, v(T)=∑_{i∈T}v_i. For symmetric numbers b_ij, b(T) is the sum of b_ij over unordered pairs {i,j}⊆T. For r≥0 write c_r=r(r+1)/2.
 
 **Conventions on φ.** For x≥0, φ(x)=max_{r≥0}(rx−c_r) is attained at r=⌊x⌋, so φ is linear on each interval [m,m+1] with slope m, φ(m)=m(m−1)/2, and φ≥0. Hence for a_i≥0, R>0 with a_i≤R, the conditions "B_T≥0 and B_T≥r·a(T)−c_rR for 1≤r≤|T|" are equivalent to
@@ -199,7 +201,7 @@ Section 3 gives (i)⇒(ii) and part (a). If (i) fails, Section 4 gives a triple 
 
 ## Finite checks
 
-Reported external computations (not included in this standalone package) tests the statement and its steps on small cases; the proof above does not depend on it. In exact rational arithmetic it checks:
+The external script tests the statement and its steps on small cases; the proof above does not depend on it. In exact rational arithmetic it checks:
 
 - the triangle example (three nodes, all pairs budgeted at 0), the four-node star, and the three-node path;
 - all 8 families for n=3 and all 1024 for n=4 that consist of V and any collection of subsets of size 2 to n−1. For the 1+791 families that are not totally unimodular, the linear constraints of Proposition 5 are infeasible at the data of Section 4, for every vector x that arises from a unit vector u and any square submatrix with |det|>1. Each infeasibility rests on an exact Farkas certificate; a certificate found for one family is reused for the larger families that contain the budgets it uses;
