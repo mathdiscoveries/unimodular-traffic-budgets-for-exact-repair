@@ -1,4 +1,4 @@
-# Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff (Lean 4)
+# Total unimodularity characterizes exactness of the linear relaxation for group repair traffic (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -20,7 +20,9 @@ all nonnegative real budgets, if and only if the incidence matrix of `L` is tota
 
 If the matrix is totally unimodular, superpositions of single-parity layers realize integral data
 exactly. If it is not, the conditions are still necessary, but some rational budgets satisfy them and
-are not achievable. This package does not determine the achievable budgets in that case.
+are not achievable. The obstruction separates the linear relaxation from the achievable
+region. Whether parity layers exhaust the achievable region in that case remains open here.
+The original search heading in `sources/litsearch.md` is a historical description of the question.
 
 ## Scope
 
@@ -37,9 +39,9 @@ All names are in the namespace `Arxiv190100911CascadeCodDeepen`.
 
 - `group_budget_iff_totallyUnimodular`. For n ≥ 2 and a family L of node sets that contains the full
   node set, the incidence matrix of L is totally unimodular if and only if the linear conditions
-  describe the achievable budgets for every alphabet size and all real budgets. The statement also
-  contains the constructions for integral and rational data and the rational budgets that fail when
-  the matrix is not totally unimodular.
+  describe the achievable budgets for all alphabet sizes q ≥ 2 and all nonnegative real
+  budgets. The statement also contains the constructions for integral and rational data and
+  the rational budgets that fail when the matrix is not totally unimodular.
 - `totallyUnimodular_iff_achievable_iff_conditions`. The equivalence alone: total unimodularity
   holds if and only if, for every q ≥ 2 and all nonnegative real budgets, achievability is the same
   as the linear conditions.

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff"
+title: "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

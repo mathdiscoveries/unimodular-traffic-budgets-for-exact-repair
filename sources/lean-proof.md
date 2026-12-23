@@ -39,11 +39,16 @@ remaining vector follow from the rounding.
 
 ## Rational data (Section 3.3, `Sufficiency.lean`)
 
-The Lean proof does not use that a rational linear system with a real solution has a rational one. It
-takes the real solution and multiplies by a common denominator of the budgets.
-`exists_mult_near_int` then gives a further multiple for which all `a_i` are close to integers. All
-other quantities in the inequalities are integers, so the inequalities still hold when the `a_i` are
-replaced by these integers (`exists_integral_data`).
+Choose a common denominator D for the rational storage caps, traffic caps and file rate F.
+The witnesses a and R may still be irrational. By `exists_mult_near_int`, take a further
+multiple N = kD and integers z_i within δ of N a_i, simultaneously for all i.
+In `exists_integral_data` the new layer count is R′ = ∑ z_i − NF. This integer preserves the
+file identity exactly, and |R′ − NR| ≤ nδ by summing the storage errors.
+
+For a group T and index r, the change in the scaled traffic expression is at most
+r nδ + r(r+1)nδ/2. The proof chooses δ small enough that this bound and (n+1)δ are
+both below one for every r ≤ n. A violation of an integral bound would have size at least
+one. Thus 0 ≤ z_i ≤ Nα_i, z_i ≤ R′ and the group inequalities all hold after rounding.
 
 ## The "if" half of (ii) (Section 3.1, `Sufficiency.lean`)
 

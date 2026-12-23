@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: "Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff"
-  description: "A distributed storage system with n nodes must rebuild any one failed node exactly from the other n − 1, and any n − 1 nodes must determine the file. Each node has a storage budget, and each group in a chosen family of node groups has a budget for the repair traffic inside it. The family contains the group of all nodes. Lean proves that a list of explicit linear inequalities describes the achievable budgets, for every alphabet and all real budgets, exactly when the incidence matrix of the family is totally unimodular. In that case superpositions of single-parity layers realize integral data exactly. Otherwise some rational budgets satisfy the inequalities but no code attains them, even in the limit. Lean proves 7 of 7 compared statements with no outside result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
+  name: "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic"
+  description: "A distributed storage system with n ≥ 2 nodes must rebuild any one failed node exactly from the other n − 1, and any n − 1 nodes must determine the file. Each node has a storage budget, and each group in a chosen family of node groups has a budget for the repair traffic inside it. The family contains the group of all nodes. Lean proves that a list of explicit linear inequalities describes the achievable budgets, for all alphabet sizes q ≥ 2 and all nonnegative real budgets, exactly when the incidence matrix of the family is totally unimodular. In that case superpositions of single-parity layers realize integral data exactly. Otherwise some rational budgets satisfy the inequalities but no code attains them, even in the limit. Lean proves 7 of 7 compared statements with no outside result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
   authors:
     - "Tyler B. Hughes"
   license: Apache-2.0
@@ -19,7 +19,7 @@ classification:
     - "68P30"
     - "90C10"
 sources:
-  - title: "Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff"
+  - title: "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
@@ -269,7 +269,7 @@ alignment:
   namespace: Arxiv190100911CascadeCodDeepen
   theorems:
     - name: group_budget_iff_totallyUnimodular
-      informal: "For n ≥ 2 and a family L of node sets that contains the full node set, the incidence matrix of L is totally unimodular if and only if the linear conditions describe the achievable budgets for every alphabet size and all real budgets. The statement also contains the constructions for integral and rational data and the rational budgets that fail when the matrix is not totally unimodular."
+      informal: "For n ≥ 2 and a family L of node sets that contains the full node set, the incidence matrix of L is totally unimodular if and only if the linear conditions describe the achievable budgets for all alphabet sizes q ≥ 2 and all nonnegative real budgets. The statement also contains the constructions for integral and rational data and the rational budgets that fail when the matrix is not totally unimodular."
     - name: totallyUnimodular_iff_achievable_iff_conditions
       informal: "The equivalence alone: total unimodularity holds if and only if, for every q ≥ 2 and all nonnegative real budgets, achievability is the same as the linear conditions."
     - name: integral_data_layers

@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff",
-  "description": "Lean 4 formalization of a criterion for exact-repair storage codes with storage budgets for the nodes and traffic budgets for groups of nodes. Explicit linear inequalities describe the achievable budgets exactly when the incidence matrix of the groups is totally unimodular. Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof.",
+  "title": "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic",
+  "description": "In a system of n ≥ 2 storage nodes, any n − 1 nodes reconstruct the file and all n − 1 survivors repair a failed node exactly. Each node has a storage cap. Each group in a family containing the full node set has a cap on its internal repair traffic. This Lean 4 formalization shows that the linear relaxation describes achievability for all alphabet sizes q ≥ 2 and all nonnegative real budgets and file rates exactly when the group incidence matrix is totally unimodular. In that case single-parity layers realize integral data. Otherwise some rational budgets pass the linear test but are unattainable even in the limit. Generated and checked by AI systems. The human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
