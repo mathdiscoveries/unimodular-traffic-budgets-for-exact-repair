@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic"
-  description: "A distributed storage system with n ≥ 2 nodes must rebuild any one failed node exactly from the other n − 1, and any n − 1 nodes must determine the file. Each node has a storage budget, and each group in a chosen family of node groups has a budget for the repair traffic inside it. The family contains the group of all nodes. Lean proves that a list of explicit linear inequalities describes the achievable budgets, for all alphabet sizes q ≥ 2 and all nonnegative real budgets, exactly when the incidence matrix of the family is totally unimodular. In that case superpositions of single-parity layers realize integral data exactly. Otherwise some rational budgets satisfy the inequalities but no code attains them, even in the limit. Lean proves 7 of 7 compared statements with no outside result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
+  description: "A distributed storage system with n ≥ 2 nodes must rebuild any one failed node exactly from the other n − 1, and any n − 1 nodes must determine the file. Each node has a storage budget, and each group in a chosen family of node groups has a budget for the repair traffic inside it. The family contains the group of all nodes. Lean proves that a list of explicit linear inequalities describes the achievable budgets, for all alphabet sizes q ≥ 2 and all nonnegative real budgets, exactly when the incidence matrix of the family is totally unimodular. In that case superpositions of single-parity layers realize all nonnegative integral data that satisfy the inequalities. Otherwise some nonnegative rational budgets satisfy the inequalities but no code attains them, even in the limit. Lean proves 7 of 7 compared statements with no outside result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
   authors:
     - "Tyler B. Hughes"
   license: Apache-2.0
@@ -260,7 +260,7 @@ automation:
   spend_usd: "not tracked"
   notes: "Model identities are omitted in anonymized review copies. The human author built and operated the automated workflow and oversees release decisions. AI systems handled the mathematical discovery, the proofs and the Lean 4 formalization. The Lean 4 kernel checked the library, and Verify.lean reported the axioms. Challenge.lean contains specification placeholders for the Palomar Comparator."
 fidelity:
-  divergences: "The compared statements follow sources/target.md. The nodes are 0 to n − 1 and the alphabet is the integers modulo q. In part (a) the integral data are natural numbers, which the conditions and F ≥ 0 force. Some proofs take another route than the written proof, as sources/lean-proof.md explains."
+  divergences: "The compared statements follow sources/target.md. The nodes are 0 to n − 1 and the alphabet is the integers modulo q. In part (a) the integral data are natural numbers, which the conditions and F ≥ 0 force. The budgets are nonnegative, as in the target. Some proofs take another route than the written proof, as sources/lean-proof.md explains."
 review:
   status: unchecked
   reviewers: []
@@ -269,16 +269,16 @@ alignment:
   namespace: Arxiv190100911CascadeCodDeepen
   theorems:
     - name: group_budget_iff_totallyUnimodular
-      informal: "For n ≥ 2 and a family L of node sets that contains the full node set, the incidence matrix of L is totally unimodular if and only if the linear conditions describe the achievable budgets for all alphabet sizes q ≥ 2 and all nonnegative real budgets. The statement also contains the constructions for integral and rational data and the rational budgets that fail when the matrix is not totally unimodular."
+      informal: "For n ≥ 2 and a family L of node sets that contains the full node set, the incidence matrix of L is totally unimodular if and only if the linear conditions describe the achievable budgets for all alphabet sizes q ≥ 2 and all nonnegative real budgets. The statement also contains the constructions for nonnegative integral and rational data that satisfy the conditions and the nonnegative rational budgets that fail when the matrix is not totally unimodular."
     - name: totallyUnimodular_iff_achievable_iff_conditions
-      informal: "The equivalence alone: total unimodularity holds if and only if, for every q ≥ 2 and all nonnegative real budgets, achievability is the same as the linear conditions."
+      informal: "The equivalence alone: for n ≥ 2 and a family L that contains the full node set, total unimodularity holds if and only if, for every q ≥ 2 and all nonnegative real budgets, achievability is the same as the linear conditions."
     - name: integral_data_layers
-      informal: "If the matrix is totally unimodular, integers a_i, R and F that satisfy the conditions are realized at block length 1 by a superposition of R single-parity layers, with file size F, storage a_i at node i and traffic at most B_T in each group T."
+      informal: "For n ≥ 2, q ≥ 2 and a family L that contains the full node set: if the matrix is totally unimodular and the budgets B_T are nonnegative, nonnegative integers a_i, R and F that satisfy the conditions are realized at block length 1 by a superposition of R single-parity layers, with file size F, storage a_i at node i and traffic at most B_T in each group T of L."
     - name: rational_data_layers
-      informal: "If the matrix is totally unimodular and rational budgets satisfy the conditions, then for some N > 0 a superposition of single-parity layers has file size NF, storage at most Nα_i and traffic at most N·B_T."
+      informal: "For n ≥ 2, q ≥ 2 and a family L that contains the full node set: if the matrix is totally unimodular and nonnegative rational budgets satisfy the conditions, then for some N > 0 a superposition of single-parity layers has file size NF, storage at most Nα_i at node i and traffic at most N·B_T in each group T of L."
     - name: exists_rational_not_achievable
-      informal: "If the matrix is not totally unimodular, some rational budgets with F > 0 satisfy the conditions but are not achievable for any q ≥ 2. Nonlinear codes and limits of codes are included."
+      informal: "For n ≥ 2 and a family L that contains the full node set: if the matrix is not totally unimodular, some nonnegative rational budgets with F > 0 satisfy the conditions but are not achievable for any q ≥ 2. Nonlinear codes and limits of codes are included."
     - name: conditions_of_achievable
-      informal: "For every family that contains the full node set, achievable budgets satisfy the linear conditions. Total unimodularity is not assumed."
+      informal: "For n ≥ 2, q ≥ 2 and every family that contains the full node set, nonnegative achievable budgets satisfy the linear conditions. Total unimodularity is not assumed."
     - name: layerSuperposition_exists_and_measures
-      informal: "A superposition of single-parity layers on any list of nonempty sets exists as an exact-repair code, and its file size, storage and traffic are the sums over the layers."
+      informal: "For q ≥ 2, a superposition of single-parity layers on any list of nonempty sets exists as an exact-repair code, and the file size, storage and traffic of every such superposition are the sums over the layers."

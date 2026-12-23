@@ -18,7 +18,7 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 If the incidence matrix of `L` is totally unimodular, every real vector can be rounded to an integral
 vector that moves no coordinate and no sum over a set of `L` past the neighbouring integers. This is the
 integrality theorem of Hoffman and Kruskal in the form used here. Repeated rounding splits an integral
-vector into 0-1 vectors with balanced sums.
+vector with entries between `0` and `ρ` into `ρ` vectors with entries 0 and 1 and balanced sums.
 -/
 
 @[expose] public section
@@ -193,7 +193,7 @@ theorem exists_integral_rounding {m : Type} [Fintype m] {n : ℕ} (A : Matrix m 
 
 variable {n : ℕ} {L : Finset (Finset (Fin n))}
 
-/-- Integral rounding for the sets of `L`. -/
+/-- Integral rounding for the sets of `L`, if the incidence matrix of `L` is totally unimodular. -/
 theorem exists_rounding (hL : (incidence L).IsTotallyUnimodular) (x : Fin n → ℝ) :
     ∃ z : Fin n → ℤ, (∀ i, ⌊x i⌋ ≤ z i ∧ z i ≤ ⌈x i⌉) ∧
       ∀ T ∈ L, ⌊∑ i ∈ T, x i⌋ ≤ ∑ i ∈ T, z i ∧ ∑ i ∈ T, z i ≤ ⌈∑ i ∈ T, x i⌉ := by
@@ -223,8 +223,8 @@ theorem rounding_bounds {A z : ℤ} {d : ℕ} (hd : 0 < d) (h1 : ⌊(A : ℝ) / 
     rw [div_le_iff₀ hd', mul_comm]
     exact_mod_cast h
 
-/-- An integral vector with entries at most `ρ` splits into `ρ` sets that share the sum over each `T`
-in `L` as evenly as possible. -/
+/-- If the incidence matrix of `L` is totally unimodular, an integral vector with entries between `0`
+and `ρ` splits into `ρ` sets that share the sum over each `T` in `L` as evenly as possible. -/
 theorem exists_balanced_sets (hL : (incidence L).IsTotallyUnimodular)
     (l : Finset (Fin n) → ℤ) (ρ : ℕ) (a : Fin n → ℤ) (ha : ∀ i, 0 ≤ a i ∧ a i ≤ ρ)
     (haT : ∀ T ∈ L, (ρ : ℤ) * l T ≤ ∑ i ∈ T, a i ∧ ∑ i ∈ T, a i ≤ ρ * (l T + 1)) :

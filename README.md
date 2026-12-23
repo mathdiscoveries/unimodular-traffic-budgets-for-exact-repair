@@ -18,10 +18,11 @@ The *conditions* ask for real numbers `a_i` and `R` with
 **Main theorem.** The conditions describe the achievable budgets, for every alphabet size `q ≥ 2` and
 all nonnegative real budgets, if and only if the incidence matrix of `L` is totally unimodular.
 
-If the matrix is totally unimodular, superpositions of single-parity layers realize integral data
-exactly. If it is not, the conditions are still necessary, but some rational budgets satisfy them and
-are not achievable. The obstruction separates the linear relaxation from the achievable
-region. Whether parity layers exhaust the achievable region in that case remains open here.
+If the matrix is totally unimodular, superpositions of single-parity layers realize all nonnegative
+integral data that satisfy the conditions. If it is not, the conditions are still necessary, but some
+nonnegative rational budgets satisfy them and are not achievable. The obstruction separates the
+linear relaxation from the achievable region. Whether parity layers exhaust the achievable region in
+that case remains open here.
 The original search heading in `sources/litsearch.md` is a historical description of the question.
 
 ## Scope
@@ -40,25 +41,28 @@ All names are in the namespace `Arxiv190100911CascadeCodDeepen`.
 - `group_budget_iff_totallyUnimodular`. For n ≥ 2 and a family L of node sets that contains the full
   node set, the incidence matrix of L is totally unimodular if and only if the linear conditions
   describe the achievable budgets for all alphabet sizes q ≥ 2 and all nonnegative real
-  budgets. The statement also contains the constructions for integral and rational data and
-  the rational budgets that fail when the matrix is not totally unimodular.
-- `totallyUnimodular_iff_achievable_iff_conditions`. The equivalence alone: total unimodularity
-  holds if and only if, for every q ≥ 2 and all nonnegative real budgets, achievability is the same
-  as the linear conditions.
-- `integral_data_layers`. If the matrix is totally unimodular, integers a_i, R and F that satisfy
-  the conditions are realized at block length 1 by a superposition of R single-parity layers, with
-  file size F, storage a_i at node i and traffic at most B_T in each group T.
-- `rational_data_layers`. If the matrix is totally unimodular and rational budgets satisfy the
-  conditions, then for some N > 0 a superposition of single-parity layers has file size NF, storage
-  at most Nα_i and traffic at most N·B_T.
-- `exists_rational_not_achievable`. If the matrix is not totally unimodular, some rational budgets
-  with F > 0 satisfy the conditions but are not achievable for any q ≥ 2. Nonlinear codes and limits
-  of codes are included.
-- `conditions_of_achievable`. For every family that contains the full node set, achievable budgets
-  satisfy the linear conditions. Total unimodularity is not assumed.
-- `layerSuperposition_exists_and_measures`. A superposition of single-parity layers on any list of
-  nonempty sets exists as an exact-repair code, and its file size, storage and traffic are the sums
-  over the layers.
+  budgets. The statement also contains the constructions for nonnegative integral and rational data
+  that satisfy the conditions and the nonnegative rational budgets that fail when the matrix is not
+  totally unimodular.
+- `totallyUnimodular_iff_achievable_iff_conditions`. The equivalence alone: for n ≥ 2 and a family L
+  that contains the full node set, total unimodularity holds if and only if, for every q ≥ 2 and all
+  nonnegative real budgets, achievability is the same as the linear conditions.
+- `integral_data_layers`. For n ≥ 2, q ≥ 2 and a family L that contains the full node set: if the
+  matrix is totally unimodular and the budgets B_T are nonnegative, nonnegative integers a_i, R and
+  F that satisfy the conditions are realized at block length 1 by a superposition of R single-parity
+  layers, with file size F, storage a_i at node i and traffic at most B_T in each group T of L.
+- `rational_data_layers`. For n ≥ 2, q ≥ 2 and a family L that contains the full node set: if the
+  matrix is totally unimodular and nonnegative rational budgets satisfy the conditions, then for
+  some N > 0 a superposition of single-parity layers has file size NF, storage at most Nα_i at node
+  i and traffic at most N·B_T in each group T of L.
+- `exists_rational_not_achievable`. For n ≥ 2 and a family L that contains the full node set: if the
+  matrix is not totally unimodular, some nonnegative rational budgets with F > 0 satisfy the
+  conditions but are not achievable for any q ≥ 2. Nonlinear codes and limits of codes are included.
+- `conditions_of_achievable`. For n ≥ 2, q ≥ 2 and every family that contains the full node set,
+  nonnegative achievable budgets satisfy the linear conditions. Total unimodularity is not assumed.
+- `layerSuperposition_exists_and_measures`. For q ≥ 2, a superposition of single-parity layers on
+  any list of nonempty sets exists as an exact-repair code, and the file size, storage and traffic
+  of every such superposition are the sums over the layers.
 
 ## Layout
 

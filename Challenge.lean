@@ -14,9 +14,11 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
 
 Exact-repair storage codes on `n` nodes, where any `n - 1` nodes determine the file and a failed node is
 repaired from messages of the other `n - 1` nodes. Each node has a storage budget, and each group of
-nodes in a family `L` has a budget for the repair traffic inside the group. This file states that a
-list of linear inequalities describes the achievable budgets exactly when the incidence matrix of `L`
-is totally unimodular, and that single-parity layers then attain all integral and rational budgets.
+nodes in a family `L` has a budget for the repair traffic inside the group. The family contains the
+group of all nodes, `n ≥ 2`, and the budgets are nonnegative. This file states that a list of linear
+inequalities describes the achievable budgets for every alphabet size `q ≥ 2` exactly when the
+incidence matrix of `L` is totally unimodular, and that single-parity layers then attain all integral
+and rational budgets that satisfy the inequalities.
 -/
 
 @[expose] public section
@@ -117,11 +119,12 @@ of all nodes.
 * The incidence matrix of `L` is totally unimodular if and only if, for every `q ≥ 2` and all
   nonnegative real budgets, the budgets are `q`-achievable exactly when they satisfy the linear
   conditions.
-* (a) If the matrix is totally unimodular, integral data that satisfy the conditions are met exactly by
-  a superposition of `R` single-parity layers with block length 1, and rational budgets that satisfy
-  the conditions are met by a superposition of layers for some block length `N`.
-* (b) If the matrix is not totally unimodular, some rational budgets with `F > 0` satisfy the
-  conditions but are not `q`-achievable for any `q ≥ 2`. -/
+* (a) If the matrix is totally unimodular and `q ≥ 2`, nonnegative integral data and budgets `B T ≥ 0`
+  that satisfy the conditions are met by a superposition of `R` single-parity layers with block
+  length 1, with exact file size and storage, and nonnegative rational budgets that satisfy the
+  conditions are met by a superposition of layers for some block length `N`.
+* (b) If the matrix is not totally unimodular, some nonnegative rational budgets with `F > 0` satisfy
+  the conditions but are not `q`-achievable for any `q ≥ 2`. -/
 theorem group_budget_iff_totallyUnimodular (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L) :
     ((incidence L).IsTotallyUnimodular ↔
@@ -150,8 +153,9 @@ theorem group_budget_iff_totallyUnimodular (n : ℕ) (hn : 2 ≤ n)
           ¬ Achievable q L (fun i => (α i : ℝ)) (fun T => (B T : ℝ)) F) := by
   sorry
 
-/-- **(i) ⇔ (ii).** The incidence matrix of `L` is totally unimodular if and only if the linear
-conditions describe the achievable budgets for every alphabet size `q ≥ 2`. -/
+/-- **(i) ⇔ (ii).** Let `n ≥ 2` and let `L` contain the group of all nodes. The incidence matrix of
+`L` is totally unimodular if and only if the linear conditions describe the achievable budgets for
+every alphabet size `q ≥ 2` and all nonnegative real budgets. -/
 theorem totallyUnimodular_iff_achievable_iff_conditions (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L) :
     (incidence L).IsTotallyUnimodular ↔
@@ -160,9 +164,11 @@ theorem totallyUnimodular_iff_achievable_iff_conditions (n : ℕ) (hn : 2 ≤ n)
         (Achievable q L α B F ↔ Conditions L α B F) := by
   sorry
 
-/-- **Part (a), integral data.** If the incidence matrix is totally unimodular, integral data `a`, `R`,
-`F` that satisfy the conditions are met by a superposition of `R` single-parity layers, with file size
-exactly `F`, storage length exactly `a i` at node `i`, and traffic at most `B T` in every group. -/
+/-- **Part (a), integral data.** Let `n ≥ 2` and `q ≥ 2`, and let `L` contain the group of all nodes.
+If the incidence matrix is totally unimodular, nonnegative integral data `a`, `R`, `F` and budgets
+`B T ≥ 0` that satisfy the conditions are met by a superposition of `R` single-parity layers, with
+file size exactly `F`, storage length exactly `a i` at node `i`, and traffic at most `B T` in every
+group `T` of `L`. -/
 theorem integral_data_layers (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L)
     (hL : (incidence L).IsTotallyUnimodular) (q : ℕ) (hq : 2 ≤ q)
@@ -174,9 +180,10 @@ theorem integral_data_layers (n : ℕ) (hn : 2 ≤ n)
       ∀ T ∈ L, C.traffic T ≤ B T := by
   sorry
 
-/-- **Part (a), rational data.** If the incidence matrix is totally unimodular, rational budgets that
-satisfy the conditions are met by a superposition of single-parity layers after multiplication by some
-positive integer `N`. -/
+/-- **Part (a), rational data.** Let `n ≥ 2` and `q ≥ 2`, and let `L` contain the group of all nodes.
+If the incidence matrix is totally unimodular, nonnegative rational budgets that satisfy the
+conditions are met by a superposition of single-parity layers after multiplication by some positive
+integer `N`. The file size is then exactly `N * F`. -/
 theorem rational_data_layers (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L)
     (hL : (incidence L).IsTotallyUnimodular) (q : ℕ) (hq : 2 ≤ q)
@@ -189,9 +196,9 @@ theorem rational_data_layers (n : ℕ) (hn : 2 ≤ n)
       ∀ T ∈ L, C.traffic T ≤ N * (B T : ℝ) := by
   sorry
 
-/-- **Part (b).** If the incidence matrix is not totally unimodular, there are rational budgets with
-`F > 0` that satisfy the conditions but are not `q`-achievable for any `q ≥ 2`, by any codes, linear or
-not, and not even in the limit. -/
+/-- **Part (b).** Let `n ≥ 2`. If `L` contains the group of all nodes and its incidence matrix is not
+totally unimodular, there are nonnegative rational budgets with `F > 0` that satisfy the conditions
+but are not `q`-achievable for any `q ≥ 2`, by any codes, linear or not, and not even in the limit. -/
 theorem exists_rational_not_achievable (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L)
     (hL : ¬ (incidence L).IsTotallyUnimodular) :
@@ -202,8 +209,9 @@ theorem exists_rational_not_achievable (n : ℕ) (hn : 2 ≤ n)
         ¬ Achievable q L (fun i => (α i : ℝ)) (fun T => (B T : ℝ)) F := by
   sorry
 
-/-- **The conditions are necessary for every family.** For every family `L` that contains the group of
-all nodes, totally unimodular or not, `q`-achievable budgets satisfy the linear conditions. -/
+/-- **The conditions are necessary for every family.** Let `n ≥ 2` and `q ≥ 2`. For every family `L`
+that contains the group of all nodes, with a totally unimodular incidence matrix or not, nonnegative
+`q`-achievable budgets satisfy the linear conditions. -/
 theorem conditions_of_achievable (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L) (q : ℕ) (hq : 2 ≤ q)
     (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ)

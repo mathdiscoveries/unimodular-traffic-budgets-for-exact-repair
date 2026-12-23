@@ -13,9 +13,9 @@ public import Mathlib.Topology.Algebra.Order.Floor
 /-!
 # Total unimodularity suffices
 
-Integral data are met by peeling the storage vector into 0-1 vectors. Rational data are first replaced
-by integral data after multiplication by a suitable integer. Real data are rounded for every large
-block length.
+All data are nonnegative and satisfy the linear conditions. Integral data are met by peeling the
+storage vector into 0-1 vectors. Rational data are first replaced by integral data after
+multiplication by a suitable integer. Real data are rounded for every large block length.
 -/
 
 @[expose] public section
@@ -24,7 +24,7 @@ namespace Arxiv190100911CascadeCodDeepen
 
 variable {n : ℕ} {L : Finset (Finset (Fin n))}
 
-/-- Integer division, also for the divisor `0`. -/
+/-- Integer division, also for the divisor `0` if the dividend is then `0`. -/
 theorem div_bounds (A : ℤ) (R : ℕ) (h : R = 0 → A = 0) :
     (R : ℤ) * (A / R) ≤ A ∧ A ≤ R * (A / R + 1) := by
   rcases R.eq_zero_or_pos with h0 | h0
@@ -49,9 +49,11 @@ theorem sum_card_inter {m : ℕ} (S : Fin m → Finset (Fin n)) (a : Fin n → �
   push_cast
   rfl
 
-/-- **Part (a), integral data.** If the incidence matrix is totally unimodular, integral data `a`, `R`,
-`F` that satisfy the conditions are met by a superposition of `R` single-parity layers, with file size
-exactly `F`, storage length exactly `a i` at node `i`, and traffic at most `B T` in every group. -/
+/-- **Part (a), integral data.** Let `n ≥ 2` and `q ≥ 2`, and let `L` contain the group of all nodes.
+If the incidence matrix is totally unimodular, nonnegative integral data `a`, `R`, `F` and budgets
+`B T ≥ 0` that satisfy the conditions are met by a superposition of `R` single-parity layers, with
+file size exactly `F`, storage length exactly `a i` at node `i`, and traffic at most `B T` in every
+group `T` of `L`. -/
 theorem integral_data_layers (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L)
     (hL : (incidence L).IsTotallyUnimodular) (q : ℕ) (hq : 2 ≤ q)
@@ -166,8 +168,8 @@ theorem exists_triangle (r : ℕ) : ∃ c : ℕ, (r : ℝ) * (r + 1) / 2 = c := 
   push_cast
   ring
 
-/-- Rational budgets that satisfy the conditions satisfy them with integral data after multiplication
-by a positive integer. -/
+/-- For `n ≥ 1`, rational budgets with `F ≥ 0` that satisfy the conditions satisfy them with integral
+data after multiplication by a positive integer. -/
 theorem exists_integral_data (hn : 0 < n) (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ)
     (hF : 0 ≤ F) (hC : Conditions L (fun i => (α i : ℝ)) (fun T => (B T : ℝ)) F) :
     ∃ (N : ℕ) (a : Fin n → ℕ) (R F' : ℕ), 0 < N ∧ (∀ i, (a i : ℝ) ≤ N * (α i : ℝ)) ∧
@@ -307,9 +309,10 @@ theorem exists_integral_data (hn : 0 < n) (α : Fin n → ℚ) (B : Finset (Fin 
     have h10 : (r : ℤ) * (∑ i ∈ T, (z i : ℤ)) - c * R' < k * w + 1 := by exact_mod_cast h9
     exact_mod_cast Int.lt_add_one_iff.1 h10
 
-/-- **Part (a), rational data.** If the incidence matrix is totally unimodular, rational budgets that
-satisfy the conditions are met by a superposition of single-parity layers after multiplication by some
-positive integer `N`. -/
+/-- **Part (a), rational data.** Let `n ≥ 2` and `q ≥ 2`, and let `L` contain the group of all nodes.
+If the incidence matrix is totally unimodular, nonnegative rational budgets that satisfy the
+conditions are met by a superposition of single-parity layers after multiplication by some positive
+integer `N`. The file size is then exactly `N * F`. -/
 theorem rational_data_layers (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L)
     (hL : (incidence L).IsTotallyUnimodular) (q : ℕ) (hq : 2 ≤ q)
@@ -328,8 +331,8 @@ theorem rational_data_layers (n : ℕ) (hn : 2 ≤ n)
       positivity) haR hsum hT
   exact ⟨N, R, S, C, hN, hS, h1.trans hF', fun i => by rw [h2]; exact ha i, h3⟩
 
-/-- If the incidence matrix is totally unimodular, budgets that satisfy the conditions are
-achievable. -/
+/-- Let `n ≥ 2` and `q ≥ 2`, and let `L` contain the group of all nodes. If the incidence matrix is
+totally unimodular, nonnegative budgets that satisfy the conditions are `q`-achievable. -/
 theorem achievable_of_conditions (hn : 2 ≤ n) (hV : Finset.univ ∈ L)
     (hL : (incidence L).IsTotallyUnimodular) {q : ℕ} (hq : 2 ≤ q)
     {α : Fin n → ℝ} {B : Finset (Fin n) → ℝ} {F : ℝ}

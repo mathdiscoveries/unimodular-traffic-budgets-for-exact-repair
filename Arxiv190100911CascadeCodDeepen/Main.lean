@@ -18,8 +18,9 @@ The parts proved in the other modules are assembled.
 
 namespace Arxiv190100911CascadeCodDeepen
 
-/-- **(i) ⇔ (ii).** The incidence matrix of `L` is totally unimodular if and only if the linear
-conditions describe the achievable budgets for every alphabet size `q ≥ 2`. -/
+/-- **(i) ⇔ (ii).** Let `n ≥ 2` and let `L` contain the group of all nodes. The incidence matrix of
+`L` is totally unimodular if and only if the linear conditions describe the achievable budgets for
+every alphabet size `q ≥ 2` and all nonnegative real budgets. -/
 theorem totallyUnimodular_iff_achievable_iff_conditions (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L) :
     (incidence L).IsTotallyUnimodular ↔
@@ -39,11 +40,12 @@ of all nodes.
 * The incidence matrix of `L` is totally unimodular if and only if, for every `q ≥ 2` and all
   nonnegative real budgets, the budgets are `q`-achievable exactly when they satisfy the linear
   conditions.
-* (a) If the matrix is totally unimodular, integral data that satisfy the conditions are met exactly by
-  a superposition of `R` single-parity layers with block length 1, and rational budgets that satisfy
-  the conditions are met by a superposition of layers for some block length `N`.
-* (b) If the matrix is not totally unimodular, some rational budgets with `F > 0` satisfy the
-  conditions but are not `q`-achievable for any `q ≥ 2`. -/
+* (a) If the matrix is totally unimodular and `q ≥ 2`, nonnegative integral data and budgets `B T ≥ 0`
+  that satisfy the conditions are met by a superposition of `R` single-parity layers with block
+  length 1, with exact file size and storage, and nonnegative rational budgets that satisfy the
+  conditions are met by a superposition of layers for some block length `N`.
+* (b) If the matrix is not totally unimodular, some nonnegative rational budgets with `F > 0` satisfy
+  the conditions but are not `q`-achievable for any `q ≥ 2`. -/
 theorem group_budget_iff_totallyUnimodular (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L) :
     ((incidence L).IsTotallyUnimodular ↔

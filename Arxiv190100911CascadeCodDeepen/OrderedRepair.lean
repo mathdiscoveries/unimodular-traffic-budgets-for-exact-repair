@@ -221,8 +221,10 @@ theorem condEnt_le_messages {Ω ζ : Type} [Fintype Ω] {p : Ω → ℝ} (hp : �
   unfold condEnt at h6 h7 ⊢
   linarith
 
-/-- **The ordered repair inequality** (Tian). The messages from earlier to later nodes, with
-`r (r - 1) / 2` times the stored entropies, are at least `r (r + 1) / 2` times the joint entropy. -/
+/-- **The ordered repair inequality** (Tian). Suppose that each message is a function of the word of its
+sender, and that `Z` and the messages to a node determine the word of this node. Given `Z`, the
+entropies of the messages from earlier to later nodes, with `r (r - 1) / 2` times the entropies of the
+words, are at least `r (r + 1) / 2` times the joint entropy of the words. -/
 theorem ordered_repair (r : ℕ) : ∀ {Ω ζ : Type} [Fintype Ω] {p : Ω → ℝ} (_ : ∀ ω, 0 < p ω)
     (W : ∀ i, Ω → A i) (S : ∀ i j, Ω → M i j) (Z : Ω → ζ) (_ : ∀ i j, Det (W i) (S i j))
     (_ : ∀ j ω ω', Z ω = Z ω' → (∀ i, i ≠ j → S i j ω = S i j ω') → W j ω = W j ω'),

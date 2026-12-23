@@ -37,8 +37,8 @@ theorem sum_eq_submatrix {K : Type*} [Ring K] {k : ℕ} (f : Fin k → {T // T �
   · rw [hw i hi, ite_self]
   · by_cases h : g j ∈ (f l).1 <;> simp [incidence, h]
 
-/-- A fractional vector with integral sums over some groups, determined by its support and these
-sums. -/
+/-- If the incidence matrix of `L` is not totally unimodular, there is a nonzero fractional vector with
+integral sums over some groups of `L`, determined by its support and these sums. -/
 theorem exists_fractional_point (hL : ¬ (incidence L).IsTotallyUnimodular) :
     ∃ (x : Fin n → ℚ) (k : ℕ) (t : Fin k → Finset (Fin n)), (∀ l, t l ∈ L) ∧
       (∀ i, 0 ≤ x i ∧ x i < 1) ∧ x ≠ 0 ∧ (∀ l, ∃ m : ℤ, ∑ i ∈ t l, x i = m) ∧
@@ -424,9 +424,9 @@ theorem phi_natCast (m : ℕ) : phi m = (m : ℚ) * (m - 1) / 2 := by
   push_cast
   ring
 
-/-- **Part (b).** If the incidence matrix is not totally unimodular, there are rational budgets with
-`F > 0` that satisfy the conditions but are not `q`-achievable for any `q ≥ 2`, by any codes, linear or
-not, and not even in the limit. -/
+/-- **Part (b).** Let `n ≥ 2`. If `L` contains the group of all nodes and its incidence matrix is not
+totally unimodular, there are nonnegative rational budgets with `F > 0` that satisfy the conditions
+but are not `q`-achievable for any `q ≥ 2`, by any codes, linear or not, and not even in the limit. -/
 theorem exists_rational_not_achievable (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L)
     (hL : ¬ (incidence L).IsTotallyUnimodular) :

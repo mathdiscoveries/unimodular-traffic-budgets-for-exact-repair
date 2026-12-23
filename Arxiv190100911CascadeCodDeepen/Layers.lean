@@ -72,7 +72,7 @@ theorem layer_card [NeZero q] {S : Finset (Fin n)} {p : Fin n} (hp : p ∈ S) :
   rw [Nat.card_congr (Equiv.ofBijective e he), Nat.card_eq_fintype_card, Fintype.card_fun,
     ZMod.card, Fintype.card_coe, Finset.card_erase_of_mem hp]
 
-/-- The superposition of layers is an exact-repair code. -/
+/-- For `q ≠ 0`, the superposition of layers on nonempty sets is an exact-repair code. -/
 theorem exists_layerSuperposition [NeZero q] {m : ℕ} (S : Fin m → Finset (Fin n))
     (p : Fin m → Fin n) (hp : ∀ k, p k ∈ S k) :
     ∃ C : ExactRepairCode n q, IsLayerSuperposition C S := by

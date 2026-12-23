@@ -380,8 +380,9 @@ theorem limit_of_achievable {n : ℕ} (hn : 2 ≤ n) {L : Finset (Finset (Fin n)
     have h3 := mul_le_mul_of_nonneg_left (sub_le_sub_left hG (∑ i, x.1 i)) h2
     linarith
 
-/-- **The conditions are necessary for every family.** For every family `L` that contains the group of
-all nodes, totally unimodular or not, `q`-achievable budgets satisfy the linear conditions. -/
+/-- **The conditions are necessary for every family.** Let `n ≥ 2` and `q ≥ 2`. For every family `L`
+that contains the group of all nodes, with a totally unimodular incidence matrix or not, nonnegative
+`q`-achievable budgets satisfy the linear conditions. -/
 theorem conditions_of_achievable (n : ℕ) (hn : 2 ≤ n)
     (L : Finset (Finset (Fin n))) (hV : Finset.univ ∈ L) (q : ℕ) (hq : 2 ≤ q)
     (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ)
