@@ -22,12 +22,12 @@ sources:
   - title: "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
+    id: "https://doi.org/10.5281/zenodo.25584801"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
+    location: "https://doi.org/10.5281/zenodo.25584801"
     relationship: other
     author_endorsement: participated
-    note: "The statement and written proof that this package formalizes, in sources/target.md and sources/proof.md."
+    note: "The statement and written proof that this package formalizes, in sources/target.md and sources/proof.md. Companion page: https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair."
   - title: "Exact Storage–Repair-Bandwidth Tradeoff for (n,k,d=k) Exact-Repair Regenerating Codes"
     authors:
       - "Chao Tian"
