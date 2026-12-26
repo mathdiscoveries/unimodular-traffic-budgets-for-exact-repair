@@ -1,0 +1,44 @@
+{
+  "checks": [],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "four_bad": {
+      "auxiliary": false,
+      "key": "four_bad",
+      "note": "Non-TU families on 4 nodes",
+      "ratio": null,
+      "raw": "791",
+      "tex": "791",
+      "word": "seven hundred ninety-one"
+    },
+    "four_tu": {
+      "auxiliary": false,
+      "key": "four_tu",
+      "note": "TU families on 4 nodes",
+      "ratio": null,
+      "raw": "233",
+      "tex": "233",
+      "word": "two hundred thirty-three"
+    },
+    "three_bad": {
+      "auxiliary": false,
+      "key": "three_bad",
+      "note": "Non-TU families on 3 nodes",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "three_tu": {
+      "auxiliary": false,
+      "key": "three_tu",
+      "note": "TU families on 3 nodes",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    }
+  }
+}
