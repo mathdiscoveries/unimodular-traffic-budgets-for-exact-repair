@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen.Defs
+public import UnimodularTrafficBudgetsForExactRepair.Defs
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.SetTheory.Cardinal.Finite
 
@@ -18,7 +18,7 @@ traffic.
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 variable {n q : ℕ}
 
@@ -209,4 +209,4 @@ theorem layerSuperposition_exists_and_measures (n q m : ℕ) (hq : 2 ≤ q)
     rw [Finset.sum_congr rfl h2, Finset.sum_comm]
     exact Finset.sum_congr rfl fun k _ => sum_pairs_layer (S k) T
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

@@ -23,7 +23,7 @@ and rational budgets that satisfy the inequalities.
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 /-- An exact-repair code on the nodes `Fin n` over the alphabet `ZMod q`, with reconstruction degree
 and repair degree `n - 1`. All maps are deterministic and otherwise arbitrary.
@@ -233,4 +233,4 @@ theorem layerSuperposition_exists_and_measures (n q m : ℕ) (hq : 2 ≤ q)
         C.traffic T = ∑ k, ((S k ∩ T).card : ℝ) * (((S k ∩ T).card : ℝ) - 1) / 2 := by
   sorry
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

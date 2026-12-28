@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen.Layers
-public import Arxiv190100911CascadeCodDeepen.Rounding
+public import UnimodularTrafficBudgetsForExactRepair.Layers
+public import UnimodularTrafficBudgetsForExactRepair.Rounding
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.Algebra.Order.Floor
 
@@ -20,7 +20,7 @@ multiplication by a suitable integer. Real data are rounded for every large bloc
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 variable {n : ℕ} {L : Finset (Finset (Fin n))}
 
@@ -402,4 +402,4 @@ theorem achievable_of_conditions (hn : 2 ≤ n) (hV : Finset.univ ∈ L)
     · rw [h3, Fin.sum_univ_zero]
       exact mul_nonneg hN0 (add_nonneg (hB T hTL) hε.le)
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

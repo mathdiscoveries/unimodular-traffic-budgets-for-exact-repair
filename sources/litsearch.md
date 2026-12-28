@@ -3,7 +3,7 @@
 > This package omits the external script described here.
 
 Claim: Total unimodularity decides when single-parity layers attain every repair-traffic tradeoff
-Pod: arxiv-1901-00911-cascade-cod-deepen-6a9e18cebad2; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Budget
@@ -16,8 +16,8 @@ Written with the external script (the literature-search skill).
 | 2026-12-23T11:46:06Z | hexagon |  |  | exact repair regenerating codes total unimodularity traffic | 0 | 0 | records/20261223T114606Z-hexagon-exact-repair-regenerating-codes-total-un.json |
 | 2026-12-23T11:46:11Z | datacite |  |  | Tian AND (conjecture OR regenerating codes) | 823 | 10 | records/20261223T114611Z-datacite-tian-and-conjecture-or-regenerating-code.json |
 | 2026-12-23T11:46:46Z | oeis |  |  | regenerating codes | 1 | 1 | records/20261223T114646Z-oeis-regenerating-codes.json |
-| 2026-12-23T11:46:56Z | scholar | arxiv-1901-00911-cascade-cod-deepen-6a9e18cebad2 | novelty | totally unimodular matrices simultaneous rounding integer decomposition property |  | 10 | records/20261223T114655Z-scholar-totally-unimodular-matrices-simultaneous.json |
-| 2026-12-23T11:47:03Z | core | arxiv-1901-00911-cascade-cod-deepen-6a9e18cebad2 | novelty | entropy inequalities exact repair asymmetric node capacities subset bounds | 4775859 | 10 | records/20261223T114703Z-core-entropy-inequalities-exact-repair-asymme.json |
+| 2026-12-23T11:46:56Z | scholar |  | novelty | totally unimodular matrices simultaneous rounding integer decomposition property |  | 10 | records/20261223T114655Z-scholar-totally-unimodular-matrices-simultaneous.json |
+| 2026-12-23T11:47:03Z | core |  | novelty | entropy inequalities exact repair asymmetric node capacities subset bounds | 4775859 | 10 | records/20261223T114703Z-core-entropy-inequalities-exact-repair-asymme.json |
 | 2026-12-23T11:47:23Z | arxiv |  |  | all:"(4,3,3)" AND all:"exact-repair" | 4 | 4 | records/20261223T114723Z-arxiv-all-4-3-3-and-all-exact-repair.json |
 | 2026-12-23T11:47:29Z | arxiv |  |  | all:"(5,4,4)" AND all:"exact-repair" | 1 | 1 | records/20261223T114729Z-arxiv-all-5-4-4-and-all-exact-repair.json |
 

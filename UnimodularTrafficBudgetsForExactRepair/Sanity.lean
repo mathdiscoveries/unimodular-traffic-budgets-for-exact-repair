@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen
+public import UnimodularTrafficBudgetsForExactRepair
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
@@ -20,7 +20,7 @@ each theorem of `Challenge.lean` can hold together.
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 /-! ## A small code -/
 
@@ -432,4 +432,4 @@ theorem witness_layerSuperposition_exists_and_measures :
       (_ : ∀ (k : Fin m), (S k).Nonempty), True :=
   ⟨2, 2, 1, le_rfl, fun _ => Finset.univ, fun _ => Finset.univ_nonempty, trivial⟩
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen.Defs
-public import Arxiv190100911CascadeCodDeepen.OrderedRepair
+public import UnimodularTrafficBudgetsForExactRepair.Defs
+public import UnimodularTrafficBudgetsForExactRepair.OrderedRepair
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Sequences
@@ -20,7 +20,7 @@ of nodes. A compactness argument carries these bounds to achievable budgets.
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 section
 
@@ -392,4 +392,4 @@ theorem conditions_of_achievable (n : ℕ) (hn : 2 ≤ n)
   obtain ⟨a, b, h1, -, -, -, h5, h6⟩ := limit_of_achievable hn hV hq h
   exact ⟨a, ∑ i, a i - F, h1, by ring, fun T hT r _ _ => (h6 T r).trans (h5 T hT)⟩
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

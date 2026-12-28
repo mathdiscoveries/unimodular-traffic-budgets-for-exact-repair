@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen.Obstruction
-public import Arxiv190100911CascadeCodDeepen.Sufficiency
+public import UnimodularTrafficBudgetsForExactRepair.Obstruction
+public import UnimodularTrafficBudgetsForExactRepair.Sufficiency
 
 /-!
 # The main theorem
@@ -16,7 +16,7 @@ The parts proved in the other modules are assembled.
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 /-- **(i) ⇔ (ii).** Let `n ≥ 2` and let `L` contain the group of all nodes. The incidence matrix of
 `L` is totally unimodular if and only if the linear conditions describe the achievable budgets for
@@ -77,4 +77,4 @@ theorem group_budget_iff_totallyUnimodular (n : ℕ) (hn : 2 ≤ n)
       rational_data_layers n hn L hV hL q hq⟩,
     exists_rational_not_achievable n hn L hV⟩
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

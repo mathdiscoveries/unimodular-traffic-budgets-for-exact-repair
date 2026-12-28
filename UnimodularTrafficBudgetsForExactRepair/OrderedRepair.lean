@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen.Entropy
+public import UnimodularTrafficBudgetsForExactRepair.Entropy
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.BigOperators
 
@@ -20,7 +20,7 @@ independent copies.
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 /-- The words of the nodes in `s`. -/
 def res {ι Ω : Type} {A : ι → Type} (W : ∀ i, Ω → A i) (s : Finset ι) (ω : Ω) :
@@ -288,4 +288,4 @@ theorem ordered_repair (r : ℕ) : ∀ {Ω ζ : Type} [Fintype Ω] {p : Ω → �
 
 end
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

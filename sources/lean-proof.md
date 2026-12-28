@@ -1,7 +1,7 @@
 # Where the Lean proofs differ from `proof.md`
 
 The Lean proofs follow `proof.md` unless a section below says otherwise. Section numbers are those of
-`proof.md`. Module names are files in `Arxiv190100911CascadeCodDeepen/`.
+`proof.md`. Module names are files in `UnimodularTrafficBudgetsForExactRepair/`.
 
 ## Entropy (Section 1, `Entropy.lean`)
 

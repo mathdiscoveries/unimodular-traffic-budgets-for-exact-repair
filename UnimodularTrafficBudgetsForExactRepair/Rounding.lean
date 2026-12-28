@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen.Defs
+public import UnimodularTrafficBudgetsForExactRepair.Defs
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -23,7 +23,7 @@ vector with entries between `0` and `ρ` into `ρ` vectors with entries 0 and 1 
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 open Matrix
 
@@ -290,4 +290,4 @@ theorem exists_balanced_sets (hL : (incidence L).IsTotallyUnimodular)
       · rw [Fin.cons_succ]
         exact hST k
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

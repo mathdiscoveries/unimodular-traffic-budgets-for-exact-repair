@@ -1,0 +1,131 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import UnimodularTrafficBudgetsForExactRepair
+
+/-!
+# Axioms of the theorems
+
+The compared theorems come first, then the definitions and every other public theorem of the library,
+module by module.
+-/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular
+#print axioms UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions
+#print axioms UnimodularTrafficBudgetsForExactRepair.integral_data_layers
+#print axioms UnimodularTrafficBudgetsForExactRepair.rational_data_layers
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable
+#print axioms UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable
+#print axioms UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures
+
+/-! `Defs.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.ExactRepairCode
+#print axioms UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize
+#print axioms UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic
+#print axioms UnimodularTrafficBudgetsForExactRepair.Achievable
+#print axioms UnimodularTrafficBudgetsForExactRepair.TrafficBound
+#print axioms UnimodularTrafficBudgetsForExactRepair.Conditions
+#print axioms UnimodularTrafficBudgetsForExactRepair.incidence
+#print axioms UnimodularTrafficBudgetsForExactRepair.LayerFile
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition
+
+/-! `Entropy.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.Det
+#print axioms UnimodularTrafficBudgetsForExactRepair.cls
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent
+#print axioms UnimodularTrafficBudgetsForExactRepair.condEnt
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsPush
+#print axioms UnimodularTrafficBudgetsForExactRepair.ite_iff
+#print axioms UnimodularTrafficBudgetsForExactRepair.cls_eq_sum
+#print axioms UnimodularTrafficBudgetsForExactRepair.cls_congr
+#print axioms UnimodularTrafficBudgetsForExactRepair.cls_eq_of_eq
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_congr
+#print axioms UnimodularTrafficBudgetsForExactRepair.condEnt_congr
+#print axioms UnimodularTrafficBudgetsForExactRepair.cls_pos
+#print axioms UnimodularTrafficBudgetsForExactRepair.cls_le
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_mono
+#print axioms UnimodularTrafficBudgetsForExactRepair.condEnt_nonneg
+#print axioms UnimodularTrafficBudgetsForExactRepair.sum_class_le_one
+#print axioms UnimodularTrafficBudgetsForExactRepair.sum_product_classes
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_submodular
+#print axioms UnimodularTrafficBudgetsForExactRepair.condEnt_anti
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_const
+#print axioms UnimodularTrafficBudgetsForExactRepair.condEnt_le_ent
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_nonneg
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_le_log_card
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsPush.sum_comp
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsPush.sum_ite
+#print axioms UnimodularTrafficBudgetsForExactRepair.isPush_id
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsPush.comp
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsPush.cls_comp
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsPush.ent_comp
+#print axioms UnimodularTrafficBudgetsForExactRepair.IsPush.condEnt_comp
+#print axioms UnimodularTrafficBudgetsForExactRepair.sum_pairs
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_copy
+
+/-! `OrderedRepair.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.res
+#print axioms UnimodularTrafficBudgetsForExactRepair.res_eq_iff
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_extension
+#print axioms UnimodularTrafficBudgetsForExactRepair.sum_telescope
+#print axioms UnimodularTrafficBudgetsForExactRepair.condEnt_chain
+#print axioms UnimodularTrafficBudgetsForExactRepair.condEnt_le_messages
+#print axioms UnimodularTrafficBudgetsForExactRepair.ordered_repair
+
+/-! `Necessity.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_res_le_sum
+#print axioms UnimodularTrafficBudgetsForExactRepair.ent_uniform
+#print axioms UnimodularTrafficBudgetsForExactRepair.ordered_repair_code
+#print axioms UnimodularTrafficBudgetsForExactRepair.subset_repair_code
+#print axioms UnimodularTrafficBudgetsForExactRepair.code_bounds
+#print axioms UnimodularTrafficBudgetsForExactRepair.limit_of_achievable
+
+/-! `Layers.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.layer_repair
+#print axioms UnimodularTrafficBudgetsForExactRepair.layer_card
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_layerSuperposition
+#print axioms UnimodularTrafficBudgetsForExactRepair.sum_pairs_layer
+
+/-! `Rounding.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_det_ne_zero
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_integral_rounding
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_rounding
+#print axioms UnimodularTrafficBudgetsForExactRepair.rounding_bounds
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_balanced_sets
+
+/-! `Sufficiency.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.div_bounds
+#print axioms UnimodularTrafficBudgetsForExactRepair.sum_card_inter
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_common_den
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_mult_near_int
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_triangle
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_integral_data
+#print axioms UnimodularTrafficBudgetsForExactRepair.achievable_of_conditions
+
+/-! `Obstruction.lean` -/
+
+#print axioms UnimodularTrafficBudgetsForExactRepair.sum_eq_submatrix
+#print axioms UnimodularTrafficBudgetsForExactRepair.exists_fractional_point
+#print axioms UnimodularTrafficBudgetsForExactRepair.one_lt_sum
+#print axioms UnimodularTrafficBudgetsForExactRepair.pairSum
+#print axioms UnimodularTrafficBudgetsForExactRepair.pairSum_insert
+#print axioms UnimodularTrafficBudgetsForExactRepair.pairSum_erase
+#print axioms UnimodularTrafficBudgetsForExactRepair.pairSum_univ
+#print axioms UnimodularTrafficBudgetsForExactRepair.forced_storage
+#print axioms UnimodularTrafficBudgetsForExactRepair.forced_rows
+#print axioms UnimodularTrafficBudgetsForExactRepair.obstruction
+#print axioms UnimodularTrafficBudgetsForExactRepair.phi
+#print axioms UnimodularTrafficBudgetsForExactRepair.le_phi
+#print axioms UnimodularTrafficBudgetsForExactRepair.phi_nonneg
+#print axioms UnimodularTrafficBudgetsForExactRepair.phi_natCast

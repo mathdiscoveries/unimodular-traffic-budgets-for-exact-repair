@@ -22,7 +22,7 @@ inequalities and constructs a copy of a random variable that is conditionally in
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 /-- `X` determines `Y`. -/
 def Det {Ω : Type} {α β : Type*} (X : Ω → α) (Y : Ω → β) : Prop :=
@@ -482,4 +482,4 @@ theorem exists_copy (hp : ∀ ω, 0 < p ω) (X : Ω → α) :
 
 end
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

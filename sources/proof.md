@@ -64,7 +64,7 @@ Any n−1 nodes determine the file and the file determines all words, so F_0=H(W
 
 The set T need not belong to ℒ.
 
-*Proof.* If T=∅ the claim is 0≥−c_rR, true since R≥0. Let T≠∅ and fix a value w of the words outside T with positive probability. Under the conditional law given w, the messages S_ij with i∉T are constants. So for j∈T the messages S_ij with i∈T∖{j} determine W_j: the nodes of T form a repair system. Its law is in general not uniform. Apply Proposition 1 to an ordering of T and to the reversed ordering, average the two results, and then average over w:
+*Proof.* If T=∅ the claim is 0≥−c_rR, true since R≥0. Let T≠∅ and fix a value w of the words outside T with positive probability. Under the conditional law given w, the messages S_ij with i∉T are constants. So for j∈T the messages S_ij with i∈T∖{j} determine W_j: the nodes of T form a repair system. Their joint law given w is uniform on its support: the files consistent with w are equally likely, and two different such files give different words (W_i)_{i∈T}, because W_V determines the file and the words outside T agree. The law of a single W_i given w may still be nonuniform. For example, let n=4, q=2, let the four files have the words 0000, 0110, 1010, 0011, and let every message be the full stored symbol. Any three coordinates distinguish the four words. Given that the fourth symbol is 0, the first three are 000, 011 or 101 with probability 1/3 each, so the first symbol is 0 with probability 2/3. Proposition 1 assumes nothing about the law, so it applies. Apply Proposition 1 to an ordering of T and to the reversed ordering, average the two results, and then average over w:
 
  (1/2)∑_{i≠j∈T}H(S_ij|W_{V∖T}) + (r(r−1)/2)∑_{i∈T}H(W_i|W_{V∖T}) ≥ c_rH(W_T|W_{V∖T}).
 
@@ -205,7 +205,7 @@ The external script tests the statement and its steps on small cases; the proof 
 
 - the triangle example (three nodes, all pairs budgeted at 0), the four-node star, and the three-node path;
 - all 8 families for n=3 and all 1024 for n=4 that consist of V and any collection of subsets of size 2 to n−1. For the 1+791 families that are not totally unimodular, the linear constraints of Proposition 5 are infeasible at the data of Section 4, for every vector x that arises from a unit vector u and any square submatrix with |det|>1. Each infeasibility rests on an exact Farkas certificate; a certificate found for one family is reused for the larger families that contain the budgets it uses;
-- for the 7+233 totally unimodular families, every integral a with 0≤a_i≤R≤3 and a(V)≥R has R nonempty layers with storage a and traffic Rφ(a(T)/R) in each T∈ℒ.
+- for the 7+233 totally unimodular families, every integer R∈{1,2,3} and every integral a with 0≤a_i≤R and a(V)≥R, there are R nonempty layers with storage a and traffic Rφ(a(T)/R) in each T∈ℒ. The value R=0 is not part of this test: it forces a=0, and then the empty superposition of 3.2 has zero storage and zero traffic.
 
 In floating point, it also tests Proposition 4 and Lemma 3 on sample codes with nonuniform file laws.
 

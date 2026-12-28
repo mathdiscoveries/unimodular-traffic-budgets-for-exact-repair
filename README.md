@@ -36,7 +36,7 @@ The codes may use arbitrary functions, so nonlinear codes are included. Only the
 
 ## Theorems
 
-All names are in the namespace `Arxiv190100911CascadeCodDeepen`.
+All names are in the namespace `UnimodularTrafficBudgetsForExactRepair`.
 
 - `group_budget_iff_totallyUnimodular`. For n ≥ 2 and a family L of node sets that contains the full
   node set, the incidence matrix of L is totally unimodular if and only if the linear conditions
@@ -68,17 +68,17 @@ All names are in the namespace `Arxiv190100911CascadeCodDeepen`.
 
 - `Challenge.lean`, `Solution.lean`, `comparator.json`: the statements, their proofs and the
   comparison settings.
-- `Arxiv190100911CascadeCodDeepen/Defs.lean`: the definitions, the same as in `Challenge.lean`.
-- `Arxiv190100911CascadeCodDeepen/Entropy.lean` and `OrderedRepair.lean`: entropy of functions on a finite
+- `UnimodularTrafficBudgetsForExactRepair/Defs.lean`: the definitions, the same as in `Challenge.lean`.
+- `UnimodularTrafficBudgetsForExactRepair/Entropy.lean` and `OrderedRepair.lean`: entropy of functions on a finite
   set, conditional copies, and the ordered repair inequality.
-- `Arxiv190100911CascadeCodDeepen/Necessity.lean`: the inequality for each group of nodes, and the limit.
-- `Arxiv190100911CascadeCodDeepen/Layers.lean`: single-parity layers and their superpositions.
-- `Arxiv190100911CascadeCodDeepen/Rounding.lean` and `Sufficiency.lean`: integral rounding for totally
+- `UnimodularTrafficBudgetsForExactRepair/Necessity.lean`: the inequality for each group of nodes, and the limit.
+- `UnimodularTrafficBudgetsForExactRepair/Layers.lean`: single-parity layers and their superpositions.
+- `UnimodularTrafficBudgetsForExactRepair/Rounding.lean` and `Sufficiency.lean`: integral rounding for totally
   unimodular matrices, and the constructions.
-- `Arxiv190100911CascadeCodDeepen/Obstruction.lean`: the budgets that fail without total unimodularity.
-- `Arxiv190100911CascadeCodDeepen/Main.lean`: the two equivalences.
-- `Arxiv190100911CascadeCodDeepen/Sanity.lean`: witnesses for the hypotheses, and tests of each definition.
-- `Arxiv190100911CascadeCodDeepen/Verify.lean`: the axioms of each theorem.
+- `UnimodularTrafficBudgetsForExactRepair/Obstruction.lean`: the budgets that fail without total unimodularity.
+- `UnimodularTrafficBudgetsForExactRepair/Main.lean`: the two equivalences.
+- `UnimodularTrafficBudgetsForExactRepair/Sanity.lean`: witnesses for the hypotheses, and tests of each definition.
+- `UnimodularTrafficBudgetsForExactRepair/Verify.lean`: the axioms of each theorem.
 - `sources/`: the mathematics (`target.md`), its written proof (`proof.md`), where the Lean proof
   takes another route (`lean-proof.md`), and prior work (`litsearch.md`).
 
@@ -152,8 +152,8 @@ of groups that may overlap. The entropy inequality behind the necessity of the c
 ## Verification
 
 ```sh
-lake build Arxiv190100911CascadeCodDeepen Solution
-lake env lean Arxiv190100911CascadeCodDeepen/Verify.lean
+lake build UnimodularTrafficBudgetsForExactRepair Solution
+lake env lean UnimodularTrafficBudgetsForExactRepair/Verify.lean
 ```
 
 Result page: https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair

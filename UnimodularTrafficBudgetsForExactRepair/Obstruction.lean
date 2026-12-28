@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv190100911CascadeCodDeepen.Necessity
+public import UnimodularTrafficBudgetsForExactRepair.Necessity
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -21,7 +21,7 @@ entry of `x` would be `0` or `1`.
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 variable {n : ℕ} {L : Finset (Finset (Fin n))}
 
@@ -493,4 +493,4 @@ theorem exists_rational_not_achievable (n : ℕ) (hn : 2 ≤ n)
       push_cast at h ⊢
       exact h
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

@@ -1,0 +1,113 @@
+'UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.integral_data_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.rational_data_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ExactRepairCode' does not depend on any axioms
+'UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.Achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.TrafficBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.Conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.LayerFile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.Det' does not depend on any axioms
+'UnimodularTrafficBudgetsForExactRepair.cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.condEnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.cls_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.cls_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.cls_eq_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.condEnt_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.cls_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.cls_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.condEnt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.sum_class_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.sum_product_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.condEnt_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.condEnt_le_ent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_le_log_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsPush.sum_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsPush.sum_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.isPush_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsPush.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsPush.cls_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsPush.ent_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.IsPush.condEnt_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.sum_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.res_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.sum_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.condEnt_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.condEnt_le_messages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ordered_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_res_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ent_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.ordered_repair_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.subset_repair_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.code_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.limit_of_achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.layer_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.layer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_layerSuperposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.sum_pairs_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_integral_rounding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.rounding_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_balanced_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.div_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.sum_card_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_common_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_mult_near_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_integral_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.achievable_of_conditions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.sum_eq_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.exists_fractional_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.one_lt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.pairSum_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.pairSum_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.pairSum_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.forced_storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.forced_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.le_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.phi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnimodularTrafficBudgetsForExactRepair.phi_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -17,7 +17,7 @@ Exact-repair codes, budgets, the linear conditions, the incidence matrix and sin
 
 @[expose] public section
 
-namespace Arxiv190100911CascadeCodDeepen
+namespace UnimodularTrafficBudgetsForExactRepair
 
 /-- An exact-repair code on the nodes `Fin n` over the alphabet `ZMod q`, with reconstruction degree
 and repair degree `n - 1`. All maps are deterministic and otherwise arbitrary.
@@ -107,4 +107,4 @@ def IsLayerSuperposition {n q m : ℕ} (C : ExactRepairCode n q)
     ∀ i j, i ≠ j → ∃ τ : Fin (C.msgLen i j) ≃ {k : Fin m // i ∈ S k ∧ j ∈ S k},
       ∀ f t, C.S i j (C.W i f) t = (e f (τ t).1).1 i
 
-end Arxiv190100911CascadeCodDeepen
+end UnimodularTrafficBudgetsForExactRepair

@@ -1,0 +1,1721 @@
+{
+  "status": "PASS",
+  "verify_file": "UnimodularTrafficBudgetsForExactRepair/Verify.lean",
+  "declarations_verified": 91,
+  "axioms_stdout_sha256": "7c2c4abdaaf39c1669180e5038223e5260c68c46f7f2485fb974e270e2a012d7",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 75,
+      "kind": "nat_truncating_sub",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.Achievable",
+      "snippet": "(N : ℝ) * (F - ε) ≤ C.fileSize ∧ (∀ i, (C.len i : ℝ) ≤ N * (α i + ε)) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 90,
+      "kind": "nat_truncating_sub",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.Conditions",
+      "snippet": "F = (∑ i, a i) - R ∧ TrafficBound L B a R",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 61,
+      "kind": "junk_value_api",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize",
+      "api": "Real.logb",
+      "snippet": "Real.logb q (Nat.card C.File)",
+      "details": [
+        "Real.logb",
+        "Nat.card"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 67,
+      "kind": "division_operator",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic",
+      "snippet": "(∑ i ∈ T, ∑ j ∈ T, if i = j then (0 : ℝ) else (C.msgLen i j : ℝ)) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 83,
+      "kind": "division_operator",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.TrafficBound",
+      "snippet": "(r : ℝ) * (∑ i ∈ T, a i) - (r : ℝ) * (r + 1) / 2 * R ≤ B T",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 83,
+      "kind": "nat_truncating_sub",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.TrafficBound",
+      "snippet": "(r : ℝ) * (∑ i ∈ T, a i) - (r : ℝ) * (r + 1) / 2 * R ≤ B T",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 233,
+      "kind": "division_operator",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures",
+      "snippet": "C.traffic T = ∑ k, ((S k ∩ T).card : ℝ) * (((S k ∩ T).card : ℝ) - 1) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 230,
+      "kind": "nat_truncating_sub",
+      "declaration": "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures",
+      "snippet": "C.fileSize = ∑ k, (((S k).card : ℝ) - 1) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 7,
+    "exact_lean_claims": 7,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 7,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode": "Nat → Nat → Type 1",
+      "UnimodularTrafficBudgetsForExactRepair.Det": "{Ω : Type} → {α : Type u_1} → {β : Type u_2} → (Ω → α) → (Ω → β) → Prop",
+      "UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         And           (Iff (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular             (∀ (q : Nat),               instLENat.le 2 q →                 ∀ (α : Fin n → Real) (B : Finset (Fin n) → Real) (F : Real),                   (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                     (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                       Real.instLE.le 0 F →                         Iff (UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F)                           (UnimodularTrafficBudgetsForExactRepair.Conditions L α B F)))           (And             ((UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →               ∀ (q : Nat),                 instLENat.le 2 q →                   And                     (∀ (a : Fin n → Nat) (R F : Nat) (B : Finset (Fin n) → Real),                       (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                         (∀ (i : Fin n), instLENat.le (a i) R) →                           Eq (instHAdd.hAdd F R) (Finset.univ.sum fun i => a i) →                             UnimodularTrafficBudgetsForExactRepair.TrafficBound L B (fun i => (a i).cast) R.cast →                               Exists fun S =>                                 Exists fun C =>                                   And (UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S)                                     (And (Eq C.fileSize F.cast)                                       (And (∀ (i : Fin n), Eq (C.len i) (a i))                                         (∀ (T : Finset (Fin n)),                                           SetLike.instMembership.mem L T → Real.instLE.le (C.traffic T) (B T)))))                     (∀ (α : Fin n → Rat) (B : Finset (Fin n) → Rat) (F : Rat),                       (∀ (i : Fin n), Rat.instLE.le 0 (α i)) →                         (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T)) →                           Rat.instLE.le 0 F →                             UnimodularTrafficBudgetsForExactRepair.Conditions L (fun i => (α i).cast)                                 (fun T => (B T).cast) F.cast →                               Exists fun N =>                                 Exists fun m =>                                   Exists fun S =>                                     Exists fun C =>                                       And (instLTNat.lt 0 N)                                         (And (UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S)                                           (And (Eq C.fileSize (instHMul.hMul N.cast F.cast))                                             (And                                               (∀ (i : Fin n),                                                 Real.instLE.le (C.len i).cast (instHMul.hMul N.cast (α i).cast))                                               (∀ (T : Finset (Fin n)),                                                 SetLike.instMembership.mem L T →                                                   Real.instLE.le (C.traffic T) (instHMul.hMul N.cast (B T).cast)))))))             (Not (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →               Exists fun α =>                 Exists fun B =>                   Exists fun F =>                     And (∀ (i : Fin n), Rat.instLE.le 0 (α i))                       (And (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T))                         (And (Rat.instLT.lt 0 F)                           (And                             (UnimodularTrafficBudgetsForExactRepair.Conditions L (fun i => (α i).cast)                               (fun T => (B T).cast) F.cast)                             (∀ (q : Nat),                               instLENat.le 2 q →                                 Not                                   (UnimodularTrafficBudgetsForExactRepair.Achievable q L (fun i => (α i).cast)                                     (fun T => (B T).cast) F.cast)))))))",
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         Iff (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular           (∀ (q : Nat),             instLENat.le 2 q →               ∀ (α : Fin n → Real) (B : Finset (Fin n) → Real) (F : Real),                 (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                   (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                     Real.instLE.le 0 F →                       Iff (UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F)                         (UnimodularTrafficBudgetsForExactRepair.Conditions L α B F))",
+      "UnimodularTrafficBudgetsForExactRepair.integral_data_layers": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →           ∀ (q : Nat),             instLENat.le 2 q →               ∀ (a : Fin n → Nat) (R F : Nat) (B : Finset (Fin n) → Real),                 (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                   (∀ (i : Fin n), instLENat.le (a i) R) →                     Eq (instHAdd.hAdd F R) (Finset.univ.sum fun i => a i) →                       UnimodularTrafficBudgetsForExactRepair.TrafficBound L B (fun i => (a i).cast) R.cast →                         Exists fun S =>                           Exists fun C =>                             And (UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S)                               (And (Eq C.fileSize F.cast)                                 (And (∀ (i : Fin n), Eq (C.len i) (a i))                                   (∀ (T : Finset (Fin n)),                                     SetLike.instMembership.mem L T → Real.instLE.le (C.traffic T) (B T))))",
+      "UnimodularTrafficBudgetsForExactRepair.rational_data_layers": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →           ∀ (q : Nat),             instLENat.le 2 q →               ∀ (α : Fin n → Rat) (B : Finset (Fin n) → Rat) (F : Rat),                 (∀ (i : Fin n), Rat.instLE.le 0 (α i)) →                   (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T)) →                     Rat.instLE.le 0 F →                       UnimodularTrafficBudgetsForExactRepair.Conditions L (fun i => (α i).cast) (fun T => (B T).cast)                           F.cast →                         Exists fun N =>                           Exists fun m =>                             Exists fun S =>                               Exists fun C =>                                 And (instLTNat.lt 0 N)                                   (And (UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S)                                     (And (Eq C.fileSize (instHMul.hMul N.cast F.cast))                                       (And                                         (∀ (i : Fin n), Real.instLE.le (C.len i).cast (instHMul.hMul N.cast (α i).cast))                                         (∀ (T : Finset (Fin n)),                                           SetLike.instMembership.mem L T →                                             Real.instLE.le (C.traffic T) (instHMul.hMul N.cast (B T).cast)))))",
+      "UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         Not (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →           Exists fun α =>             Exists fun B =>               Exists fun F =>                 And (∀ (i : Fin n), Rat.instLE.le 0 (α i))                   (And (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Rat.instLE.le 0 (B T))                     (And (Rat.instLT.lt 0 F)                       (And                         (UnimodularTrafficBudgetsForExactRepair.Conditions L (fun i => (α i).cast) (fun T => (B T).cast)                           F.cast)                         (∀ (q : Nat),                           instLENat.le 2 q →                             Not                               (UnimodularTrafficBudgetsForExactRepair.Achievable q L (fun i => (α i).cast)                                 (fun T => (B T).cast) F.cast)))))",
+      "UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable": "∀ (n : Nat),   instLENat.le 2 n →     ∀ (L : Finset (Finset (Fin n))),       SetLike.instMembership.mem L Finset.univ →         ∀ (q : Nat),           instLENat.le 2 q →             ∀ (α : Fin n → Real) (B : Finset (Fin n) → Real) (F : Real),               (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                 (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                   Real.instLE.le 0 F →                     UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F →                       UnimodularTrafficBudgetsForExactRepair.Conditions L α B F",
+      "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures": "∀ (n q m : Nat),   instLENat.le 2 q →     ∀ (S : Fin m → Finset (Fin n)),       (∀ (k : Fin m), (S k).Nonempty) →         And (Exists fun C => UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S)           (∀ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q),             UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S →               And (Eq C.fileSize (Finset.univ.sum fun k => instHSub.hSub (S k).card.cast 1))                 (And                   (∀ (i : Fin n),                     Eq (C.len i) (Finset.filter (fun k => SetLike.instMembership.mem (S k) i) Finset.univ).card)                   (∀ (T : Finset (Fin n)),                     Eq (C.traffic T)                       (Finset.univ.sum fun k =>                         instHDiv.hDiv                           (instHMul.hMul (Finset.instInter.inter (S k) T).card.cast                             (instHSub.hSub (Finset.instInter.inter (S k) T).card.cast 1))                           2))))",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize": "{n q : Nat} → UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q → Real",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic": "{n q : Nat} → UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q → Finset (Fin n) → Real",
+      "UnimodularTrafficBudgetsForExactRepair.Achievable": "{n : Nat} → Nat → Finset (Finset (Fin n)) → (Fin n → Real) → (Finset (Fin n) → Real) → Real → Prop",
+      "UnimodularTrafficBudgetsForExactRepair.TrafficBound": "{n : Nat} → Finset (Finset (Fin n)) → (Finset (Fin n) → Real) → (Fin n → Real) → Real → Prop",
+      "UnimodularTrafficBudgetsForExactRepair.Conditions": "{n : Nat} → Finset (Finset (Fin n)) → (Fin n → Real) → (Finset (Fin n) → Real) → Real → Prop",
+      "UnimodularTrafficBudgetsForExactRepair.incidence": "{n : Nat} → (L : Finset (Finset (Fin n))) → Matrix (Subtype fun T => SetLike.instMembership.mem L T) (Fin n) Int",
+      "UnimodularTrafficBudgetsForExactRepair.LayerFile": "{n : Nat} → Nat → Finset (Fin n) → Fin n → Type",
+      "UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition": "{n q m : Nat} → UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q → (Fin m → Finset (Fin n)) → Prop",
+      "UnimodularTrafficBudgetsForExactRepair.cls": "{Ω : Type} → [Fintype Ω] → {α : Type u_1} → (Ω → Real) → (Ω → α) → Ω → Real",
+      "UnimodularTrafficBudgetsForExactRepair.ent": "{Ω : Type} → [Fintype Ω] → {α : Type u_1} → (Ω → Real) → (Ω → α) → Real",
+      "UnimodularTrafficBudgetsForExactRepair.condEnt": "{Ω : Type} → [Fintype Ω] → {α : Type u_1} → {ζ : Type u_4} → (Ω → Real) → (Ω → α) → (Ω → ζ) → Real",
+      "UnimodularTrafficBudgetsForExactRepair.IsPush": "{Ω Ω' : Type} → [Fintype Ω'] → (Ω' → Real) → (Ω' → Ω) → (Ω → Real) → Prop",
+      "UnimodularTrafficBudgetsForExactRepair.ite_iff": "∀ {P Q : Prop} (d : Decidable P) (d' : Decidable Q), Iff P Q → ∀ (a b : Real), Eq (ite P a b) (ite Q a b)",
+      "UnimodularTrafficBudgetsForExactRepair.cls_eq_sum": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real} (X : Ω → α) (ω : Ω)   [inst_1 : (ω' : Ω) → Decidable (Eq (X ω') (X ω))],   Eq (UnimodularTrafficBudgetsForExactRepair.cls p X ω) (Finset.univ.sum fun ω' => ite (Eq (X ω') (X ω)) (p ω') 0)",
+      "UnimodularTrafficBudgetsForExactRepair.cls_congr": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real} {X : Ω → α} {Y : Ω → β},   (∀ (ω ω' : Ω), Iff (Eq (X ω) (X ω')) (Eq (Y ω) (Y ω'))) →     ∀ (ω : Ω), Eq (UnimodularTrafficBudgetsForExactRepair.cls p X ω) (UnimodularTrafficBudgetsForExactRepair.cls p Y ω)",
+      "UnimodularTrafficBudgetsForExactRepair.cls_eq_of_eq": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real} {X : Ω → α} {ω ω' : Ω},   Eq (X ω) (X ω') →     Eq (UnimodularTrafficBudgetsForExactRepair.cls p X ω) (UnimodularTrafficBudgetsForExactRepair.cls p X ω')",
+      "UnimodularTrafficBudgetsForExactRepair.ent_congr": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real} {X : Ω → α} {Y : Ω → β},   (∀ (ω ω' : Ω), Iff (Eq (X ω) (X ω')) (Eq (Y ω) (Y ω'))) →     Eq (UnimodularTrafficBudgetsForExactRepair.ent p X) (UnimodularTrafficBudgetsForExactRepair.ent p Y)",
+      "UnimodularTrafficBudgetsForExactRepair.condEnt_congr": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {γ : Type u_3} {ζ : Type u_4} {p : Ω → Real} {X : Ω → α}   {Y : Ω → β} {Z : Ω → ζ} {Z' : Ω → γ},   (∀ (ω ω' : Ω), Iff (Eq (Z ω) (Z ω')) (Eq (Z' ω) (Z' ω'))) →     (∀ (ω ω' : Ω), Eq (Z ω) (Z ω') → Iff (Eq (X ω) (X ω')) (Eq (Y ω) (Y ω'))) →       Eq (UnimodularTrafficBudgetsForExactRepair.condEnt p X Z) (UnimodularTrafficBudgetsForExactRepair.condEnt p Y Z')",
+      "UnimodularTrafficBudgetsForExactRepair.cls_pos": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (ω : Ω), Real.instLT.lt 0 (UnimodularTrafficBudgetsForExactRepair.cls p X ω)",
+      "UnimodularTrafficBudgetsForExactRepair.cls_le": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ {X : Ω → α} {Y : Ω → β},       UnimodularTrafficBudgetsForExactRepair.Det X Y →         ∀ (ω : Ω),           Real.instLE.le (UnimodularTrafficBudgetsForExactRepair.cls p X ω)             (UnimodularTrafficBudgetsForExactRepair.cls p Y ω)",
+      "UnimodularTrafficBudgetsForExactRepair.ent_mono": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ {X : Ω → α} {Y : Ω → β},       UnimodularTrafficBudgetsForExactRepair.Det X Y →         Real.instLE.le (UnimodularTrafficBudgetsForExactRepair.ent p Y) (UnimodularTrafficBudgetsForExactRepair.ent p X)",
+      "UnimodularTrafficBudgetsForExactRepair.condEnt_nonneg": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (Z : Ω → ζ), Real.instLE.le 0 (UnimodularTrafficBudgetsForExactRepair.condEnt p X Z)",
+      "UnimodularTrafficBudgetsForExactRepair.sum_class_le_one": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real} (V : Ω → α) (c : α)   [inst_1 : (ω : Ω) → Decidable (Eq (V ω) c)],   Real.instLE.le     (Finset.univ.sum fun ω =>       ite (Eq (V ω) c) (instHDiv.hDiv (p ω) (UnimodularTrafficBudgetsForExactRepair.cls p V ω)) 0)     1",
+      "UnimodularTrafficBudgetsForExactRepair.sum_product_classes": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (Y : Ω → β) (Z : Ω → ζ),       Real.instLE.le         (Finset.univ.sum fun ω =>           instHMul.hMul (p ω)             (instHDiv.hDiv               (instHMul.hMul (UnimodularTrafficBudgetsForExactRepair.cls p (fun ω => { fst := X ω, snd := Z ω }) ω)                 (UnimodularTrafficBudgetsForExactRepair.cls p (fun ω => { fst := Y ω, snd := Z ω }) ω))               (instHMul.hMul                 (UnimodularTrafficBudgetsForExactRepair.cls p                   (fun ω => { fst := X ω, snd := { fst := Y ω, snd := Z ω } }) ω)                 (UnimodularTrafficBudgetsForExactRepair.cls p Z ω))))         (Finset.univ.sum fun ω => p ω)",
+      "UnimodularTrafficBudgetsForExactRepair.ent_submodular": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) (Y : Ω → β) (Z : Ω → ζ),       Real.instLE.le         (instHAdd.hAdd           (UnimodularTrafficBudgetsForExactRepair.ent p fun ω => { fst := X ω, snd := { fst := Y ω, snd := Z ω } })           (UnimodularTrafficBudgetsForExactRepair.ent p Z))         (instHAdd.hAdd (UnimodularTrafficBudgetsForExactRepair.ent p fun ω => { fst := X ω, snd := Z ω })           (UnimodularTrafficBudgetsForExactRepair.ent p fun ω => { fst := Y ω, snd := Z ω }))",
+      "UnimodularTrafficBudgetsForExactRepair.condEnt_anti": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {β : Type u_2} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α) {Q : Ω → β} {Z : Ω → ζ},       UnimodularTrafficBudgetsForExactRepair.Det Q Z →         Real.instLE.le (UnimodularTrafficBudgetsForExactRepair.condEnt p X Q)           (UnimodularTrafficBudgetsForExactRepair.condEnt p X Z)",
+      "UnimodularTrafficBudgetsForExactRepair.ent_const": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   Eq (Finset.univ.sum fun ω => p ω) 1 → ∀ (c : α), Eq (UnimodularTrafficBudgetsForExactRepair.ent p fun x => c) 0",
+      "UnimodularTrafficBudgetsForExactRepair.condEnt_le_ent": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {ζ : Type u_4} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 →       ∀ (X : Ω → α) (Z : Ω → ζ),         Real.instLE.le (UnimodularTrafficBudgetsForExactRepair.condEnt p X Z)           (UnimodularTrafficBudgetsForExactRepair.ent p X)",
+      "UnimodularTrafficBudgetsForExactRepair.ent_nonneg": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 →       ∀ (X : Ω → α), Real.instLE.le 0 (UnimodularTrafficBudgetsForExactRepair.ent p X)",
+      "UnimodularTrafficBudgetsForExactRepair.ent_le_log_card": "∀ {Ω : Type} [inst : Fintype Ω] {β : Type u_2} {p : Ω → Real} [inst_1 : Fintype β] [Nonempty β],   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 →       ∀ (X : Ω → β), Real.instLE.le (UnimodularTrafficBudgetsForExactRepair.ent p X) (Real.log (Fintype.card β).cast)",
+      "UnimodularTrafficBudgetsForExactRepair.IsPush.sum_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   UnimodularTrafficBudgetsForExactRepair.IsPush p' π p →     ∀ (f : Ω → Real),       Eq (Finset.univ.sum fun ω' => instHMul.hMul (p' ω') (f (π ω')))         (Finset.univ.sum fun ω => instHMul.hMul (p ω) (f ω))",
+      "UnimodularTrafficBudgetsForExactRepair.IsPush.sum_ite": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   UnimodularTrafficBudgetsForExactRepair.IsPush p' π p →     ∀ (P : Ω → Prop),       Eq (Finset.univ.sum fun ω' => ite (P (π ω')) (p' ω') 0) (Finset.univ.sum fun ω => ite (P ω) (p ω) 0)",
+      "UnimodularTrafficBudgetsForExactRepair.isPush_id": "∀ {Ω : Type} [inst : Fintype Ω] {p : Ω → Real}, UnimodularTrafficBudgetsForExactRepair.IsPush p id p",
+      "UnimodularTrafficBudgetsForExactRepair.IsPush.comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω'] {p : Ω → Real} {p' : Ω' → Real} {Ω'' : Type} [inst_1 : Fintype Ω'']   {p'' : Ω'' → Real} {τ : Ω'' → Ω'} {π : Ω' → Ω},   UnimodularTrafficBudgetsForExactRepair.IsPush p' π p →     UnimodularTrafficBudgetsForExactRepair.IsPush p'' τ p' →       UnimodularTrafficBudgetsForExactRepair.IsPush p'' (fun ω => π (τ ω)) p",
+      "UnimodularTrafficBudgetsForExactRepair.IsPush.cls_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {α : Type u_1} {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   UnimodularTrafficBudgetsForExactRepair.IsPush p' π p →     ∀ (X : Ω → α) (ω' : Ω'),       Eq (UnimodularTrafficBudgetsForExactRepair.cls p' (fun ω' => X (π ω')) ω')         (UnimodularTrafficBudgetsForExactRepair.cls p X (π ω'))",
+      "UnimodularTrafficBudgetsForExactRepair.IsPush.ent_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {α : Type u_1} {p : Ω → Real} {p' : Ω' → Real} {π : Ω' → Ω},   UnimodularTrafficBudgetsForExactRepair.IsPush p' π p →     ∀ (X : Ω → α),       Eq (UnimodularTrafficBudgetsForExactRepair.ent p' fun ω' => X (π ω'))         (UnimodularTrafficBudgetsForExactRepair.ent p X)",
+      "UnimodularTrafficBudgetsForExactRepair.IsPush.condEnt_comp": "∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] {α : Type u_1} {ζ : Type u_4} {p : Ω → Real} {p' : Ω' → Real}   {π : Ω' → Ω},   UnimodularTrafficBudgetsForExactRepair.IsPush p' π p →     ∀ (X : Ω → α) (Z : Ω → ζ),       Eq (UnimodularTrafficBudgetsForExactRepair.condEnt p' (fun ω' => X (π ω')) fun ω' => Z (π ω'))         (UnimodularTrafficBudgetsForExactRepair.condEnt p X Z)",
+      "UnimodularTrafficBudgetsForExactRepair.sum_pairs": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} (X : Ω → α) (f : Ω → Ω → Real),   Eq (Finset.univ.sum fun w => f w.val.fst w.val.snd)     (Finset.univ.sum fun a => Finset.univ.sum fun b => ite (Eq (X a) (X b)) (f a b) 0)",
+      "UnimodularTrafficBudgetsForExactRepair.exists_copy": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (X : Ω → α),       Exists fun Ω' =>         Exists fun x =>           Exists fun p' =>             Exists fun π₁ =>               Exists fun π₂ =>                 And (∀ (ω : Ω'), Real.instLT.lt 0 (p' ω))                   (And (UnimodularTrafficBudgetsForExactRepair.IsPush p' π₁ p)                     (And (UnimodularTrafficBudgetsForExactRepair.IsPush p' π₂ p)                       (And (∀ (ω : Ω'), Eq (X (π₁ ω)) (X (π₂ ω)))                         (∀ {β γ : Type} (T : Ω → β) (U : Ω → γ),                           UnimodularTrafficBudgetsForExactRepair.Det T X →                             Eq                               (UnimodularTrafficBudgetsForExactRepair.ent p' fun ω =>                                 { fst := T (π₁ ω), snd := U (π₂ ω) })                               (instHSub.hSub                                 (instHAdd.hAdd (UnimodularTrafficBudgetsForExactRepair.ent p T)                                   (UnimodularTrafficBudgetsForExactRepair.ent p fun ω => { fst := U ω, snd := X ω }))                                 (UnimodularTrafficBudgetsForExactRepair.ent p X))))))",
+      "UnimodularTrafficBudgetsForExactRepair.res": "{ι Ω : Type} →   {A : ι → Type} →     ((i : ι) → Ω → A i) → (s : Finset ι) → Ω → (k : Subtype fun k => SetLike.instMembership.mem s k) → A k.val",
+      "UnimodularTrafficBudgetsForExactRepair.res_eq_iff": "∀ {ι Ω : Type} {A : ι → Type} {W : (i : ι) → Ω → A i} {s : Finset ι} {ω ω' : Ω},   Iff (Eq (UnimodularTrafficBudgetsForExactRepair.res W s ω) (UnimodularTrafficBudgetsForExactRepair.res W s ω'))     (∀ (k : ι), SetLike.instMembership.mem s k → Eq (W k ω) (W k ω'))",
+      "UnimodularTrafficBudgetsForExactRepair.exists_extension": "∀ {ι Ω ζ 𝒲 : Type} [DecidableEq ι] [inst : Fintype Ω] {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ {A D : ι → Type} (X : (i : ι) → Ω → A i) (U : (i : ι) → Ω → D i) (Z : Ω → ζ) (V : Ω → 𝒲),       (∀ (i : ι), UnimodularTrafficBudgetsForExactRepair.Det V (X i)) →         ∀ (s : Finset ι),           Exists fun Ω' =>             Exists fun x =>               Exists fun p' =>                 Exists fun π =>                   Exists fun ζ' =>                     Exists fun Z' =>                       And (∀ (ω : Ω'), Real.instLT.lt 0 (p' ω))                         (And (UnimodularTrafficBudgetsForExactRepair.IsPush p' π p)                           (And (UnimodularTrafficBudgetsForExactRepair.Det Z' fun ω => Z (π ω))                             (And                               (∀ (i : ι),                                 SetLike.instMembership.mem s i →                                   ∀ (γ : Type) (g : Ω → γ),                                     UnimodularTrafficBudgetsForExactRepair.Det (X i) g →                                       Real.instLE.le                                         (UnimodularTrafficBudgetsForExactRepair.condEnt p' (fun ω => g (π ω)) Z')                                         (UnimodularTrafficBudgetsForExactRepair.condEnt p g fun ω =>                                           { fst := U i ω, snd := Z ω }))                               (Real.instLE.le                                 (instHSub.hSub (UnimodularTrafficBudgetsForExactRepair.condEnt p V Z)                                   (s.sum fun i =>                                     instHSub.hSub (UnimodularTrafficBudgetsForExactRepair.condEnt p (U i) Z)                                       (UnimodularTrafficBudgetsForExactRepair.condEnt p (U i) fun ω =>                                         { fst := X i ω, snd := Z ω })))                                 (UnimodularTrafficBudgetsForExactRepair.condEnt p' (fun ω => V (π ω)) Z')))))",
+      "UnimodularTrafficBudgetsForExactRepair.sum_telescope": "∀ {ι : Type} [inst : LinearOrder ι] (G : Finset ι → Real) (s : Finset ι),   Eq (instHSub.hSub (G s) (G Finset.instEmptyCollection.emptyCollection))     (s.sum fun j =>       instHSub.hSub (G (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.le j x) s))         (G (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt j x) s)))",
+      "UnimodularTrafficBudgetsForExactRepair.condEnt_chain": "∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {A : ι → Type} {Ω ζ : Type} [inst_2 : Fintype Ω] (p : Ω → Real)   (W : (i : ι) → Ω → A i) (Z : Ω → ζ),   Eq (UnimodularTrafficBudgetsForExactRepair.condEnt p (fun ω i => W i ω) Z)     (Finset.univ.sum fun j =>       UnimodularTrafficBudgetsForExactRepair.condEnt p (W j) fun ω =>         {           fst :=             UnimodularTrafficBudgetsForExactRepair.res W               (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt j x) Finset.univ) ω,           snd := Z ω })",
+      "UnimodularTrafficBudgetsForExactRepair.condEnt_le_messages": "∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {A : ι → Type} {M : ι → ι → Type} {Ω ζ : Type}   [inst_2 : Fintype Ω] {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (W : (i : ι) → Ω → A i) (S : (i j : ι) → Ω → M i j) (Z : Ω → ζ),       (∀ (i j : ι), UnimodularTrafficBudgetsForExactRepair.Det (W i) (S i j)) →         ∀ (j : ι),           (∀ (ω ω' : Ω), Eq (Z ω) (Z ω') → (∀ (i : ι), Ne i j → Eq (S i j ω) (S i j ω')) → Eq (W j ω) (W j ω')) →             Real.instLE.le               (UnimodularTrafficBudgetsForExactRepair.condEnt p (W j) fun ω =>                 {                   fst :=                     UnimodularTrafficBudgetsForExactRepair.res W                       (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt j x) Finset.univ) ω,                   snd := Z ω })               ((Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x j) Finset.univ).sum                 fun i =>                 instHSub.hSub (UnimodularTrafficBudgetsForExactRepair.condEnt p (S i j) Z)                   (UnimodularTrafficBudgetsForExactRepair.condEnt p (S i j) fun ω =>                     {                       fst :=                         UnimodularTrafficBudgetsForExactRepair.res W                           (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt i x) Finset.univ)                           ω,                       snd := Z ω }))",
+      "UnimodularTrafficBudgetsForExactRepair.ordered_repair": "∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {A : ι → Type} {M : ι → ι → Type} (r : Nat) {Ω ζ : Type}   [inst_2 : Fintype Ω] {p : Ω → Real},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     ∀ (W : (i : ι) → Ω → A i) (S : (i j : ι) → Ω → M i j) (Z : Ω → ζ),       (∀ (i j : ι), UnimodularTrafficBudgetsForExactRepair.Det (W i) (S i j)) →         (∀ (j : ι) (ω ω' : Ω), Eq (Z ω) (Z ω') → (∀ (i : ι), Ne i j → Eq (S i j ω) (S i j ω')) → Eq (W j ω) (W j ω')) →           Real.instLE.le             (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)               (UnimodularTrafficBudgetsForExactRepair.condEnt p (fun ω i => W i ω) Z))             (instHAdd.hAdd               (Finset.univ.sum fun j =>                 (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x j) Finset.univ).sum                   fun i => UnimodularTrafficBudgetsForExactRepair.condEnt p (S i j) Z)               (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHSub.hSub r.cast 1)) 2)                 (Finset.univ.sum fun i => UnimodularTrafficBudgetsForExactRepair.condEnt p (W i) Z)))",
+      "UnimodularTrafficBudgetsForExactRepair.ent_res_le_sum": "∀ {Ω : Type} [inst : Fintype Ω] {p : Ω → Real} {ι : Type} [DecidableEq ι] {A : ι → Type},   (∀ (ω : Ω), Real.instLT.lt 0 (p ω)) →     Eq (Finset.univ.sum fun ω => p ω) 1 →       ∀ (W : (i : ι) → Ω → A i) (s : Finset ι),         Real.instLE.le (UnimodularTrafficBudgetsForExactRepair.ent p (UnimodularTrafficBudgetsForExactRepair.res W s))           (s.sum fun i => UnimodularTrafficBudgetsForExactRepair.ent p (W i))",
+      "UnimodularTrafficBudgetsForExactRepair.ent_uniform": "∀ {Ω : Type} [inst : Fintype Ω] {α : Type u_1} [Nonempty Ω] {X : Ω → α},   Function.Injective X →     Eq (UnimodularTrafficBudgetsForExactRepair.ent (fun x => Real.instInv.inv (Fintype.card Ω).cast) X)       (Real.log (Fintype.card Ω).cast)",
+      "UnimodularTrafficBudgetsForExactRepair.ordered_repair_code": "∀ {n q : Nat} (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q) [inst : Fintype C.File]   {p : C.File → Real},   instLTNat.lt 0 n →     (∀ (f : C.File), Real.instLT.lt 0 (p f)) →       Eq (Finset.univ.sum fun f => p f) 1 →         ∀ (T : Finset (Fin n)) (r : Nat) {ι : Type} [inst_1 : LinearOrder ι] [inst_2 : Fintype ι]           (e : Equiv ι (Subtype fun i => SetLike.instMembership.mem T i)),           Real.instLE.le             (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)               (instHSub.hSub (UnimodularTrafficBudgetsForExactRepair.ent p fun f => f)                 ((Finset.booleanAlgebra.compl T).sum fun i => UnimodularTrafficBudgetsForExactRepair.ent p (C.W i))))             (instHAdd.hAdd               (Finset.univ.sum fun j =>                 Finset.univ.sum fun i =>                   ite (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt i j)                     (UnimodularTrafficBudgetsForExactRepair.ent p fun f =>                       C.S (EquivLike.toFunLike.coe e i).val (EquivLike.toFunLike.coe e j).val                         (C.W (EquivLike.toFunLike.coe e i).val f))                     0)               (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHSub.hSub r.cast 1)) 2)                 (T.sum fun i => UnimodularTrafficBudgetsForExactRepair.ent p (C.W i))))",
+      "UnimodularTrafficBudgetsForExactRepair.subset_repair_code": "∀ {n q : Nat} (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q) [inst : Fintype C.File]   {p : C.File → Real},   instLTNat.lt 0 n →     (∀ (f : C.File), Real.instLT.lt 0 (p f)) →       Eq (Finset.univ.sum fun f => p f) 1 →         ∀ (T : Finset (Fin n)) (r : Nat),           Real.instLE.le             (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)               (instHSub.hSub (UnimodularTrafficBudgetsForExactRepair.ent p fun f => f)                 ((Finset.booleanAlgebra.compl T).sum fun i => UnimodularTrafficBudgetsForExactRepair.ent p (C.W i))))             (instHAdd.hAdd               (instHDiv.hDiv                 (T.sum fun i =>                   T.sum fun j =>                     ite (Eq i j) 0 (UnimodularTrafficBudgetsForExactRepair.ent p fun f => C.S i j (C.W i f)))                 2)               (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHSub.hSub r.cast 1)) 2)                 (T.sum fun i => UnimodularTrafficBudgetsForExactRepair.ent p (C.W i))))",
+      "UnimodularTrafficBudgetsForExactRepair.code_bounds": "∀ {n q : Nat},   instLENat.le 2 n →     instLENat.le 2 q →       ∀ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q),         Exists fun h =>           Exists fun m =>             And (∀ (i : Fin n), And (Real.instLE.le 0 (h i)) (Real.instLE.le (h i) (C.len i).cast))               (And (∀ (i j : Fin n), And (Real.instLE.le 0 (m i j)) (Real.instLE.le (m i j) (C.msgLen i j).cast))                 (And (∀ (i : Fin n), Real.instLE.le (h i) (instHSub.hSub (Finset.univ.sum fun j => h j) C.fileSize))                   (∀ (T : Finset (Fin n)) (r : Nat),                     Real.instLE.le                       (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => h i))                         (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                           (instHSub.hSub (Finset.univ.sum fun i => h i) C.fileSize)))                       (instHDiv.hDiv (T.sum fun i => T.sum fun j => ite (Eq i j) 0 (m i j)) 2))))",
+      "UnimodularTrafficBudgetsForExactRepair.limit_of_achievable": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {L : Finset (Finset (Fin n))},       SetLike.instMembership.mem L Finset.univ →         ∀ {q : Nat},           instLENat.le 2 q →             ∀ {α : Fin n → Real} {B : Finset (Fin n) → Real} {F : Real},               UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F →                 Exists fun a =>                   Exists fun b =>                     And                       (∀ (i : Fin n),                         And (Real.instLE.le 0 (a i))                           (And (Real.instLE.le (a i) (α i))                             (Real.instLE.le (a i) (instHSub.hSub (Finset.univ.sum fun j => a j) F))))                       (And (∀ (i j : Fin n), Real.instLE.le 0 (b i j))                         (And (∀ (i j : Fin n), Eq (b i j) (b j i))                           (And (∀ (i : Fin n), Eq (b i i) 0)                             (And                               (∀ (T : Finset (Fin n)),                                 SetLike.instMembership.mem L T →                                   Real.instLE.le (instHDiv.hDiv (T.sum fun i => T.sum fun j => b i j) 2) (B T))                               (∀ (T : Finset (Fin n)) (r : Nat),                                 Real.instLE.le                                   (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => a i))                                     (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                                       (instHSub.hSub (Finset.univ.sum fun i => a i) F)))                                   (instHDiv.hDiv (T.sum fun i => T.sum fun j => b i j) 2))))))",
+      "UnimodularTrafficBudgetsForExactRepair.layer_repair": "∀ {n q : Nat} {S : Finset (Fin n)} {p : Fin n},   SetLike.instMembership.mem S p →     ∀ (v w : UnimodularTrafficBudgetsForExactRepair.LayerFile q S p) {i : Fin n},       SetLike.instMembership.mem S i →         (∀ (j : Fin n), SetLike.instMembership.mem S j → Ne j i → Eq (v.val j) (w.val j)) → Eq (v.val i) (w.val i)",
+      "UnimodularTrafficBudgetsForExactRepair.layer_card": "∀ {n q : Nat} [NeZero q] {S : Finset (Fin n)} {p : Fin n},   SetLike.instMembership.mem S p →     And (Finite (UnimodularTrafficBudgetsForExactRepair.LayerFile q S p))       (Eq (Nat.card (UnimodularTrafficBudgetsForExactRepair.LayerFile q S p))         (instHPow.hPow q (instHSub.hSub S.card 1)))",
+      "UnimodularTrafficBudgetsForExactRepair.exists_layerSuperposition": "∀ {n q : Nat} [NeZero q] {m : Nat} (S : Fin m → Finset (Fin n)) (p : Fin m → Fin n),   (∀ (k : Fin m), SetLike.instMembership.mem (S k) (p k)) →     Exists fun C => UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S",
+      "UnimodularTrafficBudgetsForExactRepair.sum_pairs_layer": "∀ {n : Nat} (S T : Finset (Fin n)),   Eq     (T.sum fun i =>       T.sum fun j => ite (Eq i j) 0 (ite (And (SetLike.instMembership.mem S i) (SetLike.instMembership.mem S j)) 1 0))     (instHMul.hMul (Finset.instInter.inter S T).card.cast (instHSub.hSub (Finset.instInter.inter S T).card.cast 1))",
+      "UnimodularTrafficBudgetsForExactRepair.exists_det_ne_zero": "∀ {m : Type} {n : Nat} (A : Matrix m (Fin n) Real),   (∀ (v : Fin n → Real), (∀ (k : m), Eq (Finset.univ.sum fun j => instHMul.hMul (A k j) (v j)) 0) → Eq v 0) →     Exists fun f => And (Function.Injective f) (Ne (A.submatrix f id).det 0)",
+      "UnimodularTrafficBudgetsForExactRepair.exists_integral_rounding": "∀ {m : Type} [Fintype m] {n : Nat} (A : Matrix m (Fin n) Int),   A.IsTotallyUnimodular →     (∀ (i : Fin n), Exists fun k => ∀ (j : Fin n), Eq (A k j) (ite (Eq j i) 1 0)) →       ∀ (x : Fin n → Real),         Exists fun z =>           ∀ (k : m),             And               (Int.instLEInt.le (Int.floor (Finset.univ.sum fun j => instHMul.hMul (A k j).cast (x j)))                 (Finset.univ.sum fun j => instHMul.hMul (A k j) (z j)))               (Int.instLEInt.le (Finset.univ.sum fun j => instHMul.hMul (A k j) (z j))                 (Int.ceil (Finset.univ.sum fun j => instHMul.hMul (A k j).cast (x j))))",
+      "UnimodularTrafficBudgetsForExactRepair.exists_rounding": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →     ∀ (x : Fin n → Real),       Exists fun z =>         And (∀ (i : Fin n), And (Int.instLEInt.le (Int.floor (x i)) (z i)) (Int.instLEInt.le (z i) (Int.ceil (x i))))           (∀ (T : Finset (Fin n)),             SetLike.instMembership.mem L T →               And (Int.instLEInt.le (Int.floor (T.sum fun i => x i)) (T.sum fun i => z i))                 (Int.instLEInt.le (T.sum fun i => z i) (Int.ceil (T.sum fun i => x i))))",
+      "UnimodularTrafficBudgetsForExactRepair.rounding_bounds": "∀ {A z : Int} {d : Nat},   instLTNat.lt 0 d →     Int.instLEInt.le (Int.floor (instHDiv.hDiv A.cast d.cast)) z →       Int.instLEInt.le z (Int.ceil (instHDiv.hDiv A.cast d.cast)) →         ∀ (c : Int),           And (Int.instLEInt.le (instHMul.hMul d.cast c) A → Int.instLEInt.le c z)             (Int.instLEInt.le A (instHMul.hMul d.cast c) → Int.instLEInt.le z c)",
+      "UnimodularTrafficBudgetsForExactRepair.exists_balanced_sets": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →     ∀ (l : Finset (Fin n) → Int) (ρ : Nat) (a : Fin n → Int),       (∀ (i : Fin n), And (Int.instLEInt.le 0 (a i)) (Int.instLEInt.le (a i) ρ.cast)) →         (∀ (T : Finset (Fin n)),             SetLike.instMembership.mem L T →               And (Int.instLEInt.le (instHMul.hMul ρ.cast (l T)) (T.sum fun i => a i))                 (Int.instLEInt.le (T.sum fun i => a i) (instHMul.hMul ρ.cast (instHAdd.hAdd (l T) 1)))) →           Exists fun S =>             And (∀ (i : Fin n), Eq (a i) (Finset.univ.sum fun k => ite (SetLike.instMembership.mem (S k) i) 1 0))               (∀ (k : Fin ρ) (T : Finset (Fin n)),                 SetLike.instMembership.mem L T →                   And (Int.instLEInt.le (l T) (Finset.instInter.inter (S k) T).card.cast)                     (Int.instLEInt.le (Finset.instInter.inter (S k) T).card.cast (instHAdd.hAdd (l T) 1)))",
+      "UnimodularTrafficBudgetsForExactRepair.div_bounds": "∀ (A : Int) (R : Nat),   (Eq R 0 → Eq A 0) →     And (Int.instLEInt.le (instHMul.hMul R.cast (instHDiv.hDiv A R.cast)) A)       (Int.instLEInt.le A (instHMul.hMul R.cast (instHAdd.hAdd (instHDiv.hDiv A R.cast) 1)))",
+      "UnimodularTrafficBudgetsForExactRepair.sum_card_inter": "∀ {n m : Nat} (S : Fin m → Finset (Fin n)) (a : Fin n → Int),   (∀ (i : Fin n), Eq (a i) (Finset.univ.sum fun k => ite (SetLike.instMembership.mem (S k) i) 1 0)) →     ∀ (T : Finset (Fin n)),       Eq (Finset.univ.sum fun k => (Finset.instInter.inter (S k) T).card.cast) (T.sum fun i => a i)",
+      "UnimodularTrafficBudgetsForExactRepair.exists_common_den": "∀ (s : Finset Rat),   Exists fun D =>     And (instLTNat.lt 0 D)       (∀ (x : Rat), SetLike.instMembership.mem s x → Exists fun z => Eq (instHMul.hMul D.cast x) z.cast)",
+      "UnimodularTrafficBudgetsForExactRepair.exists_mult_near_int": "∀ {n : Nat} (x : Fin n → Real) {δ : Real},   Real.instLT.lt 0 δ →     Exists fun k =>       And (instLTNat.lt 0 k)         (Exists fun z => ∀ (i : Fin n), Real.instLT.lt (abs (instHSub.hSub (instHMul.hMul k.cast (x i)) (z i).cast)) δ)",
+      "UnimodularTrafficBudgetsForExactRepair.exists_triangle": "∀ (r : Nat), Exists fun c => Eq (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2) c.cast",
+      "UnimodularTrafficBudgetsForExactRepair.exists_integral_data": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   instLTNat.lt 0 n →     ∀ (α : Fin n → Rat) (B : Finset (Fin n) → Rat) (F : Rat),       Rat.instLE.le 0 F →         UnimodularTrafficBudgetsForExactRepair.Conditions L (fun i => (α i).cast) (fun T => (B T).cast) F.cast →           Exists fun N =>             Exists fun a =>               Exists fun R =>                 Exists fun F' =>                   And (instLTNat.lt 0 N)                     (And (∀ (i : Fin n), Real.instLE.le (a i).cast (instHMul.hMul N.cast (α i).cast))                       (And (Eq F'.cast (instHMul.hMul N.cast F.cast))                         (And (∀ (i : Fin n), instLENat.le (a i) R)                           (And (Eq (instHAdd.hAdd F' R) (Finset.univ.sum fun i => a i))                             (UnimodularTrafficBudgetsForExactRepair.TrafficBound L                               (fun T => instHMul.hMul N.cast (B T).cast) (fun i => (a i).cast) R.cast)))))",
+      "UnimodularTrafficBudgetsForExactRepair.achievable_of_conditions": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   instLENat.le 2 n →     SetLike.instMembership.mem L Finset.univ →       (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →         ∀ {q : Nat},           instLENat.le 2 q →             ∀ {α : Fin n → Real} {B : Finset (Fin n) → Real} {F : Real},               (∀ (i : Fin n), Real.instLE.le 0 (α i)) →                 (∀ (T : Finset (Fin n)), SetLike.instMembership.mem L T → Real.instLE.le 0 (B T)) →                   UnimodularTrafficBudgetsForExactRepair.Conditions L α B F →                     UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F",
+      "UnimodularTrafficBudgetsForExactRepair.sum_eq_submatrix": "∀ {n : Nat} {L : Finset (Finset (Fin n))} {K : Type u_1} [inst : Ring K] {k : Nat}   (f : Fin k → Subtype fun T => SetLike.instMembership.mem L T) (g : Fin k → Fin n),   Function.Injective g →     ∀ (w : Fin n → K),       (∀ (i : Fin n), Not (Set.instMembership.mem (Set.range g) i) → Eq (w i) 0) →         ∀ (l : Fin k),           Eq ((f l).val.sum fun i => w i)             (Finset.univ.sum fun j =>               instHMul.hMul ((UnimodularTrafficBudgetsForExactRepair.incidence L).submatrix f g l j).cast (w (g j)))",
+      "UnimodularTrafficBudgetsForExactRepair.exists_fractional_point": "∀ {n : Nat} {L : Finset (Finset (Fin n))},   Not (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular →     Exists fun x =>       Exists fun k =>         Exists fun t =>           And (∀ (l : Fin k), SetLike.instMembership.mem L (t l))             (And (∀ (i : Fin n), And (Rat.instLE.le 0 (x i)) (Rat.instLT.lt (x i) 1))               (And (Ne x 0)                 (And (∀ (l : Fin k), Exists fun m => Eq ((t l).sum fun i => x i) m.cast)                   (∀ (v : Fin n → Real),                     (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) →                       (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0))))",
+      "UnimodularTrafficBudgetsForExactRepair.one_lt_sum": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), And (Real.instLE.le 0 (x i)) (Real.instLT.lt (x i) 1)) →     Ne x 0 →       ∀ {k : Nat} (t : Fin k → Finset (Fin n)) (m : Fin k → Nat),         (∀ (l : Fin k), Eq ((t l).sum fun i => x i) (m l).cast) →           (∀ (v : Fin n → Real),               (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) → (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0) →             Real.instLT.lt 1 (Finset.univ.sum fun i => x i)",
+      "UnimodularTrafficBudgetsForExactRepair.pairSum": "{n : Nat} → (Fin n → Fin n → Real) → Finset (Fin n) → Real",
+      "UnimodularTrafficBudgetsForExactRepair.pairSum_insert": "∀ {n : Nat} {b : Fin n → Fin n → Real},   (∀ (i j : Fin n), Eq (b i j) (b j i)) →     (∀ (i : Fin n), Eq (b i i) 0) →       ∀ {T : Finset (Fin n)} {i : Fin n},         Not (SetLike.instMembership.mem T i) →           Eq (UnimodularTrafficBudgetsForExactRepair.pairSum b (Finset.instInsert.insert i T))             (instHAdd.hAdd (UnimodularTrafficBudgetsForExactRepair.pairSum b T)               (instHMul.hMul 2 (T.sum fun j => b i j)))",
+      "UnimodularTrafficBudgetsForExactRepair.pairSum_erase": "∀ {n : Nat} {b : Fin n → Fin n → Real},   (∀ (i j : Fin n), Eq (b i j) (b j i)) →     (∀ (i : Fin n), Eq (b i i) 0) →       ∀ {T : Finset (Fin n)} {i : Fin n},         SetLike.instMembership.mem T i →           Eq (UnimodularTrafficBudgetsForExactRepair.pairSum b T)             (instHAdd.hAdd (UnimodularTrafficBudgetsForExactRepair.pairSum b (T.erase i))               (instHMul.hMul 2 (T.sum fun j => b i j)))",
+      "UnimodularTrafficBudgetsForExactRepair.pairSum_univ": "∀ {n : Nat} {b : Fin n → Fin n → Real},   (∀ (i j : Fin n), Eq (b i j) (b j i)) →     ∀ (T : Finset (Fin n)),       Eq (UnimodularTrafficBudgetsForExactRepair.pairSum b Finset.univ)         (instHAdd.hAdd           (instHAdd.hAdd (UnimodularTrafficBudgetsForExactRepair.pairSum b T)             (UnimodularTrafficBudgetsForExactRepair.pairSum b (Finset.booleanAlgebra.compl T)))           (instHMul.hMul 2 ((Finset.booleanAlgebra.compl T).sum fun i => T.sum fun j => b i j)))",
+      "UnimodularTrafficBudgetsForExactRepair.forced_storage": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), Real.instLE.le 0 (x i)) →     ∀ {s : Real},       Eq (Finset.univ.sum fun i => x i) s →         Real.instLT.lt 1 s →           ∀ {k : Nat} (t : Fin k → Finset (Fin n)) (m : Fin k → Nat),             (∀ (l : Fin k), Eq ((t l).sum fun i => x i) (m l).cast) →               (∀ (v : Fin n → Real),                   (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) → (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0) →                 ∀ {f : Nat},                   Real.instLT.lt s (instHAdd.hAdd f.cast 1) →                     ∀ {a : Fin n → Real} {b : Fin n → Fin n → Real},                       (∀ (i : Fin n), And (Real.instLE.le 0 (a i)) (Real.instLE.le (a i) (x i))) →                         (∀ (l : Fin k),                             Real.instLE.le (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b (t l)) 2)                               (instHDiv.hDiv (instHMul.hMul (m l).cast (instHSub.hSub (m l).cast 1)) 2)) →                           Real.instLE.le                               (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b Finset.univ) 2)                               (instHSub.hSub (instHMul.hMul f.cast s)                                 (instHDiv.hDiv (instHMul.hMul f.cast (instHAdd.hAdd f.cast 1)) 2)) →                             (∀ (T : Finset (Fin n)) (r : Nat),                                 Real.instLE.le                                   (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => a i))                                     (instHMul.hMul (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                                       (instHSub.hSub (Finset.univ.sum fun i => a i) (instHSub.hSub s 1))))                                   (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b T) 2)) →                               Eq a x",
+      "UnimodularTrafficBudgetsForExactRepair.forced_rows": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), Real.instLE.le 0 (x i)) →     ∀ {s : Real},       Eq (Finset.univ.sum fun i => x i) s →         ∀ {f : Nat},           Real.instLT.lt s (instHAdd.hAdd f.cast 1) →             ∀ {b : Fin n → Fin n → Real},               (∀ (i j : Fin n), Real.instLE.le 0 (b i j)) →                 (∀ (i j : Fin n), Eq (b i j) (b j i)) →                   (∀ (i : Fin n), Eq (b i i) 0) →                     Real.instLE.le (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b Finset.univ) 2)                         (instHSub.hSub (instHMul.hMul f.cast s)                           (instHDiv.hDiv (instHMul.hMul f.cast (instHAdd.hAdd f.cast 1)) 2)) →                       (∀ (T : Finset (Fin n)) (r : Nat),                           Real.instLE.le                             (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => x i))                               (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2))                             (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b T) 2)) →                         ∀ {T : Finset (Fin n)} {m : Nat},                           Eq (T.sum fun i => x i) m.cast →                             Real.instLE.le (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b T) 2)                                 (instHDiv.hDiv (instHMul.hMul m.cast (instHSub.hSub m.cast 1)) 2) →                               ∀ (i : Fin n),                                 Eq (T.sum fun j => b i j)                                   (instHSub.hSub (instHMul.hMul m.cast (x i))                                     (ite (SetLike.instMembership.mem T i) (x i) 0))",
+      "UnimodularTrafficBudgetsForExactRepair.obstruction": "∀ {n : Nat} {x : Fin n → Real},   (∀ (i : Fin n), And (Real.instLE.le 0 (x i)) (Real.instLT.lt (x i) 1)) →     Ne x 0 →       ∀ {s : Real},         Eq (Finset.univ.sum fun i => x i) s →           ∀ {k : Nat} (t : Fin k → Finset (Fin n)) (m : Fin k → Nat),             (∀ (l : Fin k), Eq ((t l).sum fun i => x i) (m l).cast) →               (∀ (v : Fin n → Real),                   (∀ (i : Fin n), Eq (x i) 0 → Eq (v i) 0) → (∀ (l : Fin k), Eq ((t l).sum fun i => v i) 0) → Eq v 0) →                 ∀ {f : Nat},                   Real.instLT.lt s (instHAdd.hAdd f.cast 1) →                     ∀ {a : Fin n → Real} {b : Fin n → Fin n → Real},                       (∀ (i : Fin n), And (Real.instLE.le 0 (a i)) (Real.instLE.le (a i) (x i))) →                         (∀ (i j : Fin n), Real.instLE.le 0 (b i j)) →                           (∀ (i j : Fin n), Eq (b i j) (b j i)) →                             (∀ (i : Fin n), Eq (b i i) 0) →                               (∀ (l : Fin k),                                   Real.instLE.le                                     (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b (t l)) 2)                                     (instHDiv.hDiv (instHMul.hMul (m l).cast (instHSub.hSub (m l).cast 1)) 2)) →                                 Real.instLE.le                                     (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b Finset.univ) 2)                                     (instHSub.hSub (instHMul.hMul f.cast s)                                       (instHDiv.hDiv (instHMul.hMul f.cast (instHAdd.hAdd f.cast 1)) 2)) →                                   (∀ (T : Finset (Fin n)) (r : Nat),                                       Real.instLE.le                                         (instHSub.hSub (instHMul.hMul r.cast (T.sum fun i => a i))                                           (instHMul.hMul                                             (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2)                                             (instHSub.hSub (Finset.univ.sum fun i => a i) (instHSub.hSub s 1))))                                         (instHDiv.hDiv (UnimodularTrafficBudgetsForExactRepair.pairSum b T) 2)) →                                     False",
+      "UnimodularTrafficBudgetsForExactRepair.phi": "Rat → Rat",
+      "UnimodularTrafficBudgetsForExactRepair.le_phi": "∀ (y : Rat) (r : Int),   Rat.instLE.le     (instHSub.hSub (instHMul.hMul r.cast y) (instHDiv.hDiv (instHMul.hMul r.cast (instHAdd.hAdd r.cast 1)) 2))     (UnimodularTrafficBudgetsForExactRepair.phi y)",
+      "UnimodularTrafficBudgetsForExactRepair.phi_nonneg": "∀ (y : Rat), Rat.instLE.le 0 (UnimodularTrafficBudgetsForExactRepair.phi y)",
+      "UnimodularTrafficBudgetsForExactRepair.phi_natCast": "∀ (m : Nat),   Eq (UnimodularTrafficBudgetsForExactRepair.phi m.cast)     (instHDiv.hDiv (instHMul.hMul m.cast (instHSub.hSub m.cast 1)) 2)"
+    },
+    "verify_axiom_queries_count": 91,
+    "trusted_definition_surface": [
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.File (UnimodularTrafficBudgetsForExactRepair.Defs)",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.S (UnimodularTrafficBudgetsForExactRepair.Defs)",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.W (UnimodularTrafficBudgetsForExactRepair.Defs)",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.len (UnimodularTrafficBudgetsForExactRepair.Defs)",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.msgLen (UnimodularTrafficBudgetsForExactRepair.Defs)"
+    ],
+    "custom_definition_count": 5,
+    "spec_comparator_checked": 23,
+    "spec_comparator_theorems_checked": 7,
+    "spec_comparator_definitions_checked": 16,
+    "spec_helpers_compared": [],
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ((UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular ↔ ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → (UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F ↔ UnimodularTrafficBudgetsForExactRepair.Conditions L α B F)) ∧ ((UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → (∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → UnimodularTrafficBudgetsForExactRepair.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R → ∃ (S : Fin R → Finset (Fin n)) (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q), UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S ∧ C.fileSize = ↑F ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T) ∧ ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → UnimodularTrafficBudgetsForExactRepair.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q), 0 < N ∧ UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S ∧ C.fileSize = ↑N * ↑F ∧ (∀ (i : Fin n), ↑(C.len i) ≤ ↑N * ↑(α i)) ∧ ∀ T ∈ L, C.traffic T ≤ ↑N * ↑(B T)) ∧ (¬(UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ UnimodularTrafficBudgetsForExactRepair.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F ∧ ∀ (q : ℕ), 2 ≤ q → ¬UnimodularTrafficBudgetsForExactRepair.Achievable q L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F)",
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ((UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular ↔ ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → (UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F ↔ UnimodularTrafficBudgetsForExactRepair.Conditions L α B F))",
+      "UnimodularTrafficBudgetsForExactRepair.integral_data_layers": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (a : Fin n → ℕ) (R F : ℕ) (B : Finset (Fin n) → ℝ), (∀ T ∈ L, 0 ≤ B T) → (∀ (i : Fin n), a i ≤ R) → F + R = ∑ i : Fin n, a i → UnimodularTrafficBudgetsForExactRepair.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R → ∃ (S : Fin R → Finset (Fin n)) (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q), UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S ∧ C.fileSize = ↑F ∧ (∀ (i : Fin n), C.len i = a i) ∧ ∀ T ∈ L, C.traffic T ≤ B T",
+      "UnimodularTrafficBudgetsForExactRepair.rational_data_layers": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular → ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → UnimodularTrafficBudgetsForExactRepair.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F → ∃ (N : ℕ) (m : ℕ) (S : Fin m → Finset (Fin n)) (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q), 0 < N ∧ UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S ∧ C.fileSize = ↑N * ↑F ∧ (∀ (i : Fin n), ↑(C.len i) ≤ ↑N * ↑(α i)) ∧ ∀ T ∈ L, C.traffic T ≤ ↑N * ↑(B T)",
+      "UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ¬(UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular → ∃ (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ), (∀ (i : Fin n), 0 ≤ α i) ∧ (∀ T ∈ L, 0 ≤ B T) ∧ 0 < F ∧ UnimodularTrafficBudgetsForExactRepair.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F ∧ ∀ (q : ℕ), 2 ≤ q → ¬UnimodularTrafficBudgetsForExactRepair.Achievable q L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F",
+      "UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable": "∀ (n : ℕ), 2 ≤ n → ∀ (L : Finset (Finset (Fin n))), Finset.univ ∈ L → ∀ (q : ℕ), 2 ≤ q → ∀ (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ), (∀ (i : Fin n), 0 ≤ α i) → (∀ T ∈ L, 0 ≤ B T) → 0 ≤ F → UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F → UnimodularTrafficBudgetsForExactRepair.Conditions L α B F",
+      "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures": "∀ (n q m : ℕ), 2 ≤ q → ∀ (S : Fin m → Finset (Fin n)), (∀ (k : Fin m), (S k).Nonempty) → (∃ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q), UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S) ∧ ∀ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q), UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C S → C.fileSize = ∑ k : Fin m, (↑(S k).card - 1) ∧ (∀ (i : Fin n), C.len i = {k : Fin m | i ∈ S k}.card) ∧ ∀ (T : Finset (Fin n)), C.traffic T = ∑ k : Fin m, ↑(S k ∩ T).card * (↑(S k ∩ T).card - 1) / 2"
+    },
+    "statement_sha256": {
+      "UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular": "ce00501430e19ae9231c787a7965264ea3a6de09c114299e9692406b53e80002",
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions": "06eb5239a894b9f714867ab9b374a57399de1d2667ea1fb52a5d569552db4d63",
+      "UnimodularTrafficBudgetsForExactRepair.integral_data_layers": "9ef906c6976920e9abf999ada612cb6b74c944a09be6d400534b1568103f58dd",
+      "UnimodularTrafficBudgetsForExactRepair.rational_data_layers": "66be75f01af3390a62f7a3b6e0e174f31355d0cc04553538ac60a76135f40c4c",
+      "UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable": "9bd7c71e32680f468fe236c37a0091f7abccd357849fb16aacc961db97867c1f",
+      "UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable": "5a8136e418037df29cfdec0f04bca0f081e4f9336db12b45566f77ed115a79aa",
+      "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures": "f205d02bfad61f2e1fb04531a629b90a96eae8d65f75d42a26aabce52b81a398"
+    },
+    "binders": {
+      "UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular": 4,
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions": 4,
+      "UnimodularTrafficBudgetsForExactRepair.integral_data_layers": 15,
+      "UnimodularTrafficBudgetsForExactRepair.rational_data_layers": 14,
+      "UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable": 5,
+      "UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable": 13,
+      "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures": 6
+    },
+    "witness_coverage": {
+      "UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular": "required",
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions": "required",
+      "UnimodularTrafficBudgetsForExactRepair.integral_data_layers": "required",
+      "UnimodularTrafficBudgetsForExactRepair.rational_data_layers": "required",
+      "UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable": "required",
+      "UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable": "required",
+      "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures": "required"
+    },
+    "nonvacuity": {
+      "UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True",
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True",
+      "UnimodularTrafficBudgetsForExactRepair.integral_data_layers": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (a : Fin n → ℕ) (R : ℕ) (F : ℕ) (B : Finset (Fin n) → ℝ) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : ∀ (i : Fin n), a i ≤ R) (_ : F + R = ∑ i : Fin n, a i) (_ : UnimodularTrafficBudgetsForExactRepair.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R), True",
+      "UnimodularTrafficBudgetsForExactRepair.rational_data_layers": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : UnimodularTrafficBudgetsForExactRepair.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F), True",
+      "UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : ¬(UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular), True",
+      "UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F), True",
+      "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures": "∃ (n : ℕ) (q : ℕ) (m : ℕ) (_ : 2 ≤ q) (S : Fin m → Finset (Fin n)) (_ : ∀ (k : Fin m), (S k).Nonempty), True"
+    },
+    "witnesses": {
+      "UnimodularTrafficBudgetsForExactRepair.conditions_of_achievable": [
+        "UnimodularTrafficBudgetsForExactRepair.witness_conditions_of_achievable"
+      ],
+      "UnimodularTrafficBudgetsForExactRepair.exists_rational_not_achievable": [
+        "UnimodularTrafficBudgetsForExactRepair.witness_exists_rational_not_achievable"
+      ],
+      "UnimodularTrafficBudgetsForExactRepair.group_budget_iff_totallyUnimodular": [
+        "UnimodularTrafficBudgetsForExactRepair.witness_group_budget_iff_totallyUnimodular",
+        "UnimodularTrafficBudgetsForExactRepair.witness_totallyUnimodular_iff_achievable_iff_conditions"
+      ],
+      "UnimodularTrafficBudgetsForExactRepair.integral_data_layers": [
+        "UnimodularTrafficBudgetsForExactRepair.witness_integral_data_layers"
+      ],
+      "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures": [
+        "UnimodularTrafficBudgetsForExactRepair.witness_layerSuperposition_exists_and_measures"
+      ],
+      "UnimodularTrafficBudgetsForExactRepair.rational_data_layers": [
+        "UnimodularTrafficBudgetsForExactRepair.witness_rational_data_layers"
+      ],
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_iff_achievable_iff_conditions": [
+        "UnimodularTrafficBudgetsForExactRepair.witness_group_budget_iff_totallyUnimodular",
+        "UnimodularTrafficBudgetsForExactRepair.witness_totallyUnimodular_iff_achievable_iff_conditions"
+      ]
+    },
+    "surface": [
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.mk",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize",
+      "UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition",
+      "UnimodularTrafficBudgetsForExactRepair.LayerFile",
+      "UnimodularTrafficBudgetsForExactRepair.TrafficBound",
+      "UnimodularTrafficBudgetsForExactRepair.Conditions",
+      "UnimodularTrafficBudgetsForExactRepair.Achievable",
+      "UnimodularTrafficBudgetsForExactRepair.incidence"
+    ],
+    "domain_model_surface": [
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+      "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize",
+      "UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition",
+      "UnimodularTrafficBudgetsForExactRepair.LayerFile",
+      "UnimodularTrafficBudgetsForExactRepair.TrafficBound",
+      "UnimodularTrafficBudgetsForExactRepair.Conditions",
+      "UnimodularTrafficBudgetsForExactRepair.Achievable",
+      "UnimodularTrafficBudgetsForExactRepair.incidence"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize",
+        "details": [
+          "Nat.card",
+          "Real.logb"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "UnimodularTrafficBudgetsForExactRepair.TrafficBound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "UnimodularTrafficBudgetsForExactRepair.layerSuperposition_exists_and_measures",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.Achievable"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_achievable_without_traffic",
+        "statement": "¬UnimodularTrafficBudgetsForExactRepair.Achievable 2 {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 0) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.incidence"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_totallyUnimodular_triangle",
+        "statement": "¬(UnimodularTrafficBudgetsForExactRepair.incidence {{0, 1}, {1, 2}, {0, 2}, Finset.univ}).IsTotallyUnimodular"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.msgLen",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.traffic_mirror",
+        "statement": "∃ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), (∀ (i j : Fin 2), C.msgLen i j = 1) ∧ C.traffic Finset.univ = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_isLayerSuperposition_empty",
+        "statement": "∀ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), ¬UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C fun (x : Fin 1) => ∅"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.incidence",
+          "UnimodularTrafficBudgetsForExactRepair.TrafficBound"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.witness_integral_data_layers",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (a : Fin n → ℕ) (R : ℕ) (F : ℕ) (B : Finset (Fin n) → ℝ) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : ∀ (i : Fin n), a i ≤ R) (_ : F + R = ∑ i : Fin n, a i) (_ : UnimodularTrafficBudgetsForExactRepair.TrafficBound L B (fun (i : Fin n) => ↑(a i)) ↑R), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.File",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.fileSize_eq_one",
+        "statement": "∃ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), Nat.card C.File = 2 ∧ C.fileSize = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.LayerFile"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_layerFile_outside",
+        "statement": "¬∃ (v : UnimodularTrafficBudgetsForExactRepair.LayerFile 2 {0, 1} 0), ↑v 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "UnimodularTrafficBudgetsForExactRepair.witness_layerSuperposition_exists_and_measures",
+        "statement": "∃ (n : ℕ) (q : ℕ) (m : ℕ) (_ : 2 ≤ q) (S : Fin m → Finset (Fin n)) (_ : ∀ (k : Fin m), (S k).Nonempty), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.Conditions"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_conditions_without_traffic",
+        "statement": "¬UnimodularTrafficBudgetsForExactRepair.Conditions {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 0) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.traffic_ne_two",
+        "statement": "∀ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), (∀ (i j : Fin 2), C.msgLen i j = 1) → C.traffic Finset.univ ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.traffic_of_equal_messages",
+        "statement": "∀ {n q : ℕ} (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q) (T : Finset (Fin n)) (β : ℕ), (∀ i ∈ T, ∀ j ∈ T, i ≠ j → C.msgLen i j = β) → C.traffic T = ↑β * (↑T.card * (↑T.card - 1) / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.fileSize_ne_two",
+        "statement": "∀ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), Nat.card C.File = 2 → C.fileSize ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.TrafficBound"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.trafficBound_one",
+        "statement": "UnimodularTrafficBudgetsForExactRepair.TrafficBound {Finset.univ} (fun (x : Finset (Fin 2)) => 1) (fun (x : Fin 2) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "UnimodularTrafficBudgetsForExactRepair.witness_group_budget_iff_totallyUnimodular",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.File",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.len",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.msgLen"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.exactRepairCode_mirror",
+        "statement": "∃ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), Nat.card C.File = 2 ∧ (∀ (i : Fin 2), C.len i = 1) ∧ ∀ (i j : Fin 2), C.msgLen i j = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.Achievable"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.achievable_mirror",
+        "statement": "UnimodularTrafficBudgetsForExactRepair.Achievable 2 {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.TrafficBound"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_trafficBound_zero",
+        "statement": "¬UnimodularTrafficBudgetsForExactRepair.TrafficBound {Finset.univ} (fun (x : Finset (Fin 2)) => 0) (fun (x : Fin 2) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.File",
+          "UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.isLayerSuperposition_mirror",
+        "statement": "∃ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), Nat.card C.File = 2 ∧ UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C fun (x : Fin 1) => Finset.univ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize",
+          "UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_isLayerSuperposition_singleton",
+        "statement": "¬∃ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), 0 < C.fileSize ∧ UnimodularTrafficBudgetsForExactRepair.IsLayerSuperposition C fun (x : Fin 1) => {0}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.incidence"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.incidence_of_notMem",
+        "statement": "UnimodularTrafficBudgetsForExactRepair.incidence {{0}} ⟨{0}, ⋯⟩ 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.Conditions"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.conditions_triangle",
+        "statement": "UnimodularTrafficBudgetsForExactRepair.Conditions {{0, 1}, {1, 2}, {0, 2}, Finset.univ} (fun (x : Fin 3) => 1 / 2) (fun (T : Finset (Fin 3)) => if T = Finset.univ then 1 / 2 else 0) (1 / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.fileSize",
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.msgLen"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_exactRepairCode_without_messages",
+        "statement": "¬∃ (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode 2 2), 0 < C.fileSize ∧ ∀ (i j : Fin 2), C.msgLen i j = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.LayerFile"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.layerFile_card",
+        "statement": "Nat.card (UnimodularTrafficBudgetsForExactRepair.LayerFile 2 Finset.univ 0) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.incidence"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_univ",
+        "statement": "∀ (n : ℕ), (UnimodularTrafficBudgetsForExactRepair.incidence {Finset.univ}).IsTotallyUnimodular"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.LayerFile"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.not_layerFile_parity",
+        "statement": "¬∃ (v : UnimodularTrafficBudgetsForExactRepair.LayerFile 2 Finset.univ 0), ↑v 0 ≠ ↑v 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.incidence",
+          "UnimodularTrafficBudgetsForExactRepair.Conditions"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.witness_rational_data_layers",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : (UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℚ) (B : Finset (Fin n) → ℚ) (F : ℚ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : UnimodularTrafficBudgetsForExactRepair.Conditions L (fun (i : Fin n) => ↑(α i)) (fun (T : Finset (Fin n)) => ↑(B T)) ↑F), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "UnimodularTrafficBudgetsForExactRepair.witness_totallyUnimodular_iff_achievable_iff_conditions",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.Conditions"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.conditions_mirror",
+        "statement": "UnimodularTrafficBudgetsForExactRepair.Conditions {Finset.univ} (fun (x : Fin 2) => 1) (fun (x : Finset (Fin 2)) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.ExactRepairCode.traffic"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.traffic_of_card_le_one",
+        "statement": "∀ {n q : ℕ} (C : UnimodularTrafficBudgetsForExactRepair.ExactRepairCode n q) (T : Finset (Fin n)), T.card ≤ 1 → C.traffic T = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.incidence"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.incidence_of_mem",
+        "statement": "UnimodularTrafficBudgetsForExactRepair.incidence {{0}} ⟨{0}, ⋯⟩ 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.incidence"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.witness_exists_rational_not_achievable",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (_ : ¬(UnimodularTrafficBudgetsForExactRepair.incidence L).IsTotallyUnimodular), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "UnimodularTrafficBudgetsForExactRepair.Achievable"
+        ],
+        "name": "UnimodularTrafficBudgetsForExactRepair.witness_conditions_of_achievable",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (L : Finset (Finset (Fin n))) (_ : Finset.univ ∈ L) (q : ℕ) (_ : 2 ≤ q) (α : Fin n → ℝ) (B : Finset (Fin n) → ℝ) (F : ℝ) (_ : ∀ (i : Fin n), 0 ≤ α i) (_ : ∀ T ∈ L, 0 ≤ B T) (_ : 0 ≤ F) (_ : UnimodularTrafficBudgetsForExactRepair.Achievable q L α B F), True"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "UnimodularTrafficBudgetsForExactRepair.achievable_mirror",
+        "UnimodularTrafficBudgetsForExactRepair.conditions_mirror",
+        "UnimodularTrafficBudgetsForExactRepair.conditions_triangle",
+        "UnimodularTrafficBudgetsForExactRepair.exactRepairCode_mirror",
+        "UnimodularTrafficBudgetsForExactRepair.fileSize_eq_one",
+        "UnimodularTrafficBudgetsForExactRepair.incidence_of_mem",
+        "UnimodularTrafficBudgetsForExactRepair.isLayerSuperposition_mirror",
+        "UnimodularTrafficBudgetsForExactRepair.layerFile_card",
+        "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_univ",
+        "UnimodularTrafficBudgetsForExactRepair.trafficBound_one",
+        "UnimodularTrafficBudgetsForExactRepair.traffic_mirror",
+        "UnimodularTrafficBudgetsForExactRepair.traffic_of_card_le_one",
+        "UnimodularTrafficBudgetsForExactRepair.traffic_of_equal_messages"
+      ],
+      "negative": [
+        "UnimodularTrafficBudgetsForExactRepair.fileSize_ne_two",
+        "UnimodularTrafficBudgetsForExactRepair.incidence_of_notMem",
+        "UnimodularTrafficBudgetsForExactRepair.not_achievable_without_traffic",
+        "UnimodularTrafficBudgetsForExactRepair.not_conditions_without_traffic",
+        "UnimodularTrafficBudgetsForExactRepair.not_exactRepairCode_without_messages",
+        "UnimodularTrafficBudgetsForExactRepair.not_isLayerSuperposition_empty",
+        "UnimodularTrafficBudgetsForExactRepair.not_isLayerSuperposition_singleton",
+        "UnimodularTrafficBudgetsForExactRepair.not_layerFile_outside",
+        "UnimodularTrafficBudgetsForExactRepair.not_layerFile_parity",
+        "UnimodularTrafficBudgetsForExactRepair.not_totallyUnimodular_triangle",
+        "UnimodularTrafficBudgetsForExactRepair.not_trafficBound_zero",
+        "UnimodularTrafficBudgetsForExactRepair.traffic_ne_two"
+      ]
+    }
+  },
+  "target": "UnimodularTrafficBudgetsForExactRepair",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "UnimodularTrafficBudgetsForExactRepair/Sanity.lean",
+  "source_files": 12,
+  "sources_sha256": "eda7f6196b96eeb76153245b6e6a1a71407a1c335609f126f87870dee67de88e",
+  "per_file_sha256": {
+    "UnimodularTrafficBudgetsForExactRepair.lean": "5d239a73be039ac58bbb3cb33167e9e56fe52a94c2f19858c3f0a0258b91069f",
+    "UnimodularTrafficBudgetsForExactRepair/Defs.lean": "ba2c0d38e8c80970cf2b8b3c01623ae20fa5926070db8bd9aacea8b05700f9bd",
+    "UnimodularTrafficBudgetsForExactRepair/Entropy.lean": "0b52a1553a31c22144bb45b71447f18a943d507f09f8d7ead2c83bdce08dbcbb",
+    "UnimodularTrafficBudgetsForExactRepair/Layers.lean": "bb8a72e8a1ad2eea4170e7488c21f59f3b70db2c9e2c33de36cfc0d2cc66ef3f",
+    "UnimodularTrafficBudgetsForExactRepair/Main.lean": "47317f959e66b7b03aba213e4a51e220658c2015866102adbf6df8e30ec4e32f",
+    "UnimodularTrafficBudgetsForExactRepair/Necessity.lean": "c71f1d2e08b5a6166528722b60be2241e5f34d1e0c093edaf1f82fc3e89329b8",
+    "UnimodularTrafficBudgetsForExactRepair/Obstruction.lean": "333f029e86dad6e4a7d12df5a112cf2e44ed0507e3cc83b9c3bb5d10c673baa1",
+    "UnimodularTrafficBudgetsForExactRepair/OrderedRepair.lean": "83a988c44c0ea485aa0d58049732ac8c6ef208d3b7e9dd8c24733a99271f21df",
+    "UnimodularTrafficBudgetsForExactRepair/Rounding.lean": "5b7ae5e43b3a6a899cef0f668ad1254227f179207da8a411e7283524ee883a88",
+    "UnimodularTrafficBudgetsForExactRepair/Sanity.lean": "a36baba6ffa49588eabfda31e12e7695cca75c5d159c1e02f5a572e62e1901cb",
+    "UnimodularTrafficBudgetsForExactRepair/Sufficiency.lean": "00b596835623ee396dffcc1f6a7c8a7d3e6e8b850a7042f516e8da0cd067f4c9",
+    "UnimodularTrafficBudgetsForExactRepair/Verify.lean": "103d8b2cfb68dab09f876e2a2ed1d5a3836eadf5df4fe341cf5b95c4f7bfb2cc"
+  },
+  "inputs_sha256": {
+    "UnimodularTrafficBudgetsForExactRepair/Verify.lean": "103d8b2cfb68dab09f876e2a2ed1d5a3836eadf5df4fe341cf5b95c4f7bfb2cc",
+    "UnimodularTrafficBudgetsForExactRepair.lean": "5d239a73be039ac58bbb3cb33167e9e56fe52a94c2f19858c3f0a0258b91069f",
+    "UnimodularTrafficBudgetsForExactRepair/Defs.lean": "ba2c0d38e8c80970cf2b8b3c01623ae20fa5926070db8bd9aacea8b05700f9bd",
+    "UnimodularTrafficBudgetsForExactRepair/Entropy.lean": "0b52a1553a31c22144bb45b71447f18a943d507f09f8d7ead2c83bdce08dbcbb",
+    "UnimodularTrafficBudgetsForExactRepair/Layers.lean": "bb8a72e8a1ad2eea4170e7488c21f59f3b70db2c9e2c33de36cfc0d2cc66ef3f",
+    "UnimodularTrafficBudgetsForExactRepair/Main.lean": "47317f959e66b7b03aba213e4a51e220658c2015866102adbf6df8e30ec4e32f",
+    "UnimodularTrafficBudgetsForExactRepair/Necessity.lean": "c71f1d2e08b5a6166528722b60be2241e5f34d1e0c093edaf1f82fc3e89329b8",
+    "UnimodularTrafficBudgetsForExactRepair/Obstruction.lean": "333f029e86dad6e4a7d12df5a112cf2e44ed0507e3cc83b9c3bb5d10c673baa1",
+    "UnimodularTrafficBudgetsForExactRepair/OrderedRepair.lean": "83a988c44c0ea485aa0d58049732ac8c6ef208d3b7e9dd8c24733a99271f21df",
+    "UnimodularTrafficBudgetsForExactRepair/Rounding.lean": "5b7ae5e43b3a6a899cef0f668ad1254227f179207da8a411e7283524ee883a88",
+    "UnimodularTrafficBudgetsForExactRepair/Sufficiency.lean": "00b596835623ee396dffcc1f6a7c8a7d3e6e8b850a7042f516e8da0cd067f4c9",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "2228f36e9e3c8acf3821c7b5a523174e2e3fc784f4e70855129bed081ccb5085"
+  },
+  "per_file_code_signatures": {
+    "UnimodularTrafficBudgetsForExactRepair.lean": {
+      "code_sha256": "4c928c0bf2f4e6df4b15129e4fad1581eb29981d1b90c22658e47d1d93250074",
+      "code_lines": 10,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Defs.lean": {
+      "code_sha256": "a6d86c30b421ebb68d6e8b9b24725c82bebdd1f9f0f9c5418a6a5a0c85148920",
+      "code_lines": 47,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Entropy.lean": {
+      "code_sha256": "240e7c59c629c5fe176ffec205f65f5ca0bd45a23fcf60824799f7663f40493d",
+      "code_lines": 415,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Layers.lean": {
+      "code_sha256": "f59e33424699edeeda8081d167554f4aa252203d95baac4677223285c76b0831",
+      "code_lines": 182,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Main.lean": {
+      "code_sha256": "e0df470458d8fb39a4cc73b1430df15414b526640eeaba962372caac1fec8dc8",
+      "code_lines": 48,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Necessity.lean": {
+      "code_sha256": "ed85e808acfb445d6a5a385aa07bd95133f25859a238336ca885cd33ef47d583",
+      "code_lines": 357,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Obstruction.lean": {
+      "code_sha256": "e9c61d7945f5158c7c4fdd35bf250661c4764e4bfbee5f2c8a6d1328134f97ff",
+      "code_lines": 449,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/OrderedRepair.lean": {
+      "code_sha256": "9a288a2f88b64b334fa1f609cf05b2f3cbe6bea60d42bccfe26fd7985a9b3ca0",
+      "code_lines": 253,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Rounding.lean": {
+      "code_sha256": "dcc29fa88b8d471144fdaa80c651cc841602b627d41d10b5185ef6b51faa2c92",
+      "code_lines": 262,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Sanity.lean": {
+      "code_sha256": "67a5a9b7ec30168e10bf7fe5aaca647bef8f43c0fd0b81e8f3897ffc59c827df",
+      "code_lines": 328,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "mod_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "mod_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Sufficiency.lean": {
+      "code_sha256": "49aee69d3365f4cccd396da8706bd4a39566d88efa8735182842a89c352c519c",
+      "code_lines": 358,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "UnimodularTrafficBudgetsForExactRepair/Verify.lean": {
+      "code_sha256": "f5c19f36262637d2eb91d50809bb4dc7317878da3d4ab3cfff95b22b8e757270",
+      "code_lines": 93,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          67,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "2228f36e9e3c8acf3821c7b5a523174e2e3fc784f4e70855129bed081ccb5085",
+    "lakefile.toml": "f6e6853ddbac38733540be8b37631f8538555d65399fe5a9d67db3db784a1554"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "UnimodularTrafficBudgetsForExactRepair.not_achievable_without_traffic",
+      "UnimodularTrafficBudgetsForExactRepair.not_totallyUnimodular_triangle",
+      "UnimodularTrafficBudgetsForExactRepair.traffic_mirror",
+      "UnimodularTrafficBudgetsForExactRepair.not_isLayerSuperposition_empty",
+      "UnimodularTrafficBudgetsForExactRepair.witness_integral_data_layers",
+      "UnimodularTrafficBudgetsForExactRepair.fileSize_eq_one",
+      "UnimodularTrafficBudgetsForExactRepair.not_layerFile_outside",
+      "UnimodularTrafficBudgetsForExactRepair.witness_layerSuperposition_exists_and_measures",
+      "UnimodularTrafficBudgetsForExactRepair.not_conditions_without_traffic",
+      "UnimodularTrafficBudgetsForExactRepair.traffic_ne_two",
+      "UnimodularTrafficBudgetsForExactRepair.traffic_of_equal_messages",
+      "UnimodularTrafficBudgetsForExactRepair.fileSize_ne_two",
+      "UnimodularTrafficBudgetsForExactRepair.trafficBound_one",
+      "UnimodularTrafficBudgetsForExactRepair.witness_group_budget_iff_totallyUnimodular",
+      "UnimodularTrafficBudgetsForExactRepair.exactRepairCode_mirror",
+      "UnimodularTrafficBudgetsForExactRepair.achievable_mirror",
+      "UnimodularTrafficBudgetsForExactRepair.not_trafficBound_zero",
+      "UnimodularTrafficBudgetsForExactRepair.isLayerSuperposition_mirror",
+      "UnimodularTrafficBudgetsForExactRepair.not_isLayerSuperposition_singleton",
+      "UnimodularTrafficBudgetsForExactRepair.incidence_of_notMem",
+      "UnimodularTrafficBudgetsForExactRepair.conditions_triangle",
+      "UnimodularTrafficBudgetsForExactRepair.not_exactRepairCode_without_messages",
+      "UnimodularTrafficBudgetsForExactRepair.layerFile_card",
+      "UnimodularTrafficBudgetsForExactRepair.totallyUnimodular_univ",
+      "UnimodularTrafficBudgetsForExactRepair.not_layerFile_parity",
+      "UnimodularTrafficBudgetsForExactRepair.witness_rational_data_layers",
+      "UnimodularTrafficBudgetsForExactRepair.witness_totallyUnimodular_iff_achievable_iff_conditions",
+      "UnimodularTrafficBudgetsForExactRepair.conditions_mirror",
+      "UnimodularTrafficBudgetsForExactRepair.traffic_of_card_le_one",
+      "UnimodularTrafficBudgetsForExactRepair.incidence_of_mem",
+      "UnimodularTrafficBudgetsForExactRepair.witness_exists_rational_not_achievable",
+      "UnimodularTrafficBudgetsForExactRepair.witness_conditions_of_achievable"
+    ],
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 13,
+    "negative_tests": 12,
+    "errors": []
+  }
+}
