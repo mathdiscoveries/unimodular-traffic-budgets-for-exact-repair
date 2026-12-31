@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic"
+  name: "Unimodular traffic budgets for exact repair"
   description: "A distributed storage system with n ≥ 2 nodes must rebuild any one failed node exactly from the other n − 1, and any n − 1 nodes must determine the file. Each node has a storage budget, and each group in a chosen family of node groups has a budget for the repair traffic inside it. The family contains the group of all nodes. Lean proves that a list of explicit linear inequalities describes the achievable budgets, for all alphabet sizes q ≥ 2 and all nonnegative real budgets, exactly when the incidence matrix of the family is totally unimodular. In that case superpositions of single-parity layers realize all nonnegative integral data that satisfy the inequalities. Otherwise some nonnegative rational budgets satisfy the inequalities but no code attains them, even in the limit. Lean proves 7 of 7 compared statements with no outside result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/unimodular-traffic-budgets-for-exact-repair"
   authors:
     - "Tyler B. Hughes"
@@ -19,7 +19,7 @@ classification:
     - "68P30"
     - "90C10"
 sources:
-  - title: "Total unimodularity characterizes exactness of the linear relaxation for group repair traffic"
+  - title: "Unimodular traffic budgets for exact repair"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25584801"
@@ -243,7 +243,7 @@ verification:
   disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 related_formalizations: []
 status:
-  scope: "7 of 7 compared statements are proved, with no outside result as a hypothesis. Challenge.lean holds the 7 statements with intentional sorry placeholders."
+  scope: "7 of 7 compared statements are proved, with no outside result as a hypothesis. Challenge.lean holds the 7 statements with intentional sorry placeholders. UnimodularTrafficBudgetsForExactRepair/Verify.lean lists the axioms of 91 declarations; 32 theorems in UnimodularTrafficBudgetsForExactRepair/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

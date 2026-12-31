@@ -1,4 +1,4 @@
-# Total unimodularity characterizes exactness of the linear relaxation for group repair traffic (Lean 4)
+# Unimodular traffic budgets for exact repair (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
